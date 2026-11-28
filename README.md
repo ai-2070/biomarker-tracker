@@ -362,3 +362,7 @@ Not medical advice. For information and personal record-keeping, not for diagnos
 The main app and the setup/profile-selection screens share the same two-paragraph footer: the information-only and clinician-review notice, followed by the local-profile, research-search and chosen-AI-model privacy explanation.
 
 Settings → About keeps a short medical-advice and clinician-review notice, a privacy cross-reference explaining where to check what leaves the computer, and GitHub links to [DATA-LICENSES.md](DATA-LICENSES.md), [PRIVACY.md](PRIVACY.md) and [MEDICAL-DISCLOSURE.md](MEDICAL-DISCLOSURE.md). Desktop document links are compact and top-aligned; touch targets remain larger. The footer carries the full purpose wording. The [HTML medical disclosure](apps/web/public/medical-disclosure.html) remains bundled for offline access; keep it aligned with the Markdown wording.
+
+## License
+
+The app's code is [MIT](LICENSE), © 2026 AI 2070. Data it bundles (food tables, life tables, study values and others) keeps its own terms, listed in [DATA-LICENSES.md](DATA-LICENSES.md); the MIT licence doesn't relicense them.
