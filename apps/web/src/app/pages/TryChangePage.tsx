@@ -7,7 +7,7 @@ import { addDays, todayIso } from "@bt/shared/core/dates";
 import { selectLevers } from "@bt/shared/core/evidence";
 import type { Weekday } from "@bt/shared/core/plans";
 import { type ProtocolCategory, safetyLabels, safetyNotes, validateProtocol } from "@bt/shared/core/protocols";
-import { type Flag, flagLatest, groupByBiomarker, isCritical } from "@bt/shared/core/trends";
+import { type Flag, flagLatest, groupByBiomarker, isCritical, sortByDate } from "@bt/shared/core/trends";
 import { trialAfterFrom, trialReadiness, trialRetestDays } from "@bt/shared/core/trial";
 import type { BiomarkerDef, EvidenceClaim, Measurement, SafetyId } from "@bt/shared/core/types";
 import { useState } from "react";
@@ -39,7 +39,8 @@ export function TryChangePage({ marker }: { marker?: string }) {
   const [choice, setChoice] = useState<Choice>();
   if (!all || !protocols) return <p className="text-ink-2">Loading…</p>;
 
-  const byMarker = groupByBiomarker(all);
+  // Saved order is not date order, so the latest reading is only last after sorting.
+  const byMarker = groupByBiomarker(sortByDate(all));
   const flags = new Map<string, Flag>(
     [...byMarker].map(([id, ms]) => [id, BIOMARKER_MAP.get(id) ? flagLatest(BIOMARKER_MAP.get(id)!, ms, profile) : "unknown"]),
   );
