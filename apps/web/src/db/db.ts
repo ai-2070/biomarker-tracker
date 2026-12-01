@@ -559,8 +559,9 @@ export async function importBackup(backup: Backup, mode: ImportMode, database = 
     "rw",
     [database.measurements, database.protocols, database.experiments, database.plans, database.meals, database.checkins, database.settings],
     async () => {
-      await database.checkins.clear();
       if (mode === "replace") {
+        // A JSON backup carries no ticks: replacing the data removes the old ones, merging keeps them.
+        await database.checkins.clear();
         await database.measurements.clear();
         await database.protocols.clear();
         await database.experiments.clear();
@@ -587,13 +588,14 @@ export async function importBackup(backup: Backup, mode: ImportMode, database = 
 export async function deleteEverything(database = db): Promise<void> {
   await database.transaction(
     "rw",
-    [database.measurements, database.protocols, database.experiments, database.plans, database.meals, database.settings],
+    [database.measurements, database.protocols, database.experiments, database.plans, database.meals, database.checkins, database.settings],
     async () => {
       await database.measurements.clear();
       await database.protocols.clear();
       await database.experiments.clear();
       await database.plans.clear();
       await database.meals.clear();
+      await database.checkins.clear();
       await database.settings.clear();
     },
   );

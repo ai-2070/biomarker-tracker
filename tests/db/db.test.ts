@@ -300,6 +300,19 @@ describe("db", () => {
     expect(await db.measurements.get(id)).toBeDefined();
   });
 
+  it("keeps ticks when merging a backup, and clears them when replacing or deleting everything", async () => {
+    const tick = { id: "h|2026-11-27", habitId: "h", date: "2026-11-27" };
+    await db.checkins.put(tick);
+    const backup = await exportAll(new Date(), db);
+    await importBackup(backup, "merge", db);
+    expect(await db.checkins.toArray()).toEqual([tick]);
+    await importBackup(backup, "replace", db);
+    expect(await db.checkins.count()).toBe(0);
+    await db.checkins.put(tick);
+    await deleteEverything(db);
+    expect(await db.checkins.count()).toBe(0);
+  });
+
   it("merge keeps the current profile", async () => {
     await setProfile({ sex: "m" }, db);
     const backup = await exportAll(new Date(), db);
