@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import type http from "node:http";
 import path from "node:path";
+import { demoEcg } from "@bt/shared/core/demo";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createServer } from "../../apps/server/http";
 import * as profiles from "../../apps/server/profiles";
@@ -128,6 +129,28 @@ describe("profiles: one folder per person", () => {
     expect(() => profiles.saveProfileParts(p.id, { checkins: [{ ...ticks[0], id: "h1|2026-11-26" }] })).toThrow(/check-in is damaged/);
     fs.unlinkSync(path.join(p.folder, "checkins.json"));
     expect(profiles.getProfileData(p.id).checkins).toEqual([]);
+  });
+
+  it("keeps ECGs in ecgs.json, and points a document at its file again after a restore", () => {
+    const recording = demoEcg("2026-11-22");
+    const p = profiles.createProfile({ person: { name: "Fay" }, ecgs: [recording] });
+    const file = profiles.addFile(p.id, "clinic.pdf", pdf);
+    const doc = { id: "doc", kind: "document", date: "2026-11-20", source: "Clinic", file: file.name };
+    const gone = { id: "gone", kind: "document", date: "2026-11-19", source: "Clinic", file: "2020-01-01 lost.pdf" };
+    profiles.saveProfileParts(p.id, { ecgs: [recording, doc, gone] });
+    expect(JSON.parse(fs.readFileSync(path.join(p.folder, "ecgs.json"), "utf8"))).toEqual([recording, doc, gone]);
+    const restored = profiles.restoreZip(profiles.backupZip(p.id).data);
+    const ecgs = profiles.getProfileData(restored.id).ecgs;
+    expect(ecgs[0]).toEqual(recording);
+    const kept = ecgs[1] as { file?: string };
+    expect(kept.file).toBe(profiles.listFiles(restored.id)[0]!.name);
+    expect(profiles.readFile(restored.id, kept.file!).data.equals(pdf)).toBe(true);
+    // A file that isn't in the backup isn't pointed at.
+    expect(ecgs[2]).toEqual({ id: "gone", kind: "document", date: "2026-11-19", source: "Clinic" });
+    expect(() => profiles.saveProfileParts(p.id, { ecgs: [{ ...recording, samples: 3 }] })).toThrow(/samples are damaged/);
+    // Profiles made before ECGs have no file.
+    fs.unlinkSync(path.join(p.folder, "ecgs.json"));
+    expect(profiles.getProfileData(p.id).ecgs).toEqual([]);
   });
 
   it("preserves started protocol snapshots through save and zip restore, and rejects corrupted log items", () => {

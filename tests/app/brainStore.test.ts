@@ -41,6 +41,7 @@ vi.mock("../../apps/web/src/db/db", () => ({
     plans: { toArray: mocks.rows },
     meals: { toArray: mocks.rows },
     checkins: { toArray: mocks.rows },
+    ecgs: { toArray: mocks.rows },
     settings: { get: mocks.setting },
   },
   getProfile: mocks.profile,

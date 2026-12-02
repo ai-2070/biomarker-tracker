@@ -6,6 +6,7 @@
  */
 import { type CheckIn, checkInId, itemsOn } from "./checkIns";
 import { addDays, isIsoDate } from "./dates";
+import { type EcgRecording, encodeWave } from "./ecg";
 import type { Meal } from "./meals";
 import type { Plan, PlanItem } from "./plans";
 import type { Experiment, Measurement, Profile, ProtocolEntry } from "./types";
@@ -19,6 +20,8 @@ export interface DemoData {
   meals: Meal[];
   /** What the example person ticked off on Today, over the last weeks. */
   checkins: CheckIn[];
+  /** One made-up ECG: a drawn curve, nobody's recording. */
+  ecgs: EcgRecording[];
 }
 
 /** Canonical units of the markers used here (a test checks them against the knowledge base). */
@@ -117,6 +120,41 @@ export const DEMO_BODY_IDS: readonly string[] = [
 const BODY_IDS = new Set(DEMO_BODY_IDS);
 /** Days of nightly watch data (sleep, HRV) before today. */
 const NIGHTLY_DAYS = 70;
+
+/** A drawn curve in the shape of an ECG (bumps added to a line, with a little wobble). Nobody's recording. */
+export function demoEcg(date: string): EcgRecording {
+  const rate = 512;
+  const random = seeded(20261201);
+  // Height in microvolts, middle and width in seconds from the start of a beat.
+  const bumps = [
+    [90, 0.16, 0.025],
+    [-70, 0.262, 0.009],
+    [950, 0.29, 0.011],
+    [-190, 0.32, 0.011],
+    [230, 0.53, 0.05],
+  ] as const;
+  const microvolts = new Array<number>(rate * 30).fill(0);
+  for (let start = -0.4; start < 30; start += 0.86 + 0.05 * random())
+    for (const [height, middle, width] of bumps) {
+      const at = start + middle;
+      for (let i = Math.max(0, Math.floor((at - width * 5) * rate)); i < Math.min(microvolts.length, (at + width * 5) * rate); i++)
+        microvolts[i]! += height * Math.exp(-((i / rate - at) ** 2) / (2 * width ** 2));
+    }
+  const wave = microvolts.map((v, i) => Math.round(v + 40 * Math.sin(i / rate / 1.9) + (random() - 0.5) * 22));
+  return {
+    id: "example-ecg",
+    kind: "recording",
+    date,
+    time: "08:15",
+    recordedAt: `${date}T08:15:00+01:00`,
+    source: "Apple Watch (example)",
+    result: "Sinus Rhythm",
+    lead: "Lead I",
+    rate,
+    samples: wave.length,
+    wave: encodeWave(wave),
+  };
+}
 
 /**
  * Only the example's body measurements, for example profiles made before body measurements existed.
@@ -585,5 +623,5 @@ export function demoProfile(today: string): DemoData {
   for (let date = addDays(today, -42); date < today; date = addDays(date, 1))
     if (tick() < 0.7) checkins.push({ id: checkInId("example-log-walk-30", date), habitId: "example-log-walk-30", date });
 
-  return { person, measurements, protocols, experiments, plans, meals, checkins };
+  return { person, measurements, protocols, experiments, plans, meals, checkins, ecgs: [demoEcg(addDays(today, -9))] };
 }

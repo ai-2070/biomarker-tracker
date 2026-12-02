@@ -1,10 +1,13 @@
 import { BODY_GROUPS } from "@bt/shared/core/body";
 import { type DoctorReport, type DoctorReportSeries, groupDoctorReportSeries } from "@bt/shared/core/doctorReport";
+import { decodeWave, type EcgEntry, ecgPaper, ecgSeconds } from "@bt/shared/core/ecg";
 import type { Measurement } from "@bt/shared/core/types";
 import { formatValue } from "@bt/shared/core/units";
 import reportGithubQr from "../assets/report-github-qr.svg?inline";
+import type { ReportPages } from "../ecgFile";
 import { CATEGORY_LABEL, displayUnitFor, FLAG_LABEL, formatDate, showMeasurement, showRange, valueUnit } from "../format";
 import { DoctorReportChart } from "./DoctorReportChart";
+import { Strip, traceLabel } from "./EcgTrace";
 import { TIME_LABEL, whenExtras } from "./PlanWhen";
 import { REPO_URL } from "./settings/AboutSettings";
 
@@ -21,7 +24,19 @@ function readingText(series: Pick<DoctorReportSeries, "def">, reading: Measureme
 }
 
 /** Receives only the report builder's sanitized snapshot, never live profile data. */
-export function DoctorReportDocument({ report, units }: { report: DoctorReport; units: Record<string, string> }) {
+export function DoctorReportDocument({
+  report,
+  units,
+  documents,
+  print = false,
+}: {
+  report: DoctorReport;
+  units: Record<string, string>;
+  /** Chosen ECG documents' pages by ECG id, or why one couldn't be added. */
+  documents?: ReadonlyMap<string, ReportPages | string>;
+  /** The copy that is printed: documents laid out sheet by sheet. */
+  print?: boolean;
+}) {
   const profile = report.profile;
   const profileWeightUnit = report.profileWeight ? displayUnitFor(report.profileWeight.def, units[report.profileWeight.def.id]) : "";
   const bmiText = report.profileBmi !== undefined ? `${formatValue(report.profileBmi)} kg/m²` : "Not calculated: needs an exact weight and valid height.";
@@ -343,6 +358,20 @@ export function DoctorReportDocument({ report, units }: { report: DoctorReport; 
                 )}
               </section>
 
+              {report.ecgs.length > 0 && (
+                <section>
+                  <h2>ECG recordings</h2>
+                  <p>
+                    Chosen by the person. Results are the words of the device or clinic that made the recording; this app does not interpret ECGs and worked
+                    nothing out from the traces. A watch records a single lead. Documents are shown as the person added them, with blank borders trimmed,
+                    enlarged or turned to fill the page: not to scale.
+                  </p>
+                  {report.ecgs.map((ecg) => (
+                    <ReportEcg key={ecg.id} ecg={ecg} example={report.example} document={documents?.get(ecg.id)} print={print} />
+                  ))}
+                </section>
+              )}
+
               <section>
                 <h2>Logged medicines, supplements and habits</h2>
                 {!report.includeLog ? (
@@ -426,6 +455,62 @@ export function DoctorReportDocument({ report, units }: { report: DoctorReport; 
   );
 }
 
+/** Six seconds a strip: 150 mm, which fits the page at true size. */
+const REPORT_STRIP_SECONDS = 6;
+
+function ReportEcg({ ecg, example, document, print }: { ecg: EcgEntry; example: boolean; document?: ReportPages | string; print: boolean }) {
+  const wave = ecg.kind === "recording" ? decodeWave(ecg.wave) : undefined;
+  const paper = wave && ecg.kind === "recording" ? ecgPaper(wave, ecg.rate, REPORT_STRIP_SECONDS) : undefined;
+  return (
+    <div className={`doctor-report-ecg doctor-report-ecg-${ecg.kind}`}>
+      <h3>
+        {formatDate(ecg.date)}
+        {ecg.time ? `, ${ecg.time}` : ""} · {ecg.source}
+      </h3>
+      <p>
+        {ecg.kind === "recording" ? "Reported by the device" : "Result as printed"}: {ecg.result ? `“${ecg.result}”` : "not given"}
+        {ecg.kind === "recording" && ecg.symptoms ? `. Symptoms noted on the device: “${ecg.symptoms}”` : ""}
+      </p>
+      {ecg.kind === "recording" && paper ? (
+        <>
+          {example && <p className="doctor-report-small">Made-up trace: not a real person's ECG.</p>}
+          <div role="img" aria-label={traceLabel(ecg)}>
+            {paper.strips.map((s) => (
+              <Strip key={s.from} paper={paper} strip={s} mono className="doctor-report-ecg-strip" style={{ width: `${paper.width}mm` }} />
+            ))}
+          </div>
+          <p className="doctor-report-small">
+            {[ecg.lead, ecgSeconds(ecg), `${Math.round(ecg.rate * 10) / 10} samples a second`, ecg.device].filter(Boolean).join(" · ")}. 25 mm/s and 10 mm/mV
+            when printed at 100 %. No filter applied.{paper.cut && " Parts of the trace go beyond the paper and are cut off."}
+          </p>
+        </>
+      ) : typeof document === "object" ? (
+        <>
+          {(print ? document.print : document.pages.map((src) => ({ src, widthMm: undefined }))).map(({ src, widthMm }, i) => (
+            <img
+              key={i}
+              src={src}
+              alt={`Page ${i + 1} of the original ECG document from ${formatDate(ecg.date)}`}
+              className="doctor-report-ecg-page"
+              style={{ width: widthMm ? `${widthMm}mm` : "100%" }}
+            />
+          ))}
+          {document.total > document.pages.length && (
+            <p className="doctor-report-small">
+              Only the first {document.pages.length} of its {document.total} pages are included; ask for the rest.
+            </p>
+          )}
+        </>
+      ) : (
+        <p className="doctor-report-small">
+          {document ? `The original document couldn't be added: ${document}` : "No file is kept with this entry."} Ask the person for the original.
+        </p>
+      )}
+      {ecg.note && <p className="doctor-report-text">{ecg.note}</p>}
+    </div>
+  );
+}
+
 /** Mounted only while a report preview / direct-body print portal exists. */
 export const DOCTOR_REPORT_PRINT_CSS = `
 .doctor-report-print { display: none; }
@@ -463,6 +548,10 @@ export const DOCTOR_REPORT_PRINT_CSS = `
 .doctor-report-document .doctor-report-secondary { display: block; color: #454b54; font-size: 11px; margin-top: 3px; }
 .doctor-report-document .doctor-report-text { white-space: pre-wrap; }
 .doctor-report-document .doctor-report-chart { margin: 8px 0; }
+.doctor-report-document .doctor-report-ecg-strip { display: block; max-width: 100%; height: auto; border: 0.5px solid #a8a8a8; margin: 0 0 2mm; break-inside: avoid; page-break-inside: avoid; }
+.doctor-report-document .doctor-report-ecg > :is(h3, p:has(+ .doctor-report-ecg-page)) { break-after: avoid; page-break-after: avoid; }
+.doctor-report-document .doctor-report-ecg-recording { break-inside: avoid; page-break-inside: avoid; }
+.doctor-report-document .doctor-report-ecg-page { display: block; max-width: 100%; height: auto; border: 0.5px solid #a8a8a8; margin: 0 0 3mm; break-inside: avoid; page-break-inside: avoid; }
 .doctor-report-document .doctor-report-notes { margin: 6px 0 12px; padding-left: 0; list-style: none; }
 .doctor-report-document .doctor-report-notes li { margin: 3px 0; }
 .doctor-report-document ::selection { background: #dcece6; color: #12161b; }

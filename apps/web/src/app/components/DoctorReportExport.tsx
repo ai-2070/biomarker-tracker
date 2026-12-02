@@ -6,9 +6,11 @@ import { buildTestSummary } from "@bt/shared/core/testSummary";
 import type { Measurement, Profile } from "@bt/shared/core/types";
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { MAX_ECG_PAGES, type ReportPages, reportPages } from "../ecgFile";
 import { formatDate } from "../format";
-import { useDisplayUnits, useProtocols } from "../hooks";
+import { useDisplayUnits, useEcgs, useProtocols } from "../hooks";
 import { BIOMARKER_MAP, CATEGORY_ORDER, fullName, NUTRIENTS } from "../knowledge";
+import { useProfiles } from "../profiles";
 import { DOCTOR_REPORT_PRINT_CSS, DoctorReportDocument } from "./DoctorReportDocument";
 import { More } from "./disclosure";
 import { Button, Card, CheckIcon, cardStyles, cx, inputStyles, labelStyles, Notice } from "./ui";
@@ -17,6 +19,7 @@ import { Button, Card, CheckIcon, cardStyles, cx, inputStyles, labelStyles, Noti
 export function DoctorReportExport({ measurements, profile }: { measurements: Measurement[]; profile: Profile }) {
   const today = todayIso();
   const protocols = useProtocols();
+  const ecgs = useEcgs();
   const createButtonId = useId();
   const units = useDisplayUnits();
   const [from, setFrom] = useState(() => addDays(today, -365));
@@ -26,7 +29,14 @@ export function DoctorReportExport({ measurements, profile }: { measurements: Me
   const [includeNotes, setIncludeNotes] = useState(false);
   const [includeQuestions, setIncludeQuestions] = useState(true);
   const [selection, setSelection] = useState<Set<string> | undefined>();
+  const [ecgIds, setEcgIds] = useState<ReadonlySet<string>>(new Set());
   const [report, setReport] = useState<DoctorReport | null>(null);
+  /** The chosen ECG documents' pages, or why a file couldn't be added. */
+  const [documents, setDocuments] = useState<ReadonlyMap<string, ReportPages | string>>(new Map());
+  const [preparing, setPreparing] = useState(false);
+  /** Goes up with every change, so documents still being drawn for an older choice are dropped. */
+  const attempt = useRef(0);
+  const { active } = useProfiles();
   const [error, setError] = useState("");
   const preview = useRef<HTMLHeadingElement>(null);
   const choices = useMemo(() => {
@@ -39,27 +49,35 @@ export function DoctorReportExport({ measurements, profile }: { measurements: Me
 
   // A changed underlying profile/result must not leave an older, shareable preview on screen.
   useEffect(() => {
+    attempt.current++;
+    setPreparing(false);
     setReport(null);
-  }, [measurements, profile, protocols]);
+  }, [measurements, profile, protocols, ecgs]);
   useEffect(() => {
     if (!report || !preview.current) return;
     preview.current.focus({ preventScroll: true });
     preview.current.scrollIntoView({ block: "start" });
   }, [report]);
 
+  const ecgChoices = (ecgs ?? []).filter((e) => e.date >= from && e.date <= to);
+
   function change(update: () => void) {
     update();
+    attempt.current++;
+    setPreparing(false);
     setReport(null);
     setError("");
   }
 
-  function generate() {
+  async function generate() {
     if (!protocols) return;
+    const mine = ++attempt.current;
     setError("");
     try {
       const built = buildDoctorReport({
         measurements,
         protocols,
+        ecgs: ecgs ?? [],
         profile,
         defs: BIOMARKER_MAP,
         generatedOn: todayIso(),
@@ -70,6 +88,7 @@ export function DoctorReportExport({ measurements, profile }: { measurements: Me
           includeProfile,
           includeLog,
           includeNotes,
+          ecgIds: [...ecgIds],
         },
       });
       // Questions from the latest blood test in the period, the same ones as on the Test summary page.
@@ -91,8 +110,25 @@ export function DoctorReportExport({ measurements, profile }: { measurements: Me
               formatDate,
             })
           : undefined;
+      // Documents are drawn before the preview opens, so printing never misses a page.
+      const drawn = new Map<string, ReportPages | string>();
+      const files = built.ecgs.flatMap((e) => {
+        const entry = ecgs?.find((x) => x.id === e.id);
+        return entry?.kind === "document" && entry.file ? [{ id: e.id, file: entry.file }] : [];
+      });
+      if (files.length && active) {
+        setPreparing(true);
+        for (const { id, file } of files) {
+          drawn.set(id, await reportPages(active.id, file).catch((e: unknown) => (e instanceof Error ? e.message : "The file couldn't be opened.")));
+          if (mine !== attempt.current) return;
+        }
+        setPreparing(false);
+      }
+      setDocuments(drawn);
       setReport(summary ? { ...built, questions: { testDate: summary.date, items: summary.questions } } : built);
     } catch (cause) {
+      if (mine !== attempt.current) return;
+      setPreparing(false);
       setReport(null);
       setError(cause instanceof Error ? cause.message : "Couldn't create this report. Check the dates and try again.");
     }
@@ -217,6 +253,44 @@ export function DoctorReportExport({ measurements, profile }: { measurements: Me
             ))}
           </div>
         </More>
+        {ecgChoices.length > 0 && (
+          <More
+            summary={
+              <>
+                Choose ECGs ({ecgChoices.filter((e) => ecgIds.has(e.id)).length} of {ecgChoices.length} selected)
+              </>
+            }
+            tone="plain"
+            className="border-y border-line py-1"
+          >
+            <div className="flex flex-col pb-3">
+              <p className="text-sm text-ink-2">
+                A recording is printed with its trace at true size (25 mm/s, 10 mm/mV) and the watch's own result. A document is added as it is (up to{" "}
+                {MAX_ECG_PAGES} pages), so a name, birth date or anything else printed on it is in the report too.
+              </p>
+              {ecgChoices.map((e) => (
+                <ReportCheck
+                  key={e.id}
+                  checked={ecgIds.has(e.id)}
+                  onChange={(checked) =>
+                    change(() =>
+                      setEcgIds((current) => {
+                        const next = new Set(current);
+                        if (checked) next.add(e.id);
+                        else next.delete(e.id);
+                        return next;
+                      }),
+                    )
+                  }
+                >
+                  {formatDate(e.date)}
+                  {e.time ? `, ${e.time}` : ""} · {e.source}
+                  {e.result ? ` · “${e.result}”` : ""}
+                </ReportCheck>
+              ))}
+            </div>
+          </More>
+        )}
         <p className="max-w-3xl text-sm text-ink-2">
           This contains health information. Review the preview before sharing. Notes are left out unless you select them.
         </p>
@@ -226,8 +300,8 @@ export function DoctorReportExport({ measurements, profile }: { measurements: Me
           </Notice>
         )}
         <div>
-          <Button id={createButtonId} onClick={generate} disabled={protocols === undefined}>
-            Create doctor report
+          <Button id={createButtonId} onClick={() => void generate()} disabled={protocols === undefined || preparing}>
+            {preparing ? "Adding ECG documents…" : "Create doctor report"}
           </Button>
         </div>
       </Card>
@@ -254,7 +328,7 @@ export function DoctorReportExport({ measurements, profile }: { measurements: Me
             In the print window, choose <strong>Save as PDF</strong> as the destination. Only the report is printed, not Settings or the app navigation.
           </p>
           <div className={cx("min-w-0 overflow-x-auto p-4 sm:p-6", cardStyles)}>
-            <DoctorReportDocument report={report} units={units} />
+            <DoctorReportDocument report={report} units={units} documents={documents} />
           </div>
         </section>
       )}
@@ -263,7 +337,7 @@ export function DoctorReportExport({ measurements, profile }: { measurements: Me
         createPortal(
           <div className="doctor-report-print">
             <style>{DOCTOR_REPORT_PRINT_CSS}</style>
-            <DoctorReportDocument report={report} units={units} />
+            <DoctorReportDocument report={report} units={units} documents={documents} print />
           </div>,
           document.body,
         )}

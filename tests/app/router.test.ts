@@ -32,6 +32,11 @@ describe("router", () => {
     expect(parseHash("#/body?add=1")).toEqual({ name: "add", kind: "body" });
     expect(parseHash("#/add?type=body")).toEqual({ name: "add", kind: "body" });
   });
+  it("opens the ECG list, its form and one ECG", () => {
+    for (const route of [{ name: "ecg" }, { name: "ecg", add: true }, { name: "ecg", id: "apple-1736895927" }] satisfies Route[])
+      expect(parseHash(href(route))).toEqual(route);
+    expect(parseHash("#/ecg/a/b")).toEqual({ name: "not-found" });
+  });
   it("opens Supplementation and a nutrient", () => {
     expect(parseHash("#/supplements")).toEqual({ name: "supplements" });
     expect(parseHash("#/supplements?kind=mineral")).toEqual({ name: "supplements", kind: "mineral" });

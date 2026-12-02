@@ -23,7 +23,7 @@ vi.mock("../../apps/web/src/app/brain/stream", () => ({
 vi.mock("../../apps/web/src/db/db", () => ({
   db: {
     ...Object.fromEntries(
-      ["measurements", "protocols", "experiments", "plans", "meals", "checkins", "settings"].map((name) => [
+      ["measurements", "protocols", "experiments", "plans", "meals", "checkins", "ecgs", "settings"].map((name) => [
         name,
         { toArray: async () => [], get: async () => undefined },
       ]),

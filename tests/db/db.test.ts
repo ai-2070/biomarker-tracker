@@ -1,3 +1,4 @@
+import { demoEcg } from "@bt/shared/core/demo";
 import "fake-indexeddb/auto";
 import { parseBackup } from "@bt/shared/core/backup";
 import { demoProfile } from "@bt/shared/core/demo";
@@ -5,9 +6,11 @@ import { profileDetailsIn } from "@bt/shared/core/profileCompletion";
 import type { BiomarkerDef } from "@bt/shared/core/types";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
+  addEcgDocument,
   addMeasurement,
   addProtocol,
   createExperiment,
+  deleteEcg,
   deleteEverything,
   deleteHabit,
   deleteProtocol,
@@ -22,6 +25,7 @@ import {
   saveBirthMonth,
   saveCountry,
   saveDeviceMeasurements,
+  saveEcgRecordings,
   saveHabit,
   savePlan,
   saveProtocol,
@@ -29,6 +33,7 @@ import {
   startPlan,
   stopPlan,
   TrackerDB,
+  updateEcg,
   watchHabit,
 } from "../../apps/web/src/db/db";
 import bodyFat from "../../knowledge/biomarkers/body_fat.json";
@@ -311,6 +316,38 @@ describe("db", () => {
     await db.checkins.put(tick);
     await deleteEverything(db);
     expect(await db.checkins.count()).toBe(0);
+  });
+
+  it("keeps ECGs when merging a backup, and clears them when replacing or deleting everything", async () => {
+    const ecg = demoEcg("2026-11-22");
+    await saveEcgRecordings([ecg], db);
+    const backup = await exportAll(new Date(), db);
+    await importBackup(backup, "merge", db);
+    expect(await db.ecgs.toArray()).toEqual([ecg]);
+    await importBackup(backup, "replace", db);
+    expect(await db.ecgs.count()).toBe(0);
+    await saveEcgRecordings([ecg], db);
+    await deleteEverything(db);
+    expect(await db.ecgs.count()).toBe(0);
+  });
+
+  it("saves a recording once, lets only its note be edited, and checks documents", async () => {
+    const ecg = demoEcg("2026-11-22");
+    expect(await saveEcgRecordings([ecg], db)).toEqual({ added: 1, updated: 0, full: 0 });
+    await updateEcg(ecg.id, { note: "felt fine", result: "changed", date: "2026-01-01" }, db);
+    expect(await db.ecgs.get(ecg.id)).toEqual({ ...ecg, note: "felt fine" });
+    expect(await saveEcgRecordings([ecg], db)).toEqual({ added: 0, updated: 1, full: 0 });
+    expect((await db.ecgs.get(ecg.id))?.note).toBe("felt fine");
+    await updateEcg(ecg.id, { note: undefined }, db);
+    expect(await db.ecgs.get(ecg.id)).toEqual(ecg);
+
+    const doc = await addEcgDocument({ date: "2026-11-20", source: "Clinic", result: "Normal", time: "09:00" }, db);
+    await updateEcg(doc.id, { date: "2026-11-21", source: "City clinic", time: undefined, result: undefined, note: undefined }, db);
+    expect(await db.ecgs.get(doc.id)).toEqual({ id: doc.id, kind: "document", date: "2026-11-21", source: "City clinic" });
+    await expect(updateEcg(doc.id, { source: "" }, db)).rejects.toThrow(/where the ECG is from/);
+    await expect(addEcgDocument({ date: "2026-02-30", source: "Clinic" }, db)).rejects.toThrow(/valid date/);
+    await deleteEcg(doc.id, db);
+    expect(await db.ecgs.count()).toBe(1);
   });
 
   it("merge keeps the current profile", async () => {

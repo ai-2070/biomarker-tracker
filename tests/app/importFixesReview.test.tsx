@@ -38,7 +38,7 @@ vi.mock("react", async (original) => ({
   useRef: (current: unknown) => ({ current }),
   useEffect: () => {},
 }));
-vi.mock("../../apps/web/src/app/hooks", () => ({ useAllMeasurements: () => state.existing }));
+vi.mock("../../apps/web/src/app/hooks", () => ({ useAllMeasurements: () => state.existing, useEcgs: () => [] }));
 
 type Node = ReactElement<Record<string, unknown>>;
 function elements(tree: ReactNode): Node[] {
@@ -87,6 +87,7 @@ beforeEach(async () => {
   state.loaded = undefined;
   state.saved = undefined;
   await db.measurements.clear();
+  await db.ecgs.clear();
 });
 
 describe("import review consumer boundaries", () => {
@@ -134,6 +135,44 @@ describe("import review consumer boundaries", () => {
     tree = deviceTree();
     expect(text(seriesTree(tree))).toContain("latest 80 kg");
     expect(saveButton(tree).props.disabled).toBe(false);
+  });
+
+  it("finds, reviews and saves ECG recordings, and says which file can't be read", async () => {
+    const csv = (date: string) =>
+      [
+        "Name,Test Person",
+        "Date of Birth,",
+        `Recorded Date,${date}`,
+        "Classification,Sinus Rhythm",
+        "Symptoms,",
+        "Software Version,2.0",
+        'Device,"Watch7,3"',
+        "Sample Rate,512 hertz",
+        "Lead,Lead I",
+        "Unit,µV",
+        "",
+        ...Array(600).fill("12,5"),
+      ].join("\n");
+    let tree = await choose([
+      new File([csv("2026-11-15 08:12:30 +0100")], "ecg_2026-11-15.csv"),
+      new File([csv("2026-11-16 08:12:30 +0100")], "ecg_2026-11-16.csv"),
+      new File([csv("")], "ecg_2026-11-17.csv"),
+    ]);
+    const review = named(tree, "EcgReview");
+    expect((review.props.list as unknown[]).length).toBe(2);
+    expect(text(tree)).toContain("ecg_2026-11-17.csv: this ECG can't be read");
+    const first = (review.props.list as { ecg: { id: string } }[])[0]!.ecg.id;
+    (review.props.onChange as (ids: ReadonlySet<string>, include: boolean) => void)(new Set([first]), false);
+    tree = deviceTree();
+    expect(saveButton(tree).props.disabled).toBe(false);
+    const saved = Promise.withResolvers<void>();
+    state.saved = saved.resolve;
+    (saveButton(tree).props.onClick as () => void)();
+    await saved.promise;
+    const rows = await db.ecgs.toArray();
+    expect(rows.map((e) => e.date)).toEqual(["2026-11-15"]);
+    expect(JSON.stringify(rows)).not.toContain("Test Person");
+    expect(await db.measurements.count()).toBe(0);
   });
 
   it("saves overlapping summary exports as 8000 and 9000 steps, never 16000", async () => {

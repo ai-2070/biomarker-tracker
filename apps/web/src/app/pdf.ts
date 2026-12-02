@@ -16,20 +16,13 @@ export class PdfReadError extends Error {
 /** A PDF's text, or, when any page is a scan (a picture without text), every page with something on it as a picture for Brain. */
 export type PdfContent = { kind: "text"; text: string } | { kind: "pages"; pages: PreparedPhoto[] };
 
-/**
- * Reads a PDF entirely in the browser. pdf.js is loaded on first use; its worker is a bundled local file.
- * Text is never guessed from pictures: a scanned page makes the whole PDF go to Brain as page pictures. Blank pages
- * (or only a page number or a logo) are left out, so they neither make a text PDF count as scanned nor use up pictures.
- */
-export async function readPdf(file: File, progress?: (fraction: number, stage: string) => void): Promise<PdfContent> {
+/** Opens a PDF in the browser. pdf.js is loaded on first use; its worker is a bundled local file. */
+async function openPdf(data: Uint8Array): Promise<PDFDocumentProxy> {
   const pdfjs = await import("pdfjs-dist");
   const workerUrl = (await import("pdfjs-dist/build/pdf.worker.min.mjs?url")).default;
   pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
-
-  const data = new Uint8Array(await file.arrayBuffer());
-  let doc: PDFDocumentProxy;
   try {
-    doc = await pdfjs.getDocument({
+    return await pdfjs.getDocument({
       data,
       // Nothing is fetched: no fonts from outside, no forms.
       disableFontFace: true,
@@ -44,7 +37,15 @@ export async function readPdf(file: File, progress?: (fraction: number, stage: s
     }
     throw new PdfReadError("This file couldn't be read as a PDF.", "invalid");
   }
+}
 
+/**
+ * Reads a PDF entirely in the browser.
+ * Text is never guessed from pictures: a scanned page makes the whole PDF go to Brain as page pictures. Blank pages
+ * (or only a page number or a logo) are left out, so they neither make a text PDF count as scanned nor use up pictures.
+ */
+export async function readPdf(file: File, progress?: (fraction: number, stage: string) => void): Promise<PdfContent> {
+  const doc = await openPdf(new Uint8Array(await file.arrayBuffer()));
   try {
     const lines: string[] = [];
     const info: PdfPageInfo[] = [];
@@ -90,6 +91,25 @@ export async function readPdf(file: File, progress?: (fraction: number, stage: s
     void doc.loadingTask.destroy();
   }
 }
+
+/** A PDF's first pages as pictures, drawn on this computer to look at. Nothing is read from them. */
+export async function drawPdf(data: ArrayBuffer, maxPages: number): Promise<{ pages: string[]; total: number }> {
+  const doc = await openPdf(new Uint8Array(data));
+  try {
+    const pages: string[] = [];
+    for (let i = 1; i <= Math.min(doc.numPages, maxPages); i++) {
+      const page = await doc.getPage(i);
+      pages.push((await drawPage(page, VIEW_SIDE)).canvas.toDataURL("image/png"));
+      page.cleanup();
+    }
+    return { pages, total: doc.numPages };
+  } finally {
+    void doc.loadingTask.destroy();
+  }
+}
+
+/** Longest side of a page drawn to look at: fine ECG lines stay sharp. */
+const VIEW_SIDE = 2200;
 
 /** Longest side of the small drawing that tells a scanned page from a blank one. */
 const THUMBNAIL_SIDE = 200;

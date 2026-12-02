@@ -1,4 +1,5 @@
 import type { CheckIn } from "@bt/shared/core/checkIns";
+import { type EcgEntry, sortEcgs } from "@bt/shared/core/ecg";
 import { type IntakeItem, validateIntakeItems } from "@bt/shared/core/intake";
 import type { Meal } from "@bt/shared/core/meals";
 import { withPhenoAgeGap } from "@bt/shared/core/phenoageWatch";
@@ -64,6 +65,11 @@ export function useMeals(): Meal[] | undefined {
 /** Everything ticked off on the Today dashboard. */
 export function useCheckIns(): CheckIn[] | undefined {
   return useLiveQuery(() => db.checkins.toArray(), []);
+}
+
+/** All ECGs, newest first, live. `undefined` while loading. */
+export function useEcgs(): EcgEntry[] | undefined {
+  return useLiveQuery(async () => sortEcgs(await db.ecgs.toArray()), []);
 }
 
 /** Whether a CSS media query matches, updating when it changes (e.g. the window is resized). */

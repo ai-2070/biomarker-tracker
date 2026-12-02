@@ -2,6 +2,7 @@ import { parseBackup } from "@bt/shared/core/backup";
 import { adherence, checkInsError, dayPlan } from "@bt/shared/core/checkIns";
 import { addDays } from "@bt/shared/core/dates";
 import { DEMO_BODY_IDS, DEMO_UNITS, demoBodyMeasurements, demoProfile } from "@bt/shared/core/demo";
+import { ecgsError } from "@bt/shared/core/ecg";
 import { analyzeMarker } from "@bt/shared/core/experiments";
 import { validateMeal } from "@bt/shared/core/meals";
 import { summarizePhenoAge } from "@bt/shared/core/phenoageDraws";
@@ -40,6 +41,7 @@ describe("example profile (made-up data)", () => {
     expect(demo.meals.map((m) => validateMeal(m))).toEqual([[]]);
     expect(running[1]!.items[0]!.mealId).toBe(demo.meals[0]!.id);
     expect(checkInsError(demo.checkins)).toBeUndefined();
+    expect(ecgsError(demo.ecgs)).toBeUndefined();
     // Today only the morning items are ticked so far.
     const now = dayPlan(demo.protocols, demo.checkins, today);
     expect(now.groups.find((g) => g.when === "morning")!.tasks.every((t) => t.done)).toBe(true);

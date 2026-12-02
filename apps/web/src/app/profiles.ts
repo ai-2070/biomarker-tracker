@@ -7,6 +7,7 @@ import { createBackup, parseBackup } from "@bt/shared/core/backup";
 import { checkInsError } from "@bt/shared/core/checkIns";
 import { todayIso } from "@bt/shared/core/dates";
 import { demoProfile } from "@bt/shared/core/demo";
+import { ecgsError } from "@bt/shared/core/ecg";
 import { validateMeal } from "@bt/shared/core/meals";
 import { validatePlan } from "@bt/shared/core/plans";
 import type { Profile } from "@bt/shared/core/types";
@@ -41,16 +42,17 @@ export async function loadedProfileId(): Promise<string | null> {
 
 /** Everything in this browser, as saved to a profile folder. */
 export async function browserData(expectedId?: string): Promise<ProfileData> {
-  return db.transaction("r", [db.measurements, db.protocols, db.experiments, db.plans, db.meals, db.checkins, db.settings], async () => {
+  return db.transaction("r", [db.measurements, db.protocols, db.experiments, db.plans, db.meals, db.checkins, db.ecgs, db.settings], async () => {
     if (expectedId !== undefined && (await loadedProfileId()) !== expectedId)
       throw new Error("Another profile owns this browser's working copy. Reload before editing.");
-    const [measurements, protocols, experiments, plans, meals, checkins, person, settings] = await Promise.all([
+    const [measurements, protocols, experiments, plans, meals, checkins, ecgs, person, settings] = await Promise.all([
       db.measurements.toArray(),
       db.protocols.toArray(),
       db.experiments.toArray(),
       db.plans.toArray(),
       db.meals.toArray(),
       db.checkins.toArray(),
+      db.ecgs.toArray(),
       getProfile(),
       db.settings.toArray(),
     ]);
@@ -62,6 +64,7 @@ export async function browserData(expectedId?: string): Promise<ProfileData> {
       plans,
       meals,
       checkins,
+      ecgs,
       settings: Object.fromEntries(settings.filter((s) => !BROWSER_KEYS.has(s.key)).map((s) => [s.key, s.value])),
     };
   });
@@ -94,7 +97,7 @@ export function claimWorkingCopy(): Promise<void> {
 export async function hasBrowserData(): Promise<boolean> {
   const d = await browserData();
   return (
-    d.measurements.length + d.protocols.length + d.experiments.length + d.plans.length + d.meals.length + d.checkins.length > 0 ||
+    d.measurements.length + d.protocols.length + d.experiments.length + d.plans.length + d.meals.length + d.checkins.length + d.ecgs.length > 0 ||
     Object.values(d.person).some((v) => v !== undefined && v !== "") ||
     Object.keys(d.settings).length > 0
   );
@@ -117,12 +120,22 @@ export async function loadIntoBrowser(id: string): Promise<void> {
   }
   const checkinsProblem = checkInsError(d.checkins ?? []);
   if (checkinsProblem) throw new Error(checkinsProblem);
+  const ecgProblem = ecgsError(d.ecgs ?? []);
+  if (ecgProblem) throw new Error(ecgProblem);
   await flushSaving();
   const previous = syncing?.id;
   stopSaving();
   try {
-    await db.transaction("rw", [db.measurements, db.protocols, db.experiments, db.plans, db.meals, db.checkins, db.settings], async () => {
-      await Promise.all([db.measurements.clear(), db.protocols.clear(), db.experiments.clear(), db.plans.clear(), db.meals.clear(), db.checkins.clear()]);
+    await db.transaction("rw", [db.measurements, db.protocols, db.experiments, db.plans, db.meals, db.checkins, db.ecgs, db.settings], async () => {
+      await Promise.all([
+        db.measurements.clear(),
+        db.protocols.clear(),
+        db.experiments.clear(),
+        db.plans.clear(),
+        db.meals.clear(),
+        db.checkins.clear(),
+        db.ecgs.clear(),
+      ]);
       const keep = (await db.settings.toArray()).filter((s) => s.key === "ai");
       await db.settings.clear();
       await db.measurements.bulkPut(d.measurements);
@@ -131,6 +144,7 @@ export async function loadIntoBrowser(id: string): Promise<void> {
       await db.plans.bulkPut(d.plans ?? []);
       await db.meals.bulkPut(d.meals ?? []);
       await db.checkins.bulkPut(d.checkins ?? []);
+      await db.ecgs.bulkPut(d.ecgs ?? []);
       await db.settings.bulkPut([
         ...keep,
         ...Object.entries(d.settings).map(([key, value]) => ({ key, value })),
@@ -351,11 +365,12 @@ export async function createExampleProfile(mode: "folders" | "browser", to = "#/
     createBackup({ profile: d.person, measurements: d.measurements, protocols: d.protocols, experiments: d.experiments }, new Date()),
     "replace",
   );
-  await db.transaction("rw", [db.plans, db.meals, db.checkins], async () => {
-    await Promise.all([db.plans.clear(), db.meals.clear(), db.checkins.clear()]);
+  await db.transaction("rw", [db.plans, db.meals, db.checkins, db.ecgs], async () => {
+    await Promise.all([db.plans.clear(), db.meals.clear(), db.checkins.clear(), db.ecgs.clear()]);
     await db.plans.bulkPut(d.plans);
     await db.meals.bulkPut(d.meals);
     await db.checkins.bulkPut(d.checkins);
+    await db.ecgs.bulkPut(d.ecgs);
   });
   await setOnboarded();
   location.hash = to;

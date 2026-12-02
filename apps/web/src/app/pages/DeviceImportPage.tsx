@@ -1,6 +1,8 @@
 import { Checkbox } from "@base-ui/react/checkbox";
 import { Select } from "@base-ui/react/select";
 import { BODY_FIELDS, type BodyField, DAILY_TOTAL_FIELDS, SLEEP_FIELDS } from "@bt/shared/core/body";
+import { type EcgRecording, sortEcgs } from "@bt/shared/core/ecg";
+import { isAppleEcgPath, MAX_ECG_FILE, parseAppleEcg } from "@bt/shared/core/importers/appleEcg";
 import {
   appleRecords,
   type DailySeries,
@@ -19,13 +21,13 @@ import { validSleepSessions } from "@bt/shared/core/sleepSessions";
 import type { Measurement } from "@bt/shared/core/types";
 import { listUnits, matchUnit, toCanonical } from "@bt/shared/core/units";
 import { useMemo, useState } from "react";
-import { saveDeviceMeasurements } from "../../db/db";
+import { saveDeviceMeasurements, saveEcgRecordings } from "../../db/db";
 import { More } from "../components/disclosure";
 import { monthFirst } from "../components/LabReview";
 import { UnitSelect } from "../components/UnitSelect";
 import { Button, Card, CheckIcon, ChevronDownIcon, cx, LinkButton, Notice, PageTitle } from "../components/ui";
 import { formatDate, showValue } from "../format";
-import { useAllMeasurements } from "../hooks";
+import { useAllMeasurements, useEcgs } from "../hooks";
 import { BIOMARKER_MAP, shortName } from "../knowledge";
 import { href } from "../router";
 
@@ -41,6 +43,8 @@ interface Row {
 
 interface Read {
   rows: Row[];
+  /** ECG recordings in an Apple Health export, newest first. */
+  ecgs: { ecg: EcgRecording; include: boolean }[];
   skipped: { file: string; what: string; reason: string; family?: string }[];
   ignored: { file: string; columns: string[]; family?: string }[];
   problems: string[];
@@ -157,7 +161,7 @@ const pickStyles =
 const SOURCES: [string, string][] = [
   [
     "Apple Health",
-    "Health app → your picture → Export All Health Data. Choose the zip (or export.xml): heart rate, blood oxygen, sleep stages, workouts, weight and more. Apple's HRV is a different measure (SDNN) and isn't imported.",
+    "Health app → your picture → Export All Health Data. Choose the zip (or export.xml): heart rate, blood oxygen, sleep stages, workouts, weight, ECG recordings and more. Apple's HRV is a different measure (SDNN) and isn't imported.",
   ],
   [
     "Fitbit",
@@ -182,17 +186,19 @@ const SOURCES: [string, string][] = [
 
 export function DeviceImportPage() {
   const existing = useAllMeasurements();
+  const savedEcgs = useEcgs();
   const [read, setRead] = useState<Read | null>(null);
   const [busy, setBusy] = useState<{ file: string; fraction: number; of?: string } | null>(null);
-  const [saved, setSaved] = useState<{ readings: number; kinds: number; updated: number } | null>(null);
+  const [saved, setSaved] = useState<{ readings: number; kinds: number; updated: number; ecgs: number; ecgsFull: number } | null>(null);
 
   async function onFiles(files: File[]) {
     if (files.length === 0) return;
     setSaved(null);
-    const out: Read = { rows: [], skipped: [], ignored: [], problems: [], empty: [] };
+    const out: Read = { rows: [], ecgs: [], skipped: [], ignored: [], problems: [], empty: [] };
     setBusy({ file: "the files", fraction: 0 });
     const sources = await expand(files, out.problems);
     const candidates = new Map<string, Candidate>();
+    const ecgs: EcgRecording[] = [];
     for (const [i, src] of sources.entries()) {
       const name = src.path.split("/").pop()!;
       setBusy({ file: name, fraction: i / Math.max(sources.length, 1), ...(sources.length > 1 ? { of: `${i + 1} of ${sources.length}` } : {}) });
@@ -202,6 +208,12 @@ export function DeviceImportPage() {
           out.rows.push(...r.rows);
           out.skipped.push(...r.skipped);
           if (r.rows.length === 0) out.empty.push(name);
+          continue;
+        }
+        if (isAppleEcgPath(src.path)) {
+          const r = src.size > MAX_ECG_FILE ? { ok: false as const, error: "it is too big" } : parseAppleEcg(await src.text());
+          if (r.ok) ecgs.push(r.ecg);
+          else out.problems.push(`${name}: this ECG can't be read (${r.error}).`);
           continue;
         }
         if (src.size > MAX_TEXT) {
@@ -224,6 +236,7 @@ export function DeviceImportPage() {
       if (series.days.length > 0)
         out.rows.push({ key: `${c.family}|${c.header}`, file: c.files > 1 ? `${c.files} files like ${c.file}` : c.file, include: true, remap: make, series });
     }
+    out.ecgs = sortEcgs([...new Map(ecgs.map((e) => [e.id, e])).values()]).map((ecg) => ({ ecg, include: true }));
     if (sources.length === 0 && out.problems.length === 0)
       out.problems.push("None of the chosen files can be read here. Choose CSV, JSON or zip files, Apple's export.xml, or a folder.");
     setBusy(null);
@@ -254,14 +267,15 @@ export function DeviceImportPage() {
       }
     }
     const result = await saveDeviceMeasurements(toSave);
-    setSaved({ readings: result.added + result.updated, kinds: kinds.size, updated: result.updated });
+    const ecg = await saveEcgRecordings(read.ecgs.filter((x) => x.include).map((x) => x.ecg));
+    setSaved({ readings: result.added + result.updated, kinds: kinds.size, updated: result.updated, ecgs: ecg.added + ecg.updated, ecgsFull: ecg.full });
     setRead(null);
   }
 
   const update = (key: string, patch: (r: Row) => Row) => setRead((s) => (s ? { ...s, rows: s.rows.map((r) => (r.key === key ? patch(r) : r)) } : s));
   const importActions = read && (
     <div className="flex flex-wrap gap-2">
-      <Button onClick={() => void save()} disabled={!read.rows.some((r) => r.include && r.series.days.length > 0)}>
+      <Button onClick={() => void save()} disabled={!read.rows.some((r) => r.include && r.series.days.length > 0) && !read.ecgs.some((x) => x.include)}>
         Save
       </Button>
       <Button variant="quiet" onClick={() => setRead(null)}>
@@ -285,13 +299,30 @@ export function DeviceImportPage() {
       {saved && (
         <Notice
           role="status"
-          title={`Saved ${saved.readings} daily ${saved.readings === 1 ? "value" : "values"} for ${saved.kinds} ${saved.kinds === 1 ? "measurement" : "measurements"}`}
+          title={`Saved ${[
+            ...(saved.readings > 0 || saved.ecgs === 0
+              ? [
+                  `${saved.readings} daily ${saved.readings === 1 ? "value" : "values"} for ${saved.kinds} ${saved.kinds === 1 ? "measurement" : "measurements"}`,
+                ]
+              : []),
+            ...(saved.ecgs > 0 ? [`${saved.ecgs} ${saved.ecgs === 1 ? "ECG" : "ECGs"}`] : []),
+          ].join(" and ")}`}
           className="mb-5"
         >
           {saved.updated > 0 && `${saved.updated} existing daily ${saved.updated === 1 ? "value was" : "values were"} updated. `}
           <a href={href({ name: "body" })} className="font-medium text-accent">
             See them on Body
           </a>
+          {saved.ecgs > 0 && (
+            <>
+              {" · "}
+              <a href={href({ name: "ecg" })} className="font-medium text-accent">
+                See the ECGs
+              </a>
+            </>
+          )}
+          {saved.ecgsFull > 0 &&
+            ` ${saved.ecgsFull} older ${saved.ecgsFull === 1 ? "ECG was" : "ECGs were"} left out: this profile can't hold more recordings. Delete some to make room.`}
         </Notice>
       )}
 
@@ -389,6 +420,13 @@ export function DeviceImportPage() {
               </ul>
             </Card>
           )}
+          {read.ecgs.length > 0 && (
+            <EcgReview
+              list={read.ecgs}
+              saved={new Set((savedEcgs ?? []).map((e) => e.id))}
+              onChange={(ids, include) => setRead((s) => (s ? { ...s, ecgs: s.ecgs.map((x) => (ids.has(x.ecg.id) ? { ...x, include } : x)) } : s))}
+            />
+          )}
           {read.skipped.length > 0 && (
             <Card className="flex flex-col gap-2">
               <h2 className="font-serif text-xl font-normal">Not imported</h2>
@@ -429,6 +467,61 @@ export function DeviceImportPage() {
         </div>
       )}
     </>
+  );
+}
+
+/** The ECG recordings found: date and the watch's own result, quoted. Nothing is read from the traces. */
+function EcgReview({
+  list,
+  saved,
+  onChange,
+}: {
+  list: Read["ecgs"];
+  saved: ReadonlySet<string>;
+  onChange: (ids: ReadonlySet<string>, include: boolean) => void;
+}) {
+  const chosen = list.filter((x) => x.include).length;
+  return (
+    <Card className="flex flex-col gap-3">
+      <h2 className="font-serif text-2xl font-normal">Found {list.length === 1 ? "one ECG" : `${list.length} ECGs`}</h2>
+      <p className="max-w-3xl text-ink-2">
+        Each is kept with its trace and the watch's own result. The name and birth date in the files aren't kept. The app never interprets an ECG.
+      </p>
+      {list.length > 1 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="secondary" onClick={() => onChange(new Set(list.map((x) => x.ecg.id)), chosen < list.length)}>
+            {chosen < list.length ? "Select all" : "Select none"}
+          </Button>
+          <span className="text-sm text-ink-2">
+            {chosen} of {list.length} selected
+          </span>
+        </div>
+      )}
+      <ul className="flex max-h-96 flex-col divide-y divide-line overflow-y-auto">
+        {list.map(({ ecg, include }) => (
+          <li key={ecg.id} className="flex items-start gap-3 py-2">
+            <Checkbox.Root
+              checked={include}
+              onCheckedChange={(v) => onChange(new Set([ecg.id]), v)}
+              aria-label={`Import the ECG from ${formatDate(ecg.date)}${ecg.time ? `, ${ecg.time}` : ""}`}
+              className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border-2 border-line-strong bg-surface text-accent-ink data-checked:border-accent data-checked:bg-accent"
+            >
+              <Checkbox.Indicator className="flex data-unchecked:hidden">
+                <CheckIcon />
+              </Checkbox.Indicator>
+            </Checkbox.Root>
+            <p className="min-w-0">
+              {formatDate(ecg.date)}
+              {ecg.time ? `, ${ecg.time}` : ""}
+              <span className="text-ink-2">
+                {ecg.result ? ` · the watch reported “${ecg.result}”` : " · no result in the file"}
+                {saved.has(ecg.id) ? " · already saved" : ""}
+              </span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </Card>
   );
 }
 

@@ -1,3 +1,4 @@
+import { demoEcg } from "@bt/shared/core/demo";
 import { buildDoctorReport, type DoctorReportInput, groupDoctorReportSeries } from "@bt/shared/core/doctorReport";
 import type { BiomarkerDef, Measurement, ProtocolEntry } from "@bt/shared/core/types";
 import { describe, expect, it } from "vitest";
@@ -46,6 +47,23 @@ function fixture(): DoctorReportInput {
 }
 
 describe("buildDoctorReport", () => {
+  it("includes only chosen ECGs in the period, names no file, and leaves notes out unless asked", () => {
+    const input = fixture();
+    const inside = { ...demoEcg("2026-10-01"), note: "private" };
+    input.ecgs = [
+      inside,
+      { ...demoEcg("2025-10-01"), id: "before" },
+      { id: "doc", kind: "document", date: "2026-10-05", source: "Clinic", result: "Normal", file: "clinic.pdf", note: "private" },
+      { id: "not-chosen", kind: "document", date: "2026-10-06", source: "Clinic" },
+    ];
+    expect(buildDoctorReport(input).ecgs).toEqual([]);
+    input.options.ecgIds = ["example-ecg", "before", "doc"];
+    const { note: _note, ...plain } = inside;
+    expect(buildDoctorReport(input).ecgs).toEqual([{ id: "doc", kind: "document", date: "2026-10-05", source: "Clinic", result: "Normal" }, plain]);
+    input.options.includeNotes = true;
+    expect(buildDoctorReport(input).ecgs.map((e) => e.note)).toEqual(["private", "private"]);
+  });
+
   it("rejects impossible, reversed and future date ranges, including an invalid report date", () => {
     for (const [from, to, generatedOn] of [
       ["2026-02-30", "2026-10-31", "2026-10-31"],

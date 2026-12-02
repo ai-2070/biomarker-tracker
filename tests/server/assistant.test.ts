@@ -45,6 +45,9 @@ const snapshot: HealthSnapshot = {
 describe("health tools", () => {
   it("validates the snapshot like a backup file", () => {
     expect(parseSnapshot({ measurements: [m("a", "ferritin", "2024-01-01", 10)] }).ok).toBe(true);
+    // A page that sent whole ECGs would still not get a trace, file or note to the model.
+    const ecgs = parseSnapshot({ ecgs: [{ date: "2026-11-22", source: "Apple Watch", result: "Sinus Rhythm", wave: "AAAA", note: "private", file: "x.pdf" }] });
+    expect(ecgs.ok && ecgs.snapshot.ecgs).toEqual([{ date: "2026-11-22", source: "Apple Watch", result: "Sinus Rhythm" }]);
     expect(parseSnapshot({ measurements: [{ id: "broken" }] }).ok).toBe(false);
   });
 

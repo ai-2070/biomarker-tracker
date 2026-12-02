@@ -59,6 +59,7 @@ describe("profile detail preparation", () => {
     expect(JSON.stringify(result)).not.toContain('"value"');
     expect(snapshot.profile).toMatchObject({ heightCm: 180, birthMonth: "1984-04" });
     expect(await call(tools, "get_body_summary", {})).toMatchObject({ bmi: { value: 25 } });
+    expect(await call(tools, "get_body_summary", {})).not.toHaveProperty("ecgs");
   });
 
   it("does not complete the profile without typed text or accept document/history quotes or overwrites", async () => {

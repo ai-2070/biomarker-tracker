@@ -1,5 +1,6 @@
 import { BODY_GROUPS, bmi, bmrMifflinTerms } from "./body";
 import { isIsoDate } from "./dates";
+import { type EcgEntry, sortEcgs } from "./ecg";
 import { ageAt, isBirthMonth } from "./phenoageDraws";
 import type { Flag, ResolvedRange } from "./trends";
 import { flagMeasurement, resolveRange, sortByDate } from "./trends";
@@ -12,6 +13,8 @@ export interface DoctorReportOptions {
   includeProfile: boolean;
   includeLog: boolean;
   includeNotes: boolean;
+  /** ECGs chosen for the report; none by default. */
+  ecgIds?: readonly string[];
 }
 
 export interface DoctorReportReading {
@@ -74,6 +77,8 @@ export interface DoctorReport {
   logs: ProtocolEntry[];
   includeLog: boolean;
   includeNotes: boolean;
+  /** Chosen ECGs within the period, newest first. Documents name no file here: the page adds their pages. */
+  ecgs: EcgEntry[];
   /** Questions from the test summary (`testSummary.ts`) of the latest blood test in the period, when chosen. */
   questions?: { testDate: string; items: string[] };
 }
@@ -81,6 +86,7 @@ export interface DoctorReport {
 export interface DoctorReportInput {
   measurements: readonly Measurement[];
   protocols: readonly ProtocolEntry[];
+  ecgs?: readonly EcgEntry[];
   profile: Profile;
   defs: ReadonlyMap<string, BiomarkerDef>;
   options: DoctorReportOptions;
@@ -170,6 +176,11 @@ export function buildDoctorReport(input: DoctorReportInput): DoctorReport {
     logs,
     includeLog,
     includeNotes,
+    ecgs: sortEcgs((input.ecgs ?? []).filter((e) => options.ecgIds?.includes(e.id) && e.date >= from && e.date <= to)).map((e) => {
+      const { note, ...rest } = e;
+      if (rest.kind === "document") delete rest.file;
+      return { ...rest, ...(includeNotes && note !== undefined ? { note } : {}) };
+    }),
   };
   if (includeProfile) {
     const { name, sex, birthMonth, heightCm, country, diet, smoking, conditions, allergies, notes } = profile;

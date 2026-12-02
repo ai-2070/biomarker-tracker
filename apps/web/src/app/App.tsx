@@ -44,6 +44,7 @@ const WholeFoodPage = lazy(() => import("./pages/WholeFoodsPage").then((m) => ({
 const LifestylePage = lazy(() => import("./pages/LifestylePage").then((m) => ({ default: m.LifestylePage })));
 const LifestyleItemPage = lazy(() => import("./pages/LifestylePage").then((m) => ({ default: m.LifestyleItemPage })));
 const NutrientPage = lazy(() => import("./pages/NutrientPage").then((m) => ({ default: m.NutrientPage })));
+const EcgPage = lazy(() => import("./pages/EcgPage").then((m) => ({ default: m.EcgPage })));
 const TryChangePage = lazy(() => import("./pages/TryChangePage").then((m) => ({ default: m.TryChangePage })));
 const PlansPage = lazy(() => import("./pages/PlansPage").then((m) => ({ default: m.PlansPage })));
 const PlanPage = lazy(() => import("./pages/PlanPage").then((m) => ({ default: m.PlanPage })));
@@ -202,6 +203,8 @@ function Page({ route, root, mode }: { route: Route; root?: string; mode: "folde
       return <SupplementsPage kind={route.kind} />;
     case "nutrient":
       return <NutrientPage key={route.id} id={route.id} />;
+    case "ecg":
+      return <EcgPage key={route.id ?? ""} id={route.id} add={route.add === true} />;
     case "try":
       return <TryChangePage key={route.marker ?? ""} marker={route.marker} />;
     case "plans":

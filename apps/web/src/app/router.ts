@@ -22,6 +22,8 @@ export type Route =
   | { name: "body" }
   /** Reading export files from watches, rings and phone apps. */
   | { name: "device-import" }
+  /** ECG recordings and documents; with an id, one of them. `add` opens the form for a document. */
+  | { name: "ecg"; id?: string; add?: true }
   | { name: "overview"; show?: ResultsFilter }
   | { name: "soon"; section: SoonSection }
   | { name: "add"; marker?: string; kind?: "body" }
@@ -70,6 +72,8 @@ export function parseHash(hash: string): Route {
     const date = params.get("date");
     return date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? { name: "test-summary", date } : { name: "test-summary" };
   }
+  if (parts[0] === "ecg" && parts.length === 1) return params.has("add") ? { name: "ecg", add: true } : { name: "ecg" };
+  if (parts[0] === "ecg" && parts[1] && parts.length === 2) return { name: "ecg", id: parts[1] };
   if (parts[0] === "body" && parts[1] === "import" && parts.length === 2) return { name: "device-import" };
   if ((parts[0] === "body" && parts.length === 1) || (parts[0] === "soon" && parts[1] === "body" && parts.length === 2))
     return params.has("add") ? { name: "add", kind: "body" } : { name: "body" };
@@ -153,6 +157,8 @@ export function href(route: Route): string {
       return route.year ? `#/blood/summary/year?year=${route.year}` : "#/blood/summary/year";
     case "body":
       return "#/body";
+    case "ecg":
+      return route.id ? `#/ecg/${encodeURIComponent(route.id)}` : route.add ? "#/ecg?add=1" : "#/ecg";
     case "device-import":
       return "#/body/import";
     case "add":

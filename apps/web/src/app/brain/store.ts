@@ -2,6 +2,7 @@ import { MAX_PHOTOS } from "@bt/shared/core/aiProviders";
 import { type AssistantProposalContext, type ProposalIntent, proposalIntent, proposalIssue } from "@bt/shared/core/assistantProposal";
 import { parseChangeRequest } from "@bt/shared/core/brainChanges";
 import { addDays, todayIso } from "@bt/shared/core/dates";
+import { ecgsForBrain } from "@bt/shared/core/ecg";
 import { type HabitProposal, parseHabitProposal } from "@bt/shared/core/habitProposal";
 import { type ParsedReport, parseLabText, withTestDate } from "@bt/shared/core/importers/labText";
 import { criticalResults, parseResultProposal, proposalKind } from "@bt/shared/core/importers/resultProposal";
@@ -517,14 +518,15 @@ export async function addFiles(files: File[]): Promise<void> {
 
 /** What the assistant may read: the open profile. Birth month only becomes an age on the local server. */
 async function snapshot() {
-  return db.transaction("r", [db.measurements, db.protocols, db.experiments, db.plans, db.meals, db.checkins, db.settings], async () => {
-    const [measurements, protocols, experiments, plans, meals, checkins, profile, expiration, loaded, activity] = await Promise.all([
+  return db.transaction("r", [db.measurements, db.protocols, db.experiments, db.plans, db.meals, db.checkins, db.ecgs, db.settings], async () => {
+    const [measurements, protocols, experiments, plans, meals, checkins, ecgs, profile, expiration, loaded, activity] = await Promise.all([
       db.measurements.toArray(),
       db.protocols.toArray(),
       db.experiments.toArray(),
       db.plans.toArray(),
       db.meals.toArray(),
       db.checkins.toArray(),
+      db.ecgs.toArray(),
       getProfile(),
       db.settings.get(EXPIRATION_KEY),
       db.settings.get(LOADED_PROFILE_KEY),
@@ -540,6 +542,8 @@ async function snapshot() {
       meals,
       // The last year of ticks is enough for how often each habit was kept to.
       checkins: checkins.filter((c) => c.date >= addDays(todayIso(), -365)),
+      // Dates and quoted results only: never the trace, the file or the note.
+      ecgs: ecgsForBrain(ecgs),
       profile: assistantProfile(profile),
       name: profile.name,
       identity,

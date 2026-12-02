@@ -2,12 +2,13 @@ import { BODY_GROUPS, FITNESS_FIELDS } from "@bt/shared/core/body";
 import { buildDashboard } from "@bt/shared/core/dashboard";
 import { todayIso } from "@bt/shared/core/dates";
 import { DEMO_BODY_IDS, demoBodyMeasurements } from "@bt/shared/core/demo";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { addMeasurements } from "../../db/db";
 import { CriticalBanner } from "../components/CriticalBanner";
 import { ActiveTimeFigure, StepsFigure } from "../components/dashboard/activity";
 import { BodyEntryForm } from "../components/dashboard/BodyEntryForm";
 import { BloodPressureFigure, BmiFigure, BmrFigure, GlucoseFigure, inBodyOrder, LatestFigure, WaistFigure, WeightFigure } from "../components/dashboard/body";
+import { EcgSection } from "../components/dashboard/ecg";
 import { FitnessFigure } from "../components/dashboard/fitness";
 import { FitnessAgeFigure } from "../components/dashboard/fitnessAge";
 import { HeartAgeFigure } from "../components/dashboard/heartAge";
@@ -17,7 +18,7 @@ import { PlusIcon } from "../components/icons";
 import { SavedResults } from "../components/SavedResults";
 import { Button, Card, LinkButton, Notice, PageTitle } from "../components/ui";
 import { formatDate, lowerFirst } from "../format";
-import { useAllMeasurements, useExperiments, useProfile, useProtocols } from "../hooks";
+import { useAllMeasurements, useEcgs, useExperiments, useProfile, useProtocols } from "../hooks";
 import { BIOMARKER_MAP, bodyOnly } from "../knowledge";
 import { href } from "../router";
 
@@ -47,6 +48,7 @@ export function BodyPage() {
   const protocols = useProtocols();
   const experiments = useExperiments();
   const profile = useProfile();
+  const ecgs = useEcgs();
   const today = todayIso();
   const [saved, setSaved] = useState(0);
   const [managing, setManaging] = useState(false);
@@ -116,6 +118,7 @@ export function BodyPage() {
       )}
       {profile.example && <ExampleBodyData have={new Set(body.map((m) => m.biomarkerId))} />}
       {empty && form}
+      {empty && ecgs && ecgs.length > 0 && <EcgSection ecgs={ecgs} />}
 
       {!empty && (
         <>
@@ -123,53 +126,56 @@ export function BodyPage() {
             // Charts for what the figures above don't already show (each figure opens its own chart).
             const markers = inBodyOrder(d.markers.filter((m) => (g.fields as readonly string[]).includes(m.def.id) && !FIGURED.has(m.def.id)));
             return (
-              <section key={g.id} aria-labelledby={`body-${g.id}`} className="flex flex-col gap-3">
-                <h2 id={`body-${g.id}`} className="font-serif text-2xl font-normal">
-                  {g.title}
-                </h2>
-                <div className="stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
-                  {g.id === "size" && (
-                    <>
-                      <WeightFigure ms={body} />
-                      <WaistFigure ms={body} profile={profile} />
-                      <WaistToHeightFigure ms={body} profile={profile} />
-                      <BmiFigure ms={body} profile={profile} />
-                      <LatestFigure ms={body} id="body_fat" label="Body fat" profile={profile} className="col-span-2" chart />
-                      <BmrFigure ms={body} profile={profile} className="col-span-2" />
-                    </>
-                  )}
-                  {g.id === "heart" && (
-                    <>
-                      <BloodPressureFigure ms={body} profile={profile} />
-                      <LatestFigure ms={body} id="resting_hr" label="Resting heart rate" profile={profile} />
-                      <LatestFigure ms={body} id="hrv_resting" label="Resting HRV" profile={profile} />
-                      <LatestFigure ms={body} id="spo2" label="Blood oxygen" profile={profile} />
-                      <HeartAgeFigure ms={body} profile={profile} protocols={protocols} className="col-span-2" />
-                      <LatestFigure ms={body} id="vo2max" label="VO₂max" profile={profile} />
-                      <FitnessAgeFigure ms={body} profile={profile} />
-                    </>
-                  )}
-                  {g.id === "sleep" && (
-                    <>
-                      <LatestFigure ms={body} id="sleep_duration" label="Sleep" profile={profile} className="col-span-2" chart />
-                      <LatestFigure ms={body} id="sleep_deep" label="Deep sleep" profile={profile} />
-                      <LatestFigure ms={body} id="sleep_rem" label="REM sleep" profile={profile} />
-                    </>
-                  )}
-                  {g.id === "activity" && (
-                    <>
-                      <StepsFigure ms={body} className="col-span-2" />
-                      <ActiveTimeFigure ms={body} profile={profile} className="col-span-2" />
-                    </>
-                  )}
-                  {g.id === "sugar" && <GlucoseFigure ms={body} profile={profile} className="col-span-2" />}
-                  {g.id === "fitness" &&
-                    FITNESS_FIELDS.map((id, i) => (
-                      <FitnessFigure key={id} ms={body} id={id} profile={profile} {...(i === FITNESS_FIELDS.length - 1 ? { className: "col-span-2" } : {})} />
-                    ))}
-                </div>
-                {markers.length > 0 && <MarkerGrid markers={markers} title={`${g.title}: more`} hideTitle limit={12} />}
-              </section>
+              <Fragment key={g.id}>
+                <section aria-labelledby={`body-${g.id}`} className="flex flex-col gap-3">
+                  <h2 id={`body-${g.id}`} className="font-serif text-2xl font-normal">
+                    {g.title}
+                  </h2>
+                  <div className="stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
+                    {g.id === "size" && (
+                      <>
+                        <WeightFigure ms={body} />
+                        <WaistFigure ms={body} profile={profile} />
+                        <WaistToHeightFigure ms={body} profile={profile} />
+                        <BmiFigure ms={body} profile={profile} />
+                        <LatestFigure ms={body} id="body_fat" label="Body fat" profile={profile} className="col-span-2" chart />
+                        <BmrFigure ms={body} profile={profile} className="col-span-2" />
+                      </>
+                    )}
+                    {g.id === "heart" && (
+                      <>
+                        <BloodPressureFigure ms={body} profile={profile} />
+                        <LatestFigure ms={body} id="resting_hr" label="Resting heart rate" profile={profile} />
+                        <LatestFigure ms={body} id="hrv_resting" label="Resting HRV" profile={profile} />
+                        <LatestFigure ms={body} id="spo2" label="Blood oxygen" profile={profile} />
+                        <HeartAgeFigure ms={body} profile={profile} protocols={protocols} className="col-span-2" />
+                        <LatestFigure ms={body} id="vo2max" label="VO₂max" profile={profile} />
+                        <FitnessAgeFigure ms={body} profile={profile} />
+                      </>
+                    )}
+                    {g.id === "sleep" && (
+                      <>
+                        <LatestFigure ms={body} id="sleep_duration" label="Sleep" profile={profile} className="col-span-2" chart />
+                        <LatestFigure ms={body} id="sleep_deep" label="Deep sleep" profile={profile} />
+                        <LatestFigure ms={body} id="sleep_rem" label="REM sleep" profile={profile} />
+                      </>
+                    )}
+                    {g.id === "activity" && (
+                      <>
+                        <StepsFigure ms={body} className="col-span-2" />
+                        <ActiveTimeFigure ms={body} profile={profile} className="col-span-2" />
+                      </>
+                    )}
+                    {g.id === "sugar" && <GlucoseFigure ms={body} profile={profile} className="col-span-2" />}
+                    {g.id === "fitness" &&
+                      FITNESS_FIELDS.map((id, i) => (
+                        <FitnessFigure key={id} ms={body} id={id} profile={profile} {...(i === FITNESS_FIELDS.length - 1 ? { className: "col-span-2" } : {})} />
+                      ))}
+                  </div>
+                  {markers.length > 0 && <MarkerGrid markers={markers} title={`${g.title}: more`} hideTitle limit={12} />}
+                </section>
+                {g.id === "heart" && ecgs && <EcgSection ecgs={ecgs} />}
+              </Fragment>
             );
           })}
 

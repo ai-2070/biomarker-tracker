@@ -2,6 +2,7 @@ import { type Backup, createBackup } from "@bt/shared/core/backup";
 import { type CheckIn, toggled } from "@bt/shared/core/checkIns";
 import { todayIso } from "@bt/shared/core/dates";
 import { exampleSleepUpdates } from "@bt/shared/core/demo";
+import { type EcgDocument, type EcgEntry, type EcgRecording, ecgError, ecgsError, mergeRecordings } from "@bt/shared/core/ecg";
 import { syncWatch, watchFor } from "@bt/shared/core/habits";
 import { LIFE_TABLE_COUNTRIES } from "@bt/shared/core/lifeTable";
 import { type Meal, validateMeal } from "@bt/shared/core/meals";
@@ -30,6 +31,8 @@ export class TrackerDB extends Dexie {
   meals!: EntityTable<Meal, "id">;
   /** What the person ticked off each day (checkins.json). */
   checkins!: EntityTable<CheckIn, "id">;
+  /** ECG recordings and documents (ecgs.json). */
+  ecgs!: EntityTable<EcgEntry, "id">;
 
   constructor(name = "biomarker-tracker") {
     super(name);
@@ -58,6 +61,8 @@ export class TrackerDB extends Dexie {
       });
     // v8: daily check-ins (the Today dashboard).
     this.version(8).stores({ checkins: "id, habitId, date" });
+    // v9: ECG recordings and documents.
+    this.version(9).stores({ ecgs: "id, date" });
   }
 }
 
@@ -138,6 +143,51 @@ export async function toggleCheckIn(habitId: string, date: string, itemId?: stri
     if (next) await database.checkins.put(next);
     else await database.checkins.delete(id);
   });
+}
+
+// ECGs
+
+/** Saves recordings read from an export; ones already here keep the person's note. */
+export async function saveEcgRecordings(read: readonly EcgRecording[], database = db): Promise<{ added: number; updated: number; full: number }> {
+  return database.transaction("rw", database.ecgs, async () => {
+    const { put, ...counts } = mergeRecordings(await database.ecgs.toArray(), read);
+    const problem = put.map(ecgError).find(Boolean);
+    if (problem) throw new Error(problem);
+    await database.ecgs.bulkPut(put);
+    return counts;
+  });
+}
+
+export async function addEcgDocument(doc: Omit<EcgDocument, "id" | "kind">, database = db): Promise<EcgDocument> {
+  const entry: EcgDocument = { ...doc, id: newId(), kind: "document" };
+  await database.transaction("rw", database.ecgs, async () => {
+    const problem = ecgError(entry) ?? ecgsError([...(await database.ecgs.toArray()), entry]);
+    if (problem) throw new Error(problem);
+    await database.ecgs.add(entry);
+  });
+  return entry;
+}
+
+/** Edits the latest saved entry; what a recording's file says (everything but the note) can't be changed. */
+export async function updateEcg(
+  id: string,
+  change: { note?: string; date?: string; time?: string; source?: string; result?: string },
+  database = db,
+): Promise<void> {
+  await database.transaction("rw", database.ecgs, async () => {
+    const current = await database.ecgs.get(id);
+    if (!current) throw new Error("This ECG no longer exists.");
+    const next: EcgEntry = current.kind === "recording" ? { ...current, note: change.note } : { ...current, ...change };
+    // An emptied optional field is removed, not kept as an empty text.
+    for (const key of ["note", "time", "result"] as const) if (!next[key]) delete next[key];
+    const problem = ecgError(next);
+    if (problem) throw new Error(problem);
+    await database.ecgs.put(next);
+  });
+}
+
+export async function deleteEcg(id: string, database = db): Promise<void> {
+  await database.ecgs.delete(id);
 }
 
 // Meals
@@ -557,11 +607,12 @@ export async function importBackup(backup: Backup, mode: ImportMode, database = 
   backup.measurements.forEach(checkSleepSessions);
   await database.transaction(
     "rw",
-    [database.measurements, database.protocols, database.experiments, database.plans, database.meals, database.checkins, database.settings],
+    [database.measurements, database.protocols, database.experiments, database.plans, database.meals, database.checkins, database.ecgs, database.settings],
     async () => {
       if (mode === "replace") {
-        // A JSON backup carries no ticks: replacing the data removes the old ones, merging keeps them.
+        // A JSON backup carries no ticks or ECGs: replacing the data removes the old ones, merging keeps them.
         await database.checkins.clear();
+        await database.ecgs.clear();
         await database.measurements.clear();
         await database.protocols.clear();
         await database.experiments.clear();
@@ -588,7 +639,7 @@ export async function importBackup(backup: Backup, mode: ImportMode, database = 
 export async function deleteEverything(database = db): Promise<void> {
   await database.transaction(
     "rw",
-    [database.measurements, database.protocols, database.experiments, database.plans, database.meals, database.checkins, database.settings],
+    [database.measurements, database.protocols, database.experiments, database.plans, database.meals, database.checkins, database.ecgs, database.settings],
     async () => {
       await database.measurements.clear();
       await database.protocols.clear();
@@ -596,6 +647,7 @@ export async function deleteEverything(database = db): Promise<void> {
       await database.plans.clear();
       await database.meals.clear();
       await database.checkins.clear();
+      await database.ecgs.clear();
       await database.settings.clear();
     },
   );

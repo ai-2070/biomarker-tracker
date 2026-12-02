@@ -25,6 +25,9 @@ export async function shrinkPhoto(file: Blob, maxSide = MAX_PHOTO_SIDE): Promise
   canvas.height = Math.round(bitmap.height * scale);
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("This browser can't prepare the photo.");
+  // JPEG has no transparency: a white page underneath, as on paper.
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
   const url = canvas.toDataURL("image/jpeg", 0.85);

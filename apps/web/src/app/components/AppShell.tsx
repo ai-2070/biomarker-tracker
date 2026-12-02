@@ -55,7 +55,12 @@ const BLOOD: NavItem = {
     r.name === "import",
 };
 const AGE: NavItem = { label: "Biological age", to: { name: "phenoage" }, icon: AgeIcon, active: (r) => r.name === "phenoage" };
-const BODY: NavItem = { label: "Body", to: { name: "body" }, icon: BodyIcon, active: (r) => r.name === "body" || r.name === "device-import" || isBodyRoute(r) };
+const BODY: NavItem = {
+  label: "Body",
+  to: { name: "body" },
+  icon: BodyIcon,
+  active: (r) => r.name === "body" || r.name === "ecg" || r.name === "device-import" || isBodyRoute(r),
+};
 const HABITS: NavItem = {
   label: "Habits",
   to: { name: "habits" },

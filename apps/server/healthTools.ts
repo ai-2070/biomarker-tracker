@@ -8,6 +8,7 @@ import { bodySummary } from "@bt/shared/core/bodySummary";
 import { applyChanges, BRAIN_PROFILE_FIELDS, parseChangeRequest } from "@bt/shared/core/brainChanges";
 import { activeOn, adherence, type CheckIn, checkInsError, dayPlan, recentDays, watchAdherence } from "@bt/shared/core/checkIns";
 import { todayIso } from "@bt/shared/core/dates";
+import { type EcgForBrain, parseEcgsForBrain } from "@bt/shared/core/ecg";
 import { selectLevers } from "@bt/shared/core/evidence";
 import { analyzeMarker, publishedBand, retestDate } from "@bt/shared/core/experiments";
 import { SAFETY_LIMITS, selectFoods } from "@bt/shared/core/foods";
@@ -57,6 +58,8 @@ export interface HealthSnapshot {
   meals?: Meal[];
   /** What was ticked off each day (the last year). */
   checkins?: CheckIn[];
+  /** Dates and quoted results of ECGs; never a trace, file or note. */
+  ecgs?: EcgForBrain[];
   /** The expiration date is turned on in Settings (off by default). */
   expirationDate?: boolean;
   /** Explicit compatibility confirmation; all-day device active time is not silently treated as leisure exercise. */
@@ -94,6 +97,7 @@ export function parseSnapshot(v: unknown): { ok: true; snapshot: HealthSnapshot 
       plans: plans as Plan[],
       meals: meals as Meal[],
       checkins: checkins as CheckIn[],
+      ecgs: parseEcgsForBrain(o.ecgs),
       expirationDate: o.expirationDate === true,
       mortalityActivityIsLeisure: o.mortalityActivityIsLeisure === true,
     },
@@ -805,9 +809,18 @@ export function healthTools(
     }),
     get_body_summary: tool({
       description:
-        "The app's own calculations from body measurements: BMI, waist-to-height, basal metabolic rate (an estimate, never a target), heart age with 10-year cardiovascular risk (Framingham), recent averages of blood pressure, resting heart rate, resting HRV, blood oxygen and sleep, and fitness tests (push-ups, grip strength, chair rises, one-leg stand, walking speed, sit-and-rise) compared with published norms for age and sex. Use these numbers and comparisons; don't calculate them yourself.",
+        "The app's own calculations from body measurements: BMI, waist-to-height, basal metabolic rate (an estimate, never a target), heart age with 10-year cardiovascular risk (Framingham), recent averages of blood pressure, resting heart rate, resting HRV, blood oxygen and sleep, and fitness tests (push-ups, grip strength, chair rises, one-leg stand, walking speed, sit-and-rise) compared with published norms for age and sex; and the dates and quoted results of saved ECGs (never the traces). Use these numbers and comparisons; don't calculate them yourself.",
       inputSchema: z.object({}),
-      execute: async () => bodySummary(s.profile, s.measurements, s.protocols, todayIso(), knowledge().defs, knowledge().fitness),
+      execute: async () => ({
+        ...bodySummary(s.profile, s.measurements, s.protocols, todayIso(), knowledge().defs, knowledge().fitness),
+        ...(s.ecgs?.length
+          ? {
+              ecgs: s.ecgs,
+              ecgNote:
+                "Results as the watch or clinic worded them, newest first. You cannot see the traces. Quote a result with its source; never interpret it, say what rhythm or illness it means for this person, or call it normal. A doctor reads ECGs.",
+            }
+          : {}),
+      }),
     }),
     get_protocols: tool({
       description:

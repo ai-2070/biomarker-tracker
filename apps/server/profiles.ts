@@ -8,6 +8,7 @@
 //     protocols.json    protocols the person follows (Protocols page)
 //     meals.json        meals the person built
 //     checkins.json     what the person ticked off each day (Today)
+//     ecgs.json         ECG recordings, and details of ECG documents kept in files/
 //     settings.json     this profile's display settings (e.g. units)
 //     files/            scanned lab reports and other documents
 //     files.json        list of those files
@@ -20,6 +21,7 @@ import path from "node:path";
 import type { ProfileData, ProfileSummary, StoredFile } from "@bt/shared/api/types";
 import { cleanProfile, isProfile, parseBackup } from "@bt/shared/core/backup";
 import { type CheckIn, checkInsError } from "@bt/shared/core/checkIns";
+import { type EcgEntry, ecgsError } from "@bt/shared/core/ecg";
 import { type Meal, validateMeal } from "@bt/shared/core/meals";
 import { type Plan, validatePlan } from "@bt/shared/core/plans";
 import type { Measurement, Profile } from "@bt/shared/core/types";
@@ -69,6 +71,7 @@ experiments.json  self-experiments
 protocols.json    protocols (sets of supplements, foods, exercise you follow)
 meals.json        meals you built (foods and grams)
 checkins.json     what you ticked off each day (Today)
+ecgs.json         ECG recordings, and details of ECG documents kept in files/
 settings.json     display settings for this profile
 files/            scanned lab reports and other documents
 files.json        list of those files
@@ -119,11 +122,12 @@ const SNAPSHOT_FILES = [
   "protocols.json",
   "meals.json",
   "checkins.json",
+  "ecgs.json",
   "settings.json",
   "profile.json",
 ] as const;
 /** Files added after the first release: a journal written before them doesn't list them. */
-const LATER_FILES: ReadonlySet<string> = new Set(["checkins.json"]);
+const LATER_FILES: ReadonlySet<string> = new Set(["checkins.json", "ecgs.json"]);
 const JOURNAL = ".save-journal.json";
 
 /** An interrupted save is rolled back before any reader can see the folder. */
@@ -157,6 +161,7 @@ type DataInput = {
   plans?: unknown;
   meals?: unknown;
   checkins?: unknown;
+  ecgs?: unknown;
   settings?: unknown;
 };
 
@@ -178,6 +183,13 @@ function validCheckIns(v: unknown): CheckIn[] {
   const problem = checkInsError(v);
   if (problem) throw new ProfileError(400, problem);
   return v as CheckIn[];
+}
+
+function validEcgs(v: unknown): EcgEntry[] {
+  if (v === undefined) return [];
+  const problem = ecgsError(v);
+  if (problem) throw new ProfileError(400, problem);
+  return v as EcgEntry[];
 }
 
 function validPlans(v: unknown): Plan[] {
@@ -213,6 +225,7 @@ function validateData(input: DataInput): Omit<ProfileData, "settings"> {
     plans: validPlans(input.plans),
     meals: validMeals(input.meals),
     checkins: validCheckIns(input.checkins),
+    ecgs: validEcgs(input.ecgs),
   };
 }
 
@@ -248,6 +261,7 @@ function writeAll(
     "protocols.json": data.plans,
     "meals.json": data.meals,
     "checkins.json": data.checkins,
+    "ecgs.json": data.ecgs,
     "settings.json": data.settings ?? {},
     "profile.json": { ...meta, person: data.person, updatedAt: new Date().toISOString() },
   };
@@ -306,7 +320,7 @@ export function createProfile(input: DataInput): ProfileSummary {
   return createCompleteProfile(input);
 }
 
-function createCompleteProfile(input: DataInput, attachments: { originalName: string; data: Buffer; note?: string }[] = []): ProfileSummary {
+function createCompleteProfile(input: DataInput, attachments: { originalName: string; data: Buffer; note?: string; name: string }[] = []): ProfileSummary {
   const data = validateData(input);
   if (!data.person.name) throw new ProfileError(400, "Give the profile a name.");
   const id = newId(data.person.name);
@@ -319,8 +333,15 @@ function createCompleteProfile(input: DataInput, attachments: { originalName: st
     writeJSON(path.join(staging, "files.json"), []);
     const now = new Date().toISOString();
     const meta: ProfileFile = { app: "biomarker-tracker", id, createdAt: now, updatedAt: now, person: data.person };
-    writeAll(staging, meta, { ...data, settings: validSettings(input.settings) });
-    for (const file of attachments) addFileAt(staging, file.originalName, file.data, file.note);
+    // Kept files get new dated names, so ECG documents that point at them are pointed at the new ones.
+    const renamed = new Map(attachments.map((file) => [file.name, addFileAt(staging, file.originalName, file.data, file.note).name]));
+    const ecgs = data.ecgs.map((e) => {
+      if (e.kind !== "document" || !e.file) return e;
+      const { file: old, ...rest } = e;
+      const file = renamed.get(old);
+      return file ? { ...rest, file } : rest;
+    });
+    writeAll(staging, meta, { ...data, ecgs, settings: validSettings(input.settings) });
     const summary: ProfileSummary = {
       id,
       person: data.person,
@@ -354,6 +375,7 @@ export function getProfileData(id: string): ProfileData {
     plans: readJSON(path.join(dir, "protocols.json"), []),
     meals: readJSON(path.join(dir, "meals.json"), []),
     checkins: readJSON(path.join(dir, "checkins.json"), []),
+    ecgs: readJSON(path.join(dir, "ecgs.json"), []),
   });
   return { ...data, settings: validSettings(readJSON(path.join(dir, "settings.json"), {})) };
 }
@@ -375,6 +397,7 @@ export const PROFILE_PARTS = {
   plans: "protocols.json",
   meals: "meals.json",
   checkins: "checkins.json",
+  ecgs: "ecgs.json",
   settings: "settings.json",
 } as const;
 export type ProfilePart = keyof typeof PROFILE_PARTS;
@@ -553,6 +576,7 @@ export function restoreZip(zip: Buffer): ProfileSummary {
     plans: json("protocols.json", []),
     meals: json("meals.json", []),
     checkins: json("checkins.json", []),
+    ecgs: json("ecgs.json", []),
     settings: json("settings.json", {}),
   };
   const index = json("files.json", []);
@@ -582,7 +606,7 @@ export function restoreZip(zip: Buffer): ProfileSummary {
   attachments.sort((a, b) => a.order - b.order || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   return createCompleteProfile(
     input,
-    attachments.map(({ order: _order, name: _name, ...a }) => a),
+    attachments.map(({ order: _order, ...a }) => a),
   );
 }
 
