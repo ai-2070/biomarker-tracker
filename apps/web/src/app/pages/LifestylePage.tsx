@@ -28,6 +28,7 @@ const CATEGORY_LABEL: Record<LifestyleCategory, string> = {
   movement: "Movement",
   "heat and cold": "Heat and cold",
   light: "Light",
+  air: "Air",
   sleep: "Sleep",
   "breathing and mind": "Breathing and mind",
   diet: "Diet",

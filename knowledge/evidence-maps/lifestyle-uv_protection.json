@@ -3,8 +3,8 @@
  "kind": "lifestyle",
  "lifestyleId": "uv_protection",
  "name": "sun protection",
- "builtAt": "2026-11-20",
- "fetchedAt": "2026-11-20",
+ "builtAt": "2026-12-02",
+ "fetchedAt": "2026-12-02",
  "source": "Europe PMC (PubMed records)",
  "queries": {
   "skin-cancer": "((TITLE_ABS:sunscreen OR TITLE_ABS:sunscreens OR TITLE_ABS:\"sun protection\" OR TITLE_ABS:\"sun-protective\" OR TITLE_ABS:\"sun avoidance\" OR TITLE_ABS:photoprotection OR TITLE_ABS:\"sun protective clothing\" OR TITLE_ABS:\"sun safety\" OR TITLE_ABS:sunblock OR TITLE_ABS:\"sun exposure\") AND (TITLE_ABS:\"skin cancer\" OR TITLE_ABS:melanoma OR TITLE_ABS:\"squamous cell\" OR TITLE_ABS:\"basal cell\" OR TITLE_ABS:keratinocyte)) AND SRC:MED",
@@ -12,7 +12,13 @@
   "photoageing": "((TITLE_ABS:sunscreen OR TITLE_ABS:sunscreens OR TITLE_ABS:\"sun protection\" OR TITLE_ABS:\"sun-protective\" OR TITLE_ABS:\"sun avoidance\" OR TITLE_ABS:photoprotection OR TITLE_ABS:\"sun protective clothing\" OR TITLE_ABS:\"sun safety\" OR TITLE_ABS:sunblock OR TITLE_ABS:\"sun exposure\") AND (TITLE_ABS:photoaging OR TITLE_ABS:photoageing OR TITLE_ABS:\"skin aging\" OR TITLE_ABS:\"skin ageing\" OR TITLE_ABS:wrinkles OR TITLE_ABS:photodamage)) AND SRC:MED",
   "vitamin-d": "((TITLE_ABS:sunscreen OR TITLE_ABS:sunscreens OR TITLE_ABS:\"sun protection\" OR TITLE_ABS:\"sun-protective\" OR TITLE_ABS:\"sun avoidance\" OR TITLE_ABS:photoprotection OR TITLE_ABS:\"sun protective clothing\" OR TITLE_ABS:\"sun safety\" OR TITLE_ABS:sunblock OR TITLE_ABS:\"sun exposure\") AND (TITLE_ABS:\"vitamin D\" OR TITLE_ABS:\"25-hydroxyvitamin D\" OR TITLE_ABS:25(OH)D)) AND SRC:MED",
   "avoidance-mortality": "((TITLE_ABS:\"sun avoidance\" OR TITLE_ABS:\"avoidance of sun exposure\" OR TITLE_ABS:\"sun exposure\" OR TITLE_ABS:\"sunlight exposure\") AND (TITLE_ABS:mortality OR TITLE_ABS:death OR TITLE_ABS:\"all-cause\")) AND SRC:MED",
-  "absorption": "((TITLE_ABS:sunscreen OR TITLE_ABS:sunscreens OR TITLE_ABS:\"UV filter\" OR TITLE_ABS:\"UV filters\" OR TITLE_ABS:\"sunscreen active ingredients\") AND (TITLE_ABS:plasma OR TITLE_ABS:\"systemic absorption\" OR TITLE_ABS:blood OR TITLE_ABS:absorption OR TITLE_ABS:\"systemic exposure\")) AND SRC:MED"
+  "absorption": "((TITLE_ABS:sunscreen OR TITLE_ABS:sunscreens OR TITLE_ABS:\"UV filter\" OR TITLE_ABS:\"UV filters\" OR TITLE_ABS:\"sunscreen active ingredients\") AND (TITLE_ABS:plasma OR TITLE_ABS:\"systemic absorption\" OR TITLE_ABS:blood OR TITLE_ABS:absorption OR TITLE_ABS:\"systemic exposure\")) AND SRC:MED",
+  "sunburn": "((TITLE_ABS:sunscreen OR TITLE_ABS:sunscreens OR TITLE_ABS:\"sun protection\" OR TITLE_ABS:\"sun-protective\" OR TITLE_ABS:\"sun avoidance\" OR TITLE_ABS:photoprotection OR TITLE_ABS:\"sun protective clothing\" OR TITLE_ABS:\"sun safety\" OR TITLE_ABS:sunblock OR TITLE_ABS:\"sun exposure\") AND (TITLE_ABS:sunburn OR TITLE_ABS:erythema OR TITLE_ABS:SPF OR TITLE_ABS:\"sun protection factor\" OR TITLE_ABS:\"application thickness\" OR TITLE_ABS:\"amount applied\")) AND SRC:MED",
+  "dna": "((TITLE_ABS:sunscreen OR TITLE_ABS:sunscreens OR TITLE_ABS:\"sun protection\" OR TITLE_ABS:\"sun-protective\" OR TITLE_ABS:\"sun avoidance\" OR TITLE_ABS:photoprotection OR TITLE_ABS:\"sun protective clothing\" OR TITLE_ABS:\"sun safety\" OR TITLE_ABS:sunblock OR TITLE_ABS:\"sun exposure\") AND (TITLE_ABS:\"DNA damage\" OR TITLE_ABS:\"cyclobutane pyrimidine dimers\" OR TITLE_ABS:\"thymine dimers\" OR TITLE_ABS:CPD OR TITLE_ABS:p53)) AND SRC:MED",
+  "dark-spots": "((TITLE_ABS:sunscreen OR TITLE_ABS:sunscreens OR TITLE_ABS:photoprotection OR TITLE_ABS:\"iron oxide\" OR TITLE_ABS:\"tinted sunscreen\" OR TITLE_ABS:\"visible light\") AND (TITLE_ABS:melasma OR TITLE_ABS:hyperpigmentation OR TITLE_ABS:\"dark spots\" OR TITLE_ABS:pigmentation)) AND SRC:MED",
+  "moles": "((TITLE_ABS:sunscreen OR TITLE_ABS:sunscreens OR TITLE_ABS:\"sun protection\" OR TITLE_ABS:\"sun-protective\" OR TITLE_ABS:\"sun avoidance\" OR TITLE_ABS:photoprotection OR TITLE_ABS:\"sun protective clothing\" OR TITLE_ABS:\"sun safety\" OR TITLE_ABS:sunblock OR TITLE_ABS:\"sun exposure\") AND (TITLE_ABS:nevi OR TITLE_ABS:naevi OR TITLE_ABS:nevus OR TITLE_ABS:moles) AND (TITLE_ABS:children OR TITLE_ABS:child OR TITLE_ABS:childhood)) AND SRC:MED",
+  "pterygium": "((TITLE_ABS:pterygium OR TITLE_ABS:cataract OR TITLE_ABS:\"ocular sun exposure\") AND (TITLE_ABS:sunglasses OR TITLE_ABS:sunlight OR TITLE_ABS:ultraviolet OR TITLE_ABS:\"UV exposure\" OR TITLE_ABS:outdoor)) AND SRC:MED",
+  "hair": "((TITLE_ABS:hair) AND (TITLE_ABS:ultraviolet OR TITLE_ABS:\"UV radiation\" OR TITLE_ABS:sunlight OR TITLE_ABS:photodamage OR TITLE_ABS:UVA OR TITLE_ABS:UVB)) AND SRC:MED"
  },
  "rules": [
   "Each finding has its own written search of every PubMed record in Europe PMC (titles and abstracts); all reviews, randomised trials and guidelines it found were downloaded.",
@@ -24,13 +30,13 @@
   "Overlap between the chosen reviews isn't shown: they mostly pool cohort studies, which aren't downloaded, so shared studies can't be counted reliably."
  ],
  "counts": {
-  "all": 9415,
-  "retrieved": 584,
-  "animal": 3,
+  "all": 13666,
+  "retrieved": 808,
+  "animal": 4,
   "retracted": 0,
-  "reviews": 208,
-  "trials": 356,
-  "guidelines": 17
+  "reviews": 266,
+  "trials": 520,
+  "guidelines": 18
  },
  "guidelines": [
   {
@@ -55,7 +61,7 @@
    "title": "European consensus-based interdisciplinary guideline for diagnosis, treatment and prevention of actinic keratoses, epithelial UV-induced dysplasia and field cancerization on behalf of European Association of Dermato-Oncology, European Dermatology Forum, European Academy of Dermatology and Venereology and Union of Medical Specialists (Union Européenne des Médecins Spécialistes)",
    "year": 2024,
    "journal": "Journal of the European Academy of Dermatology and Venereology : JEADV",
-   "citedBy": 75,
+   "citedBy": 76,
    "why": "One of the newest guidelines the findings' searches found"
   },
   {
@@ -64,7 +70,7 @@
    "title": "European interdisciplinary guideline on invasive squamous cell carcinoma of the skin: Part 1. epidemiology, diagnostics and prevention",
    "year": 2020,
    "journal": "European journal of cancer (Oxford, England : 1990)",
-   "citedBy": 161,
+   "citedBy": 174,
    "why": "One of the newest guidelines the findings' searches found"
   },
   {
@@ -73,7 +79,7 @@
    "title": "Behavioral Counseling to Prevent Skin Cancer: US Preventive Services Task Force Recommendation Statement",
    "year": 2018,
    "journal": "JAMA",
-   "citedBy": 110,
+   "citedBy": 117,
    "why": "One of the newest guidelines the findings' searches found"
   },
   {
@@ -93,7 +99,7 @@
    "anyDesign": true,
    "finding": "Skin cancer (squamous cell, basal cell and melanoma)",
    "counts": {
-    "all": 5550,
+    "all": 5555,
     "reviews": 26,
     "trialReviews": 26,
     "trials": 35,
@@ -687,7 +693,7 @@
    "anyDesign": true,
    "finding": "Sun spots (solar keratoses, a precancerous skin change)",
    "counts": {
-    "all": 1014,
+    "all": 1015,
     "reviews": 1,
     "trialReviews": 1,
     "trials": 18,
@@ -834,7 +840,7 @@
    "anyDesign": true,
    "finding": "Skin ageing (photoageing)",
    "counts": {
-    "all": 1500,
+    "all": 1505,
     "reviews": 1,
     "trialReviews": 1,
     "trials": 9,
@@ -945,7 +951,7 @@
    "anyDesign": true,
    "finding": "Vitamin D level in the blood",
    "counts": {
-    "all": 1879,
+    "all": 1886,
     "reviews": 5,
     "trialReviews": 3,
     "trials": 14,
@@ -1206,7 +1212,7 @@
    "anyDesign": true,
    "finding": "Sunscreen ingredients in the blood",
    "counts": {
-    "all": 1112,
+    "all": 1114,
     "reviews": 0,
     "trialReviews": 0,
     "trials": 5,
@@ -1262,7 +1268,7 @@
      "outcome": "Sunscreen ingredients in the blood, and any health effect"
     },
     "by": "Not yet screened with current inputs",
-    "at": "2026-11-20",
+    "at": "2026-12-02",
     "provenance": "current",
     "decisions": [],
     "counts": {
@@ -1272,6 +1278,772 @@
      "unscreened": 0
     },
     "left": []
+   }
+  },
+  {
+   "id": "sunburn",
+   "label": "Sunburn in real use",
+   "anyDesign": true,
+   "finding": "Sunburn in real use (SPF 100+ versus SPF 50+)",
+   "counts": {
+    "all": 3287,
+    "reviews": 2,
+    "trialReviews": 2,
+    "trials": 29,
+    "largeTrials": 1
+   },
+   "chosenReviews": [],
+   "newerLargeTrials": [],
+   "timeline": [
+    {
+     "year": 1980,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 1983,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 1994,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 1995,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 1997,
+     "reviews": 0,
+     "trials": 2
+    },
+    {
+     "year": 1999,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2002,
+     "reviews": 0,
+     "trials": 3
+    },
+    {
+     "year": 2003,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2004,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2006,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2008,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2009,
+     "reviews": 0,
+     "trials": 2
+    },
+    {
+     "year": 2010,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2011,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2012,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2015,
+     "reviews": 0,
+     "trials": 2
+    },
+    {
+     "year": 2016,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2017,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2018,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2019,
+     "reviews": 0,
+     "trials": 3
+    },
+    {
+     "year": 2020,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2025,
+     "reviews": 2,
+     "trials": 1
+    }
+   ],
+   "largeTrials": [
+    {
+     "pmid": "10475183",
+     "title": "Daily sunscreen application and betacarotene supplementation in prevention of basal-cell and squamous-cell carcinomas of the skin: a randomised controlled trial",
+     "year": 1999,
+     "n": 1621
+    }
+   ],
+   "page": {
+    "alsoChosen": [],
+    "citedNotChosen": [
+     "29291958",
+     "31542406",
+     "11251560",
+     "22250190",
+     "30307614"
+    ],
+    "citedNotEligible": [
+     "29291958",
+     "31542406",
+     "11251560",
+     "22250190",
+     "30307614"
+    ],
+    "chosenNotCited": []
+   },
+   "screening": {
+    "question": {
+     "population": "Adults in general (not a group defined by one illness, such as people in hospital or with cancer)",
+     "intervention": "Sunscreen of a higher SPF, or applied as tested",
+     "comparison": "Lower SPF or the amount people really apply",
+     "outcome": "Sunburn (erythema)"
+    },
+    "by": "Claude Code (opus), titles and abstracts only",
+    "at": "2026-12-02",
+    "provenance": "current",
+    "decisions": [
+     {
+      "pmid": "40991277",
+      "fits": "no",
+      "reason": "Looks at past sunburn as a risk factor for squamous cell skin cancer, not at higher SPF or applied-as-tested sunscreen vs lower SPF or real-world use.",
+      "input": "[\"screening-v1\",\"lifestyle\",\"meta-analysis\",\"Adults in general (not a group defined by one illness, such as people in hospital or with cancer)\",\"Sunscreen of a higher SPF, or applied as tested\",\"Lower SPF or the amount people really apply\",\"Sunburn (erythema)\",\"40991277\",2025,\"Sunburn and Cutaneous Squamous Cell Carcinoma: A Meta-Analysis.\",\"Importance While UV radiation is a known carcinogen associated with cutaneous squamous cell carcinoma (cSCC), sunburn's specific role remains less clear. Objective To quantitatively assess the association between sunburn history and the risk of developing cSCC. Data sources A comprehensive search of Embase, PubMed, and Cochrane Library (CENTRAL) was conducted from inception up to May 6, 2025, with no language or date restrictions. Search terms included Non melanoma skin cancer or nonmelanoma skin cancer or NMSC or squamous cell carcinoma or SCC or cSCC or Bowen disease and Sunburn or sun exposure or sunlight or sun damage or ultraviolet radiation or ultraviolet light or ultraviolet rays. Study selection The study included analytical investigations of the general population that assessed the association between cSCC and any type of sunburn history at any age. The initial screening of 9310 titles and abstracts by 3 masked independent reviewers resulted in 279 articles for full-text review, with 43 ultimately meeting eligibility criteria. Data extraction and synthesis This study follows the Meta-analysis of Observational Studies in Epidemiology (MOOSE) reporting guideline. Two reviewers worked independently to extract relevant data. The random effects DerSimonian-Laird method was used to pool data. Main outcome and measures The main outcome was the risk of developing cSCC. Main measures included sunburn frequency (both undefined and painful, blistering, and/or severe) in any life period, categorized into ordinal variables: none, low, medium, and high. The primary analysis was the most adjusted measure of association, standardized to odds ratio (OR). This incorporated adjusted measures of association when available and unadjusted measures when adjusted measures were absent. Results Seventeen studies with a combined 321 473 participants were included in the meta-analysis. Pooled analyses of the most adjusted results revealed significantly increased odds of developing cSCC with medium (OR, 1.51; 95% CI, 1.26-1.81) and high (OR, 1.69; 95% CI, 1.39-2.06) lifetime painful, blistering, and/or severe sunburn frequencies. Similarly, high frequencies of painful, blistering, and/or severe sunburns in childhood were significantly associated with increased cSCC odds (OR, 3.11; 95% CI, 1.26-7.66). A history of any painful, blistering, and/or severe sunburn was also significantly associated with increased odds of cSCC (OR, 1.38; 95% CI, 1.06-1.79). Conclusions and relevance This meta-analysis supports an association between painful, blistering, and/or severe sunburns and cSCC.\",\"You are screening systematic reviews for an evidence map. For each review below, decide whether it answers this question:\\n\\nPopulation: Adults in general (not a group defined by one illness, such as people in hospital or with cancer)\\nHabit or exposure: Sunscreen of a higher SPF, or applied as tested\\nComparison: Lower SPF or the amount people really apply\\nOutcome: Sunburn (erythema)\\n\\nfits = \\\"yes\\\": the review pooled or systematically reviewed studies of any design (randomised trials or studies following people over time) that match the population, habit or exposure, comparison and outcome (a separate analysis or subgroup that matches counts).\\nfits = \\\"partly\\\": close, but one part differs (for example a different kind of exercise, heat, cold or light than the question names, a combined programme where this habit is not analysed on its own, a narrower or different group of people, or only one part of the outcome).\\nfits = \\\"no\\\": a different question.\\nJudge only from the title and abstract given. Don't judge whether the habit works, and don't use outside knowledge about the paper.\\n\\nAnswer with JSON only, no other text: [{\\\"pmid\\\": \\\"...\\\", \\\"fits\\\": \\\"yes\\\" | \\\"partly\\\" | \\\"no\\\", \\\"reason\\\": \\\"one plain sentence, under 200 characters, saying which part matches or differs\\\"}], one entry per review, in the same order.\\n\\nReviews:\\n\\nPMID 40991277 (2025)\\nTitle: Sunburn and Cutaneous Squamous Cell Carcinoma: A Meta-Analysis.\\nAbstract: Importance While UV radiation is a known carcinogen associated with cutaneous squamous cell carcinoma (cSCC), sunburn's specific role remains less clear. Objective To quantitatively assess the association between sunburn history and the risk of developing cSCC. Data sources A comprehensive search of Embase, PubMed, and Cochrane Library (CENTRAL) was conducted from inception up to May 6, 2025, with no language or date restrictions. Search terms included Non melanoma skin cancer or nonmelanoma skin cancer or NMSC or squamous cell carcinoma or SCC or cSCC or Bowen disease and Sunburn or sun exposure or sunlight or sun damage or ultraviolet radiation or ultraviolet light or ultraviolet rays. Study selection The study included analytical investigations of the general population that assessed the association between cSCC and any type of sunburn history at any age. The initial screening of 9310 titles and abstracts by 3 masked independent reviewers resulted in 279 articles for full-text review, with 43 ultimately meeting eligibility criteria. Data extraction and synthesis This study follows the Meta-analysis of Observational Studies in Epidemiology (MOOSE) reporting guideline. Two reviewers worked independently to extract relevant data. The random effects DerSimonian-Laird method was used to pool data. Main outcome and measures The main outcome was the risk of developing cSCC. Main measures included sunburn frequency (both undefined and painful, blistering, and/or severe) in any life period, categorized into ordinal variables: none, low, medium, and high. The primary analysis was the most adjusted measure of association, standardized to odds ratio (OR). This incorporated adjusted measures of association when available and unadjusted measures when adjusted measures were absent. Results Seventeen studies with a combined 321 473 participants were included in the meta-analysis. Pooled analyses of the most adjusted results revealed significantly increased odds of developing cSCC with medium (OR, 1.51; 95% CI, 1.26-1.81) and high (OR, 1.69; 95% CI, 1.39-2.06) lifetime painful, blistering, and/or severe sunburn frequencies. Similarly, high frequencies of painful, blistering, and/or severe sunburns in childhood were significantly associated with increased cSCC odds (OR, 3.11; 95% CI, 1.26-7.66). A history of any painful, blistering, and/or severe sunburn was also significantly associated with increased odds of cSCC (OR, 1.38; 95% CI, 1.06-1.79). Conclusions and relevance\"]",
+      "by": "Claude Code (opus), titles and abstracts only",
+      "at": "2026-12-02"
+     },
+     {
+      "pmid": "39230206",
+      "fits": "no",
+      "reason": "Looks at UV exposure and sunburn as melanoma risk factors in fair-skinned people, not at comparing sunscreen SPF or how much sunscreen is applied.",
+      "input": "[\"screening-v1\",\"lifestyle\",\"meta-analysis\",\"Adults in general (not a group defined by one illness, such as people in hospital or with cancer)\",\"Sunscreen of a higher SPF, or applied as tested\",\"Lower SPF or the amount people really apply\",\"Sunburn (erythema)\",\"39230206\",2025,\"The risk of ultraviolet exposure for melanoma in Fitzpatrick skin types I-IV: A 20-year systematic review with meta-analysis for sunburns.\",\"Within the last two decades, no studies have comprehensively reviewed the risk of varying types of ultraviolet (UV) exposure on melanoma in fairer skinned individuals. Our research objective was to determine whether or not there was a change in the risk of UV exposure with development of melanoma in Fitzpatrick skin types I-IV based on more recent data over the past 20 years. We performed a systematic review from January 2002 to December 2021 analysing UV exposure and melanoma risk in Fitzpatrick type I-IV individuals. Out of 19,852 studies, 26 met inclusion criteria. Data spanned subjects from national and multinational cohorts (USA, Europe, Australia, Asia and South America). Twenty studies (77%, 20/26) identified a significant association between UV exposure and melanoma incidence. Sunburn was the most commonly assessed risk factor. Sunburn studies encompassed 3417 melanoma and found positive significant odds ratios (OR [95% CI]) in 11 out of 13 studies, ranging from 1.23 [1.01-1.49] to 8.48 [4.35-16.54]. Pooled analysis of the risk of melanoma with sunburn history found an unadjusted odds ratio of 1.66 [1.40-1.97] and adjusted odds ratio of 1.23 [1.04-1.46]. Cumulative sun exposure, measured as number of hours of sun exposure or calculated UV flux, was the second most common risk factor, encompassing 913 melanomas with positive significant ORs ranging from 1.1 [1.0-1.2] to 5.2 [2.1-12.5]. For other forms of UV exposure, a majority of studies showed an association with UV index (6/9), outdoor leisure activity (3/3) and left-sided laterality (1/1). Overall, UV exposure should continue to be considered a modifiable risk factor for melanoma in individuals of fairer skin.\",\"You are screening systematic reviews for an evidence map. For each review below, decide whether it answers this question:\\n\\nPopulation: Adults in general (not a group defined by one illness, such as people in hospital or with cancer)\\nHabit or exposure: Sunscreen of a higher SPF, or applied as tested\\nComparison: Lower SPF or the amount people really apply\\nOutcome: Sunburn (erythema)\\n\\nfits = \\\"yes\\\": the review pooled or systematically reviewed studies of any design (randomised trials or studies following people over time) that match the population, habit or exposure, comparison and outcome (a separate analysis or subgroup that matches counts).\\nfits = \\\"partly\\\": close, but one part differs (for example a different kind of exercise, heat, cold or light than the question names, a combined programme where this habit is not analysed on its own, a narrower or different group of people, or only one part of the outcome).\\nfits = \\\"no\\\": a different question.\\nJudge only from the title and abstract given. Don't judge whether the habit works, and don't use outside knowledge about the paper.\\n\\nAnswer with JSON only, no other text: [{\\\"pmid\\\": \\\"...\\\", \\\"fits\\\": \\\"yes\\\" | \\\"partly\\\" | \\\"no\\\", \\\"reason\\\": \\\"one plain sentence, under 200 characters, saying which part matches or differs\\\"}], one entry per review, in the same order.\\n\\nReviews:\\n\\nPMID 39230206 (2025)\\nTitle: The risk of ultraviolet exposure for melanoma in Fitzpatrick skin types I-IV: A 20-year systematic review with meta-analysis for sunburns.\\nAbstract: Within the last two decades, no studies have comprehensively reviewed the risk of varying types of ultraviolet (UV) exposure on melanoma in fairer skinned individuals. Our research objective was to determine whether or not there was a change in the risk of UV exposure with development of melanoma in Fitzpatrick skin types I-IV based on more recent data over the past 20 years. We performed a systematic review from January 2002 to December 2021 analysing UV exposure and melanoma risk in Fitzpatrick type I-IV individuals. Out of 19,852 studies, 26 met inclusion criteria. Data spanned subjects from national and multinational cohorts (USA, Europe, Australia, Asia and South America). Twenty studies (77%, 20/26) identified a significant association between UV exposure and melanoma incidence. Sunburn was the most commonly assessed risk factor. Sunburn studies encompassed 3417 melanoma and found positive significant odds ratios (OR [95% CI]) in 11 out of 13 studies, ranging from 1.23 [1.01-1.49] to 8.48 [4.35-16.54]. Pooled analysis of the risk of melanoma with sunburn history found an unadjusted odds ratio of 1.66 [1.40-1.97] and adjusted odds ratio of 1.23 [1.04-1.46]. Cumulative sun exposure, measured as number of hours of sun exposure or calculated UV flux, was the second most common risk factor, encompassing 913 melanomas with positive significant ORs ranging from 1.1 [1.0-1.2] to 5.2 [2.1-12.5]. For other forms of UV exposure, a majority of studies showed an association with UV index (6/9), outdoor leisure activity (3/3) and left-sided laterality (1/1). Overall, UV exposure should continue to be considered a modifiable risk factor for melanoma in individuals of fairer skin.\"]",
+      "by": "Claude Code (opus), titles and abstracts only",
+      "at": "2026-12-02"
+     }
+    ],
+    "counts": {
+     "yes": 0,
+     "partly": 0,
+     "no": 2,
+     "unscreened": 0
+    },
+    "left": [
+     {
+      "pmid": "40991277",
+      "title": "Sunburn and Cutaneous Squamous Cell Carcinoma: A Meta-Analysis",
+      "year": 2025,
+      "fits": "no",
+      "reason": "Looks at past sunburn as a risk factor for squamous cell skin cancer, not at higher SPF or applied-as-tested sunscreen vs lower SPF or real-world use."
+     },
+     {
+      "pmid": "39230206",
+      "title": "The risk of ultraviolet exposure for melanoma in Fitzpatrick skin types I-IV: A 20-year systematic review with meta-analysis for sunburns",
+      "year": 2025,
+      "fits": "no",
+      "reason": "Looks at UV exposure and sunburn as melanoma risk factors in fair-skinned people, not at comparing sunscreen SPF or how much sunscreen is applied."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dna",
+   "label": "DNA damage",
+   "anyDesign": true,
+   "finding": "DNA damage in skin (cyclobutane pyrimidine dimers)",
+   "counts": {
+    "all": 699,
+    "reviews": 1,
+    "trialReviews": 1,
+    "trials": 4,
+    "largeTrials": 0
+   },
+   "chosenReviews": [],
+   "newerLargeTrials": [],
+   "timeline": [
+    {
+     "year": 1991,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2006,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2015,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2018,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2020,
+     "reviews": 1,
+     "trials": 0
+    }
+   ],
+   "largeTrials": [],
+   "page": {
+    "alsoChosen": [],
+    "citedNotChosen": [
+     "29944164",
+     "37886699",
+     "30307614"
+    ],
+    "citedNotEligible": [
+     "29944164",
+     "37886699",
+     "30307614"
+    ],
+    "chosenNotCited": []
+   },
+   "screening": {
+    "question": {
+     "population": "Adults in general (not a group defined by one illness, such as people in hospital or with cancer)",
+     "intervention": "Sunscreen use",
+     "comparison": "No sunscreen or less of it",
+     "outcome": "UV damage to DNA in skin (pyrimidine dimers)"
+    },
+    "by": "Claude Code (opus), titles and abstracts only",
+    "at": "2026-12-02",
+    "provenance": "current",
+    "decisions": [
+     {
+      "pmid": "32772409",
+      "fits": "partly",
+      "reason": "Reviews sunscreens with DNA repair enzymes vs conventional sunscreen rather than vs no sunscreen; main outcome is photoageing, though UV dimer removal is covered.",
+      "input": "[\"screening-v1\",\"lifestyle\",\"systematic review\",\"Adults in general (not a group defined by one illness, such as people in hospital or with cancer)\",\"Sunscreen use\",\"No sunscreen or less of it\",\"UV damage to DNA in skin (pyrimidine dimers)\",\"32772409\",2020,\"DNA repair enzymes in sunscreens and their impact on photoageing-A systematic review.\",\"Background DNA damage is one of the main factors responsible for photoageing and is predominantly attributed to ultraviolet irradiation (UV-R). Photoprotection by conventional sunscreens is exclusively prophylactic, and of no value, once DNA damage has occurred. As a result, the demand for DNA repair mechanisms inhibiting, reversing or delaying the pathologic events in UV-exposed skin has sparked research on anti-photoageing and strategies to improve the effect of conventional sunscreens. This review provides an overview of recent developments in DNA repair enzymes used in sunscreens and their impact on photoageing. Methods A systematic review of the literature, up to March 2019, was conducted using the electronic databases, PubMed and Web of Science. Quality assessment was carried out using the Newcastle-Ottawa scale (NOS) to ensure inclusion of adequate quality studies only (NOS > 5). Results Out of the 352 publications, 52 were considered relevant to the key question and included in the present review. Two major enzymes were found to play a major role in DNA damage repair in sunscreens: photolyase and T4 endonuclease V. These enzymes are capable of identifying and removing UV-R-induced dimeric photoproducts. Clinical studies revealed that sunscreens with liposome-encapsulated types of photolyase and/or T4 endonuclease V can enhance these repair mechanisms. Conclusion There is a lack of randomized controlled trials demonstrating the efficacy of DNA repair enzymes on photoageing, or a superiority of sunscreens with DNA repair enzymes compared to conventional sunscreens. Further studies are mandatory to further reveal pathogenic factors of photoageing and possible therapeutic strategies against it.\",\"You are screening systematic reviews for an evidence map. For each review below, decide whether it answers this question:\\n\\nPopulation: Adults in general (not a group defined by one illness, such as people in hospital or with cancer)\\nHabit or exposure: Sunscreen use\\nComparison: No sunscreen or less of it\\nOutcome: UV damage to DNA in skin (pyrimidine dimers)\\n\\nfits = \\\"yes\\\": the review pooled or systematically reviewed studies of any design (randomised trials or studies following people over time) that match the population, habit or exposure, comparison and outcome (a separate analysis or subgroup that matches counts).\\nfits = \\\"partly\\\": close, but one part differs (for example a different kind of exercise, heat, cold or light than the question names, a combined programme where this habit is not analysed on its own, a narrower or different group of people, or only one part of the outcome).\\nfits = \\\"no\\\": a different question.\\nJudge only from the title and abstract given. Don't judge whether the habit works, and don't use outside knowledge about the paper.\\n\\nAnswer with JSON only, no other text: [{\\\"pmid\\\": \\\"...\\\", \\\"fits\\\": \\\"yes\\\" | \\\"partly\\\" | \\\"no\\\", \\\"reason\\\": \\\"one plain sentence, under 200 characters, saying which part matches or differs\\\"}], one entry per review, in the same order.\\n\\nReviews:\\n\\nPMID 32772409 (2020)\\nTitle: DNA repair enzymes in sunscreens and their impact on photoageing-A systematic review.\\nAbstract: Background DNA damage is one of the main factors responsible for photoageing and is predominantly attributed to ultraviolet irradiation (UV-R). Photoprotection by conventional sunscreens is exclusively prophylactic, and of no value, once DNA damage has occurred. As a result, the demand for DNA repair mechanisms inhibiting, reversing or delaying the pathologic events in UV-exposed skin has sparked research on anti-photoageing and strategies to improve the effect of conventional sunscreens. This review provides an overview of recent developments in DNA repair enzymes used in sunscreens and their impact on photoageing. Methods A systematic review of the literature, up to March 2019, was conducted using the electronic databases, PubMed and Web of Science. Quality assessment was carried out using the Newcastle-Ottawa scale (NOS) to ensure inclusion of adequate quality studies only (NOS > 5). Results Out of the 352 publications, 52 were considered relevant to the key question and included in the present review. Two major enzymes were found to play a major role in DNA damage repair in sunscreens: photolyase and T4 endonuclease V. These enzymes are capable of identifying and removing UV-R-induced dimeric photoproducts. Clinical studies revealed that sunscreens with liposome-encapsulated types of photolyase and/or T4 endonuclease V can enhance these repair mechanisms. Conclusion There is a lack of randomized controlled trials demonstrating the efficacy of DNA repair enzymes on photoageing, or a superiority of sunscreens with DNA repair enzymes compared to conventional sunscreens. Further studies are mandatory to further reveal pathogenic factors of photoageing and possible therapeutic strategies against it.\"]",
+      "by": "Claude Code (opus), titles and abstracts only",
+      "at": "2026-12-02"
+     }
+    ],
+    "counts": {
+     "yes": 0,
+     "partly": 1,
+     "no": 0,
+     "unscreened": 0
+    },
+    "left": [
+     {
+      "pmid": "32772409",
+      "title": "DNA repair enzymes in sunscreens and their impact on photoageing-A systematic review",
+      "year": 2020,
+      "fits": "partly",
+      "reason": "Reviews sunscreens with DNA repair enzymes vs conventional sunscreen rather than vs no sunscreen; main outcome is photoageing, though UV dimer removal is covered."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dark-spots",
+   "label": "Dark spots",
+   "anyDesign": true,
+   "finding": "Dark spots (melasma) and visible-light protection",
+   "counts": {
+    "all": 944,
+    "reviews": 0,
+    "trialReviews": 0,
+    "trials": 13,
+    "largeTrials": 0
+   },
+   "chosenReviews": [],
+   "newerLargeTrials": [],
+   "timeline": [
+    {
+     "year": 1983,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2003,
+     "reviews": 0,
+     "trials": 2
+    },
+    {
+     "year": 2013,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2014,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2015,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2016,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2018,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2019,
+     "reviews": 0,
+     "trials": 2
+    },
+    {
+     "year": 2020,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2021,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2025,
+     "reviews": 0,
+     "trials": 1
+    }
+   ],
+   "largeTrials": [],
+   "page": {
+    "alsoChosen": [],
+    "citedNotChosen": [
+     "24313385",
+     "41014037",
+     "42793277"
+    ],
+    "citedNotEligible": [
+     "24313385",
+     "41014037",
+     "42793277"
+    ],
+    "chosenNotCited": []
+   },
+   "screening": {
+    "question": {
+     "population": "Adults with melasma or other dark spots",
+     "intervention": "Sunscreen, especially tinted or iron oxide sunscreen that also blocks visible light",
+     "comparison": "UV-only sunscreen or no sunscreen",
+     "outcome": "Melasma severity and dark spots"
+    },
+    "by": "Not yet screened with current inputs",
+    "at": "2026-12-02",
+    "provenance": "current",
+    "decisions": [],
+    "counts": {
+     "yes": 0,
+     "partly": 0,
+     "no": 0,
+     "unscreened": 0
+    },
+    "left": []
+   }
+  },
+  {
+   "id": "moles",
+   "label": "New moles in children",
+   "anyDesign": true,
+   "finding": "New moles in children",
+   "counts": {
+    "all": 185,
+    "reviews": 1,
+    "trialReviews": 1,
+    "trials": 4,
+    "largeTrials": 1
+   },
+   "chosenReviews": [
+    {
+     "pmid": "22994908",
+     "doi": "10.1111/j.1525-1470.2012.01847.x",
+     "title": "Sunscreen use and melanocytic nevi in children: a systematic review",
+     "year": 2013,
+     "firstAuthor": "de Maleissye MF",
+     "journal": "Pediatric dermatology",
+     "citedBy": 10,
+     "n": 20743,
+     "why": "One of the newest systematic reviews on this finding (reviews of any study design) (2013); screened as answering the question"
+    }
+   ],
+   "newerLargeTrials": [],
+   "timeline": [
+    {
+     "year": 2000,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2005,
+     "reviews": 0,
+     "trials": 3
+    },
+    {
+     "year": 2013,
+     "reviews": 1,
+     "trials": 0
+    }
+   ],
+   "largeTrials": [
+    {
+     "pmid": "15849749",
+     "title": "Interventional study in 1,232 young German children to prevent the development of melanocytic nevi failed to change sun exposure and sun protective behavior",
+     "year": 2005,
+     "n": 1812
+    }
+   ],
+   "page": {
+    "alsoChosen": [
+     "22994908"
+    ],
+    "citedNotChosen": [
+     "10865273",
+     "15858467"
+    ],
+    "citedNotEligible": [
+     "10865273",
+     "15858467"
+    ],
+    "chosenNotCited": []
+   },
+   "screening": {
+    "question": {
+     "population": "Children",
+     "intervention": "Sunscreen use",
+     "comparison": "No or less sunscreen",
+     "outcome": "Number of new moles (naevi)"
+    },
+    "by": "Claude Code (opus), titles and abstracts only",
+    "at": "2026-12-02",
+    "provenance": "current",
+    "decisions": [
+     {
+      "pmid": "22994908",
+      "fits": "yes",
+      "reason": "Systematic review of trials and cohort studies in children comparing sunscreen use with less or no use, with mole count or development as the outcome; not pooled.",
+      "input": "[\"screening-v1\",\"lifestyle\",\"systematic review\",\"Children\",\"Sunscreen use\",\"No or less sunscreen\",\"Number of new moles (naevi)\",\"22994908\",2013,\"Sunscreen use and melanocytic nevi in children: a systematic review.\",\"We conducted a systematic review of the association between melanocytic nevi (MN) in childhood and sunscreen use. A bibliographic search was conducted between November 2008 and January 2009 using the following key words on MEDLINE and EMBASE: child*, in combination with naevi, nevi, naevus, nevus and sunscreen, sun protection. We also used Medical Subject Headings [sunscreening agents], or [radiation protection] with [nevus, pigmented]. A first screening was done on title and abstract reading. Randomized trials and cohort and cross-sectional studies analyzing the relationship between the use of sunscreen and MN in children were selected. Three reviewers abstracted data from each article. The three sets of results were compared for concordance and rereviewed if necessary. Fifteen articles were included (20,743 children). The studies were not consistent in terms of the ages of the children, MN count methods, or sunscreen use assessment. Owing to this heterogeneity, we were unable to pool the studies and conduct a meta-analysis. Twelve studies did not report that the use of sunscreen had a protective effect against MN development. Three studies reported a lower MN count when sunscreen was applied. This systematic review underlines the methodologic differences between studies. Eight of 15 studies reported a positive association between sunscreen application and MN count. Differences in MN counts, overexposure to sun, and inadequate sunscreen application on fair-skinned children could explain the disparity in the results. There is still no evidence of a protective effect of sunscreen against MN development in children.\",\"You are screening systematic reviews for an evidence map. For each review below, decide whether it answers this question:\\n\\nPopulation: Children\\nHabit or exposure: Sunscreen use\\nComparison: No or less sunscreen\\nOutcome: Number of new moles (naevi)\\n\\nfits = \\\"yes\\\": the review pooled or systematically reviewed studies of any design (randomised trials or studies following people over time) that match the population, habit or exposure, comparison and outcome (a separate analysis or subgroup that matches counts).\\nfits = \\\"partly\\\": close, but one part differs (for example a different kind of exercise, heat, cold or light than the question names, a combined programme where this habit is not analysed on its own, a narrower or different group of people, or only one part of the outcome).\\nfits = \\\"no\\\": a different question.\\nJudge only from the title and abstract given. Don't judge whether the habit works, and don't use outside knowledge about the paper.\\n\\nAnswer with JSON only, no other text: [{\\\"pmid\\\": \\\"...\\\", \\\"fits\\\": \\\"yes\\\" | \\\"partly\\\" | \\\"no\\\", \\\"reason\\\": \\\"one plain sentence, under 200 characters, saying which part matches or differs\\\"}], one entry per review, in the same order.\\n\\nReviews:\\n\\nPMID 22994908 (2013)\\nTitle: Sunscreen use and melanocytic nevi in children: a systematic review.\\nAbstract: We conducted a systematic review of the association between melanocytic nevi (MN) in childhood and sunscreen use. A bibliographic search was conducted between November 2008 and January 2009 using the following key words on MEDLINE and EMBASE: child*, in combination with naevi, nevi, naevus, nevus and sunscreen, sun protection. We also used Medical Subject Headings [sunscreening agents], or [radiation protection] with [nevus, pigmented]. A first screening was done on title and abstract reading. Randomized trials and cohort and cross-sectional studies analyzing the relationship between the use of sunscreen and MN in children were selected. Three reviewers abstracted data from each article. The three sets of results were compared for concordance and rereviewed if necessary. Fifteen articles were included (20,743 children). The studies were not consistent in terms of the ages of the children, MN count methods, or sunscreen use assessment. Owing to this heterogeneity, we were unable to pool the studies and conduct a meta-analysis. Twelve studies did not report that the use of sunscreen had a protective effect against MN development. Three studies reported a lower MN count when sunscreen was applied. This systematic review underlines the methodologic differences between studies. Eight of 15 studies reported a positive association between sunscreen application and MN count. Differences in MN counts, overexposure to sun, and inadequate sunscreen application on fair-skinned children could explain the disparity in the results. There is still no evidence of a protective effect of sunscreen against MN development in children.\"]",
+      "by": "Claude Code (opus), titles and abstracts only",
+      "at": "2026-12-02"
+     }
+    ],
+    "counts": {
+     "yes": 1,
+     "partly": 0,
+     "no": 0,
+     "unscreened": 0
+    },
+    "left": []
+   }
+  },
+  {
+   "id": "pterygium",
+   "label": "Eye growths and sunglasses",
+   "anyDesign": true,
+   "finding": "Eye growths (pterygium) and sunglasses",
+   "counts": {
+    "all": 1021,
+    "reviews": 4,
+    "trialReviews": 4,
+    "trials": 1,
+    "largeTrials": 0
+   },
+   "chosenReviews": [
+    {
+     "pmid": "43058732",
+     "doi": "10.1186/s12995-026-00525-5",
+     "title": "Cataract in outdoor workers: a systematic review with meta-analysis",
+     "year": 2026,
+     "firstAuthor": "Skaaby S",
+     "journal": "Journal of occupational medicine and toxicology (London, England)",
+     "citedBy": 0,
+     "why": "One of the newest meta-analyses on this finding (reviews of any study design) (2026); screened as answering the question"
+    },
+    {
+     "pmid": "34805407",
+     "doi": "10.1155/2021/8748463",
+     "title": "Correlation of Sunlight Exposure and Different Morphological Types of Age-Related Cataract",
+     "year": 2021,
+     "firstAuthor": "Li X",
+     "journal": "BioMed research international",
+     "citedBy": 9,
+     "why": "One of the newest meta-analyses on this finding (reviews of any study design) (2021); screened as answering the question"
+    }
+   ],
+   "newerLargeTrials": [],
+   "timeline": [
+    {
+     "year": 2007,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2021,
+     "reviews": 2,
+     "trials": 0
+    },
+    {
+     "year": 2026,
+     "reviews": 2,
+     "trials": 0
+    }
+   ],
+   "largeTrials": [],
+   "page": {
+    "alsoChosen": [],
+    "citedNotChosen": [
+     "29551597",
+     "24253031"
+    ],
+    "citedNotEligible": [
+     "29551597",
+     "24253031"
+    ],
+    "chosenNotCited": [
+     {
+      "pmid": "43058732",
+      "doi": "10.1186/s12995-026-00525-5",
+      "title": "Cataract in outdoor workers: a systematic review with meta-analysis",
+      "year": 2026,
+      "firstAuthor": "Skaaby S",
+      "journal": "Journal of occupational medicine and toxicology (London, England)",
+      "citedBy": 0,
+      "why": "One of the newest meta-analyses on this finding (reviews of any study design) (2026); screened as answering the question"
+     },
+     {
+      "pmid": "34805407",
+      "doi": "10.1155/2021/8748463",
+      "title": "Correlation of Sunlight Exposure and Different Morphological Types of Age-Related Cataract",
+      "year": 2021,
+      "firstAuthor": "Li X",
+      "journal": "BioMed research international",
+      "citedBy": 9,
+      "why": "One of the newest meta-analyses on this finding (reviews of any study design) (2021); screened as answering the question"
+     }
+    ]
+   },
+   "screening": {
+    "question": {
+     "population": "Adults in general (not a group defined by one illness, such as people in hospital or with cancer)",
+     "intervention": "Sun exposure to the eyes, or sunglasses",
+     "comparison": "Less sun exposure or no sunglasses",
+     "outcome": "Pterygium or cataract"
+    },
+    "by": "Claude Code (opus), titles and abstracts only",
+    "at": "2026-12-02",
+    "provenance": "current",
+    "decisions": [
+     {
+      "pmid": "41524871",
+      "fits": "partly",
+      "reason": "Covers solar UV, cataract and pterygium in Central Asian populations, but mainly reports disease burden and trends rather than comparing more vs less sun exposure.",
+      "input": "[\"screening-v1\",\"lifestyle\",\"systematic review\",\"Adults in general (not a group defined by one illness, such as people in hospital or with cancer)\",\"Sun exposure to the eyes, or sunglasses\",\"Less sun exposure or no sunglasses\",\"Pterygium or cataract\",\"41524871\",2026,\"An evaluation of skin and eye diseases associated with exposure to solar ultraviolet radiation in Central Asia.\",\"The effects of exposure to solar ultraviolet radiation (UVR) on the health of the population groups in Central Asia have not been fully explored. Here, a systematic review of the scientific literature for the years 2000 to 2024 was conducted in accordance with PRISMA guidelines. The search gathered evidence on skin and eye diseases associated with exposure to solar UVR and on photoprotective practices in Kazakhstan, Kyrgyzstan, Uzbekistan, Turkmenistan and Tajikistan. UVR associated diseases included in the search were cutaneous malignant melanoma, keratinocyte cancers, sunburn, polymorphic light eruption, cataract, pterygium, pinguecula and eye tumours. Additionally, publicly available data from the Global Burden of Disease Study for the years 2000 to 2023 were analysed. It was concluded that from 2000 to 2023 the incidence of keratinocyte cancers increased in Central Asia. The incidence of cutaneous malignant melanoma increased from 2005 to 2016 in all the Central Asian countries. For Tajikistan and Turkmenistan this upward trend continued to 2023 but for other Central Asian countries there was a stabilization or decline. The incidence of skin cancer was highest in Kazakhstan and lowest in Tajikistan, and often higher in women and Slavic population groups including Russians in comparison with ethnic Central Asian population groups. In recent years the prevalence of cataracts in Central Asian countries also increased and was highest in Kazakhstan and lowest in Tajikistan. Studies on photoprotection were very limited. Due to the increasing incidence of skin cancer and increasing prevalence of cataracts in Central Asian countries, the implementation of educational sun protection programmes is recommended.\",\"You are screening systematic reviews for an evidence map. For each review below, decide whether it answers this question:\\n\\nPopulation: Adults in general (not a group defined by one illness, such as people in hospital or with cancer)\\nHabit or exposure: Sun exposure to the eyes, or sunglasses\\nComparison: Less sun exposure or no sunglasses\\nOutcome: Pterygium or cataract\\n\\nfits = \\\"yes\\\": the review pooled or systematically reviewed studies of any design (randomised trials or studies following people over time) that match the population, habit or exposure, comparison and outcome (a separate analysis or subgroup that matches counts).\\nfits = \\\"partly\\\": close, but one part differs (for example a different kind of exercise, heat, cold or light than the question names, a combined programme where this habit is not analysed on its own, a narrower or different group of people, or only one part of the outcome).\\nfits = \\\"no\\\": a different question.\\nJudge only from the title and abstract given. Don't judge whether the habit works, and don't use outside knowledge about the paper.\\n\\nAnswer with JSON only, no other text: [{\\\"pmid\\\": \\\"...\\\", \\\"fits\\\": \\\"yes\\\" | \\\"partly\\\" | \\\"no\\\", \\\"reason\\\": \\\"one plain sentence, under 200 characters, saying which part matches or differs\\\"}], one entry per review, in the same order.\\n\\nReviews:\\n\\nPMID 41524871 (2026)\\nTitle: An evaluation of skin and eye diseases associated with exposure to solar ultraviolet radiation in Central Asia.\\nAbstract: The effects of exposure to solar ultraviolet radiation (UVR) on the health of the population groups in Central Asia have not been fully explored. Here, a systematic review of the scientific literature for the years 2000 to 2024 was conducted in accordance with PRISMA guidelines. The search gathered evidence on skin and eye diseases associated with exposure to solar UVR and on photoprotective practices in Kazakhstan, Kyrgyzstan, Uzbekistan, Turkmenistan and Tajikistan. UVR associated diseases included in the search were cutaneous malignant melanoma, keratinocyte cancers, sunburn, polymorphic light eruption, cataract, pterygium, pinguecula and eye tumours. Additionally, publicly available data from the Global Burden of Disease Study for the years 2000 to 2023 were analysed. It was concluded that from 2000 to 2023 the incidence of keratinocyte cancers increased in Central Asia. The incidence of cutaneous malignant melanoma increased from 2005 to 2016 in all the Central Asian countries. For Tajikistan and Turkmenistan this upward trend continued to 2023 but for other Central Asian countries there was a stabilization or decline. The incidence of skin cancer was highest in Kazakhstan and lowest in Tajikistan, and often higher in women and Slavic population groups including Russians in comparison with ethnic Central Asian population groups. In recent years the prevalence of cataracts in Central Asian countries also increased and was highest in Kazakhstan and lowest in Tajikistan. Studies on photoprotection were very limited. Due to the increasing incidence of skin cancer and increasing prevalence of cataracts in Central Asian countries, the implementation of educational sun protection programmes is recommended.\"]",
+      "by": "Claude Code (opus), titles and abstracts only",
+      "at": "2026-12-02"
+     },
+     {
+      "pmid": "43058732",
+      "fits": "yes",
+      "reason": "Pools studies comparing outdoor workers with less-exposed workers for cataract risk, using outdoor work as a measure of sunlight exposure in adults.",
+      "input": "[\"screening-v1\",\"lifestyle\",\"meta-analysis\",\"Adults in general (not a group defined by one illness, such as people in hospital or with cancer)\",\"Sun exposure to the eyes, or sunglasses\",\"Less sun exposure or no sunglasses\",\"Pterygium or cataract\",\"43058732\",2026,\"Cataract in outdoor workers: a systematic review with meta-analysis.\",\"Objective Ultraviolet B radiation (UVB) from sunlight is an established risk factor of cataract which is a leading cause of vision loss worldwide. This review evaluates the epidemiological evidence on the association between cataract and working outdoors. Methods We conducted a systematic literature search to identify studies providing quantitative age- and sex-adjusted estimates of the association between working outdoors and risk of cataract. Random effects meta-analysis across studies was stratified by study design and type of cataract. Evidence synthesis was based upon evaluation of bias and confounding. Results We identified ten case-control, and seven eligible cross-sectional studies published from 1985 to 2016. The two most informative studies included large populations, individual estimates of cumulative lifetime UVB exposure, and comprehensive eye examinations. Both studies reported strong associations between outdoor work and cataract (OR 2-3) but included only occupational groups with exceptionally high levels of sunlight exposure. The meta-analysis also including a number of studies with methodological limitations showed a weighted average odds ratio of 1.43 (95% CI: 1.12-1.83) for non-specific cataract among sunlight exposed workers, with significant heterogeneity between studies (Q = 54.8, p < 0.001) reflecting different study designs, exposure levels and reference groups. Conclusion There is strong evidence that cumulative lifetime UVB radiation exposure from sunlight increases the risk of cataract, and that outdoor work contributes to this risk. However, the available evidence is inadequate to quantify the relative impact of occupational sunlight exposure versus other sources across occupations, geographic regions, and seasons.\",\"You are screening systematic reviews for an evidence map. For each review below, decide whether it answers this question:\\n\\nPopulation: Adults in general (not a group defined by one illness, such as people in hospital or with cancer)\\nHabit or exposure: Sun exposure to the eyes, or sunglasses\\nComparison: Less sun exposure or no sunglasses\\nOutcome: Pterygium or cataract\\n\\nfits = \\\"yes\\\": the review pooled or systematically reviewed studies of any design (randomised trials or studies following people over time) that match the population, habit or exposure, comparison and outcome (a separate analysis or subgroup that matches counts).\\nfits = \\\"partly\\\": close, but one part differs (for example a different kind of exercise, heat, cold or light than the question names, a combined programme where this habit is not analysed on its own, a narrower or different group of people, or only one part of the outcome).\\nfits = \\\"no\\\": a different question.\\nJudge only from the title and abstract given. Don't judge whether the habit works, and don't use outside knowledge about the paper.\\n\\nAnswer with JSON only, no other text: [{\\\"pmid\\\": \\\"...\\\", \\\"fits\\\": \\\"yes\\\" | \\\"partly\\\" | \\\"no\\\", \\\"reason\\\": \\\"one plain sentence, under 200 characters, saying which part matches or differs\\\"}], one entry per review, in the same order.\\n\\nReviews:\\n\\nPMID 43058732 (2026)\\nTitle: Cataract in outdoor workers: a systematic review with meta-analysis.\\nAbstract: Objective Ultraviolet B radiation (UVB) from sunlight is an established risk factor of cataract which is a leading cause of vision loss worldwide. This review evaluates the epidemiological evidence on the association between cataract and working outdoors. Methods We conducted a systematic literature search to identify studies providing quantitative age- and sex-adjusted estimates of the association between working outdoors and risk of cataract. Random effects meta-analysis across studies was stratified by study design and type of cataract. Evidence synthesis was based upon evaluation of bias and confounding. Results We identified ten case-control, and seven eligible cross-sectional studies published from 1985 to 2016. The two most informative studies included large populations, individual estimates of cumulative lifetime UVB exposure, and comprehensive eye examinations. Both studies reported strong associations between outdoor work and cataract (OR 2-3) but included only occupational groups with exceptionally high levels of sunlight exposure. The meta-analysis also including a number of studies with methodological limitations showed a weighted average odds ratio of 1.43 (95% CI: 1.12-1.83) for non-specific cataract among sunlight exposed workers, with significant heterogeneity between studies (Q = 54.8, p < 0.001) reflecting different study designs, exposure levels and reference groups. Conclusion There is strong evidence that cumulative lifetime UVB radiation exposure from sunlight increases the risk of cataract, and that outdoor work contributes to this risk. However, the available evidence is inadequate to quantify the relative impact of occupational sunlight exposure versus other sources across occupations, geographic regions, and seasons.\"]",
+      "by": "Claude Code (opus), titles and abstracts only",
+      "at": "2026-12-02"
+     },
+     {
+      "pmid": "34805407",
+      "fits": "yes",
+      "reason": "Meta-analysis comparing the highest and lowest sunlight exposure groups for age-related cataract and its types in general populations.",
+      "input": "[\"screening-v1\",\"lifestyle\",\"meta-analysis\",\"Adults in general (not a group defined by one illness, such as people in hospital or with cancer)\",\"Sun exposure to the eyes, or sunglasses\",\"Less sun exposure or no sunglasses\",\"Pterygium or cataract\",\"34805407\",2021,\"Correlation of Sunlight Exposure and Different Morphological Types of Age-Related Cataract.\",\"Purpose The previous lab and clinical studies of the correlation between the ultraviolet B and age-related cataract (ARC) did not reach in the universal agreement, especially in different morphological types of ARC. It is important to systemically summarize those previous data of epidemiological studies, which might penetrate the relevance between three morphological types of ARC, cortical, nuclear, and posterior capsular (PSC), with sunlight exposure. Methods PubMed, Web of Science, CNKI, Embase, and Cochrane were searched online. Data were extracted and recalculated, and quality check was performed by hand. Review Manager was used to perform the fixed effects meta-analysis on ARC and its morphological types. The highest exposed dose group was defined as the exposed group, and the lowest dose group as the control group as possible. Results Finally, the number of analyzed studies was 31: 20 for ARC and twelve, eleven, and nine for the morphological types cortical, nuclear, and PSC, respectively. The pooled OR for ARC was 1.15 (range 1.00~43.78, 95% CI 1.09 to 1.21). The cortical cataract revealed a slightly higher risk, and pooled OR was 1.03 (range 0.67~2.91, 95% CI 1.02 to 1.03). But the pooled OR for nuclear and PSC were 1.00 (range 0.50~5.35, 95% CI 1.00 to 1.00) and 0.99 (range 0.57~1.87, 95% CI 0.95 to 1.01), respectively. Conclusions The systemic analysis of epidemiological articles reported till now reveals a significantly increased risk of ARC for those exposed with more sunlight, especially the morphological type of cortical cataract.\",\"You are screening systematic reviews for an evidence map. For each review below, decide whether it answers this question:\\n\\nPopulation: Adults in general (not a group defined by one illness, such as people in hospital or with cancer)\\nHabit or exposure: Sun exposure to the eyes, or sunglasses\\nComparison: Less sun exposure or no sunglasses\\nOutcome: Pterygium or cataract\\n\\nfits = \\\"yes\\\": the review pooled or systematically reviewed studies of any design (randomised trials or studies following people over time) that match the population, habit or exposure, comparison and outcome (a separate analysis or subgroup that matches counts).\\nfits = \\\"partly\\\": close, but one part differs (for example a different kind of exercise, heat, cold or light than the question names, a combined programme where this habit is not analysed on its own, a narrower or different group of people, or only one part of the outcome).\\nfits = \\\"no\\\": a different question.\\nJudge only from the title and abstract given. Don't judge whether the habit works, and don't use outside knowledge about the paper.\\n\\nAnswer with JSON only, no other text: [{\\\"pmid\\\": \\\"...\\\", \\\"fits\\\": \\\"yes\\\" | \\\"partly\\\" | \\\"no\\\", \\\"reason\\\": \\\"one plain sentence, under 200 characters, saying which part matches or differs\\\"}], one entry per review, in the same order.\\n\\nReviews:\\n\\nPMID 34805407 (2021)\\nTitle: Correlation of Sunlight Exposure and Different Morphological Types of Age-Related Cataract.\\nAbstract: Purpose The previous lab and clinical studies of the correlation between the ultraviolet B and age-related cataract (ARC) did not reach in the universal agreement, especially in different morphological types of ARC. It is important to systemically summarize those previous data of epidemiological studies, which might penetrate the relevance between three morphological types of ARC, cortical, nuclear, and posterior capsular (PSC), with sunlight exposure. Methods PubMed, Web of Science, CNKI, Embase, and Cochrane were searched online. Data were extracted and recalculated, and quality check was performed by hand. Review Manager was used to perform the fixed effects meta-analysis on ARC and its morphological types. The highest exposed dose group was defined as the exposed group, and the lowest dose group as the control group as possible. Results Finally, the number of analyzed studies was 31: 20 for ARC and twelve, eleven, and nine for the morphological types cortical, nuclear, and PSC, respectively. The pooled OR for ARC was 1.15 (range 1.00~43.78, 95% CI 1.09 to 1.21). The cortical cataract revealed a slightly higher risk, and pooled OR was 1.03 (range 0.67~2.91, 95% CI 1.02 to 1.03). But the pooled OR for nuclear and PSC were 1.00 (range 0.50~5.35, 95% CI 1.00 to 1.00) and 0.99 (range 0.57~1.87, 95% CI 0.95 to 1.01), respectively. Conclusions The systemic analysis of epidemiological articles reported till now reveals a significantly increased risk of ARC for those exposed with more sunlight, especially the morphological type of cortical cataract.\"]",
+      "by": "Claude Code (opus), titles and abstracts only",
+      "at": "2026-12-02"
+     },
+     {
+      "pmid": "32807873",
+      "fits": "no",
+      "reason": "Looks at UV- and blue-light-filtering lens implants in cataract patients and measures sleep, not sun exposure as a cause of cataract or pterygium.",
+      "input": "[\"screening-v1\",\"lifestyle\",\"meta-analysis\",\"Adults in general (not a group defined by one illness, such as people in hospital or with cancer)\",\"Sun exposure to the eyes, or sunglasses\",\"Less sun exposure or no sunglasses\",\"Pterygium or cataract\",\"32807873\",2021,\"Effects of ultraviolet and blue-light filtering on sleep: a meta-analysis of controlled trials and studies on cataract patients.\",\"Purpose Two types of intraocular lenses (IOLs), namely ultraviolet-filtering IOL (UVF-IOL) and blue-light-filtering IOL (BF-IOL), are used to replace the aging lens in cataract patients. This provides a clinical scenario to investigate the BF and UVF effects on circadian rhythm. We revisited this topic and conducted an updated meta-analysis investigating the effects of UVF-IOL and BF-IOL on sleep quality. Methods A literature search was conducted using the PubMed, Embase, and Cochrane Library databases, and finally, four randomized controlled trials, one nonrandomized controlled study, and two cohort studies were included in this meta-analysis. Results The fixed-effect model revealed a significantly larger sleep quality improvement in the UVF-IOL group than in the BF-IOL group (standard mean difference [SMD] = 0.10, 95% confidence interval [CI]: 0.00-0.21) at 3-8 weeks but not 7-12 months after IOL implantation (SMD = 0.03, 95% CI: -0.08 to 0.13). The random effects model revealed no difference between groups at 3-8 weeks (SMD = 0.16, 95% CI: -0.07 to 0.39) and 7-12 months (SMD = 0.03, 95% CI: -0.08 to 0.13) after IOL implantation. Conclusions Our study found some weak evidence supporting that UVF-IOL implantation demonstrated a greater improvement in subjective sleep quality than the BF-IOL implantation only in a shorter period but not in a longer period. More trials should be conducted before further recommendations. Nevertheless, our study provides some insights into the effects of short wavelength electromagnetic radiation on the circadian rhythm. PROSPERO registration number: CRD42019128832.\",\"You are screening systematic reviews for an evidence map. For each review below, decide whether it answers this question:\\n\\nPopulation: Adults in general (not a group defined by one illness, such as people in hospital or with cancer)\\nHabit or exposure: Sun exposure to the eyes, or sunglasses\\nComparison: Less sun exposure or no sunglasses\\nOutcome: Pterygium or cataract\\n\\nfits = \\\"yes\\\": the review pooled or systematically reviewed studies of any design (randomised trials or studies following people over time) that match the population, habit or exposure, comparison and outcome (a separate analysis or subgroup that matches counts).\\nfits = \\\"partly\\\": close, but one part differs (for example a different kind of exercise, heat, cold or light than the question names, a combined programme where this habit is not analysed on its own, a narrower or different group of people, or only one part of the outcome).\\nfits = \\\"no\\\": a different question.\\nJudge only from the title and abstract given. Don't judge whether the habit works, and don't use outside knowledge about the paper.\\n\\nAnswer with JSON only, no other text: [{\\\"pmid\\\": \\\"...\\\", \\\"fits\\\": \\\"yes\\\" | \\\"partly\\\" | \\\"no\\\", \\\"reason\\\": \\\"one plain sentence, under 200 characters, saying which part matches or differs\\\"}], one entry per review, in the same order.\\n\\nReviews:\\n\\nPMID 32807873 (2021)\\nTitle: Effects of ultraviolet and blue-light filtering on sleep: a meta-analysis of controlled trials and studies on cataract patients.\\nAbstract: Purpose Two types of intraocular lenses (IOLs), namely ultraviolet-filtering IOL (UVF-IOL) and blue-light-filtering IOL (BF-IOL), are used to replace the aging lens in cataract patients. This provides a clinical scenario to investigate the BF and UVF effects on circadian rhythm. We revisited this topic and conducted an updated meta-analysis investigating the effects of UVF-IOL and BF-IOL on sleep quality. Methods A literature search was conducted using the PubMed, Embase, and Cochrane Library databases, and finally, four randomized controlled trials, one nonrandomized controlled study, and two cohort studies were included in this meta-analysis. Results The fixed-effect model revealed a significantly larger sleep quality improvement in the UVF-IOL group than in the BF-IOL group (standard mean difference [SMD] = 0.10, 95% confidence interval [CI]: 0.00-0.21) at 3-8 weeks but not 7-12 months after IOL implantation (SMD = 0.03, 95% CI: -0.08 to 0.13). The random effects model revealed no difference between groups at 3-8 weeks (SMD = 0.16, 95% CI: -0.07 to 0.39) and 7-12 months (SMD = 0.03, 95% CI: -0.08 to 0.13) after IOL implantation. Conclusions Our study found some weak evidence supporting that UVF-IOL implantation demonstrated a greater improvement in subjective sleep quality than the BF-IOL implantation only in a shorter period but not in a longer period. More trials should be conducted before further recommendations. Nevertheless, our study provides some insights into the effects of short wavelength electromagnetic radiation on the circadian rhythm. PROSPERO registration number: CRD42019128832.\"]",
+      "by": "Claude Code (opus), titles and abstracts only",
+      "at": "2026-12-02"
+     }
+    ],
+    "counts": {
+     "yes": 2,
+     "partly": 1,
+     "no": 1,
+     "unscreened": 0
+    },
+    "left": [
+     {
+      "pmid": "41524871",
+      "title": "An evaluation of skin and eye diseases associated with exposure to solar ultraviolet radiation in Central Asia",
+      "year": 2026,
+      "fits": "partly",
+      "reason": "Covers solar UV, cataract and pterygium in Central Asian populations, but mainly reports disease burden and trends rather than comparing more vs less sun exposure."
+     },
+     {
+      "pmid": "32807873",
+      "title": "Effects of ultraviolet and blue-light filtering on sleep: a meta-analysis of controlled trials and studies on cataract patients",
+      "year": 2021,
+      "fits": "no",
+      "reason": "Looks at UV- and blue-light-filtering lens implants in cataract patients and measures sleep, not sun exposure as a cause of cataract or pterygium."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hair",
+   "label": "Hair damage",
+   "anyDesign": true,
+   "finding": "Hair damage from UV (lab studies)",
+   "counts": {
+    "all": 1194,
+    "reviews": 2,
+    "trialReviews": 2,
+    "trials": 4,
+    "largeTrials": 0
+   },
+   "chosenReviews": [],
+   "newerLargeTrials": [],
+   "timeline": [
+    {
+     "year": 1987,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2005,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2013,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2016,
+     "reviews": 0,
+     "trials": 1
+    },
+    {
+     "year": 2022,
+     "reviews": 1,
+     "trials": 0
+    },
+    {
+     "year": 2025,
+     "reviews": 1,
+     "trials": 0
+    }
+   ],
+   "largeTrials": [],
+   "page": {
+    "alsoChosen": [],
+    "citedNotChosen": [
+     "15157906",
+     "42130407",
+     "30746733",
+     "41408927"
+    ],
+    "citedNotEligible": [
+     "15157906",
+     "42130407",
+     "30746733",
+     "41408927"
+    ],
+    "chosenNotCited": []
+   },
+   "screening": {
+    "question": {
+     "population": "Human hair (laboratory and human studies)",
+     "intervention": "UV or sunlight exposure",
+     "comparison": "No UV exposure, or hair protected with UV filters",
+     "outcome": "Hair protein damage, strength and colour"
+    },
+    "by": "Claude Code (opus), titles and abstracts only",
+    "at": "2026-12-02",
+    "provenance": "current",
+    "decisions": [
+     {
+      "pmid": "40968340",
+      "fits": "no",
+      "reason": "This review covers phototherapy (UV to infrared) as a treatment for hair loss, not UV damage to hair protein, strength or colour.",
+      "input": "[\"screening-v1\",\"lifestyle\",\"systematic review\",\"Human hair (laboratory and human studies)\",\"UV or sunlight exposure\",\"No UV exposure, or hair protected with UV filters\",\"Hair protein damage, strength and colour\",\"40968340\",2025,\"Full-Spectrum phototherapy in hair loss management: a systematic review of wavelength-dependent mechanisms, clinical efficacy, and future directions.\",\"Alopecia is a complex condition with profound social and psychological implications, creating an urgent need for safe and effective therapeutic interventions. This review introduces a novel \\\"Wavelength-Penetration Depth-Targeting Mechanism\\\" model to clarify the multi-level regulatory effects of full-spectrum phototherapy (spanning from ultraviolet to mid-infrared wavelengths) on hair follicle regeneration. Unlike traditional treatments such as drugs and surgery, phototherapy provides non-invasive, wavelength-specific modulation of key pathways. Specifically, UVB/UVA selectively induce apoptosis of T cells, thereby restoring immune privilege in alopecia areata (AA). Red light activates mitochondrial cytochrome c oxidase, promoting dermal papilla cell proliferation and inhibiting the progression of androgenetic alopecia (AGA) and fibrosis in scarring alopecia. Short-wavelength near-infrared light enhances hair follicle angiogenesis and metabolic activity by penetrating deep tissues. Long-wavelength near-infrared and mid-infrared light can induce minimally invasive wound healing responses. Despite progress in clinical applications across different spectral bands, several challenges remain unresolved, including narrow therapeutic windows, variable patient responses, and limited tissue penetration. These factors collectively represent bottlenecks for the advancement of full-spectrum phototherapy. Future research directions encompass artificial intelligence-driven parameter optimization (e.g., dual-network deep learning for real-time hair follicle monitoring), collaborative strategies (e.g., dual-wavelength synergy and the use of optical clearing agents to enhance light transmission efficiency), and the integration of multi-dimensional efficacy evaluation. This review elucidates the significance and future development potential of phototherapy as a precise and non-invasive treatment modality, while also delineating feasible pathways for transitioning from mechanistic insights to clinical translation.\",\"You are screening systematic reviews for an evidence map. For each review below, decide whether it answers this question:\\n\\nPopulation: Human hair (laboratory and human studies)\\nHabit or exposure: UV or sunlight exposure\\nComparison: No UV exposure, or hair protected with UV filters\\nOutcome: Hair protein damage, strength and colour\\n\\nfits = \\\"yes\\\": the review pooled or systematically reviewed studies of any design (randomised trials or studies following people over time) that match the population, habit or exposure, comparison and outcome (a separate analysis or subgroup that matches counts).\\nfits = \\\"partly\\\": close, but one part differs (for example a different kind of exercise, heat, cold or light than the question names, a combined programme where this habit is not analysed on its own, a narrower or different group of people, or only one part of the outcome).\\nfits = \\\"no\\\": a different question.\\nJudge only from the title and abstract given. Don't judge whether the habit works, and don't use outside knowledge about the paper.\\n\\nAnswer with JSON only, no other text: [{\\\"pmid\\\": \\\"...\\\", \\\"fits\\\": \\\"yes\\\" | \\\"partly\\\" | \\\"no\\\", \\\"reason\\\": \\\"one plain sentence, under 200 characters, saying which part matches or differs\\\"}], one entry per review, in the same order.\\n\\nReviews:\\n\\nPMID 40968340 (2025)\\nTitle: Full-Spectrum phototherapy in hair loss management: a systematic review of wavelength-dependent mechanisms, clinical efficacy, and future directions.\\nAbstract: Alopecia is a complex condition with profound social and psychological implications, creating an urgent need for safe and effective therapeutic interventions. This review introduces a novel \\\"Wavelength-Penetration Depth-Targeting Mechanism\\\" model to clarify the multi-level regulatory effects of full-spectrum phototherapy (spanning from ultraviolet to mid-infrared wavelengths) on hair follicle regeneration. Unlike traditional treatments such as drugs and surgery, phototherapy provides non-invasive, wavelength-specific modulation of key pathways. Specifically, UVB/UVA selectively induce apoptosis of T cells, thereby restoring immune privilege in alopecia areata (AA). Red light activates mitochondrial cytochrome c oxidase, promoting dermal papilla cell proliferation and inhibiting the progression of androgenetic alopecia (AGA) and fibrosis in scarring alopecia. Short-wavelength near-infrared light enhances hair follicle angiogenesis and metabolic activity by penetrating deep tissues. Long-wavelength near-infrared and mid-infrared light can induce minimally invasive wound healing responses. Despite progress in clinical applications across different spectral bands, several challenges remain unresolved, including narrow therapeutic windows, variable patient responses, and limited tissue penetration. These factors collectively represent bottlenecks for the advancement of full-spectrum phototherapy. Future research directions encompass artificial intelligence-driven parameter optimization (e.g., dual-network deep learning for real-time hair follicle monitoring), collaborative strategies (e.g., dual-wavelength synergy and the use of optical clearing agents to enhance light transmission efficiency), and the integration of multi-dimensional efficacy evaluation. This review elucidates the significance and future development potential of phototherapy as a precise and non-invasive treatment modality, while also delineating feasible pathways for transitioning from mechanistic insights to clinical translation.\"]",
+      "by": "Claude Code (opus), titles and abstracts only",
+      "at": "2026-12-02"
+     },
+     {
+      "pmid": "35510860",
+      "fits": "no",
+      "reason": "This meta-analysis tests light therapy, including UV, as a treatment for alopecia, not UV damage to hair protein, strength or colour.",
+      "input": "[\"screening-v1\",\"lifestyle\",\"meta-analysis\",\"Human hair (laboratory and human studies)\",\"UV or sunlight exposure\",\"No UV exposure, or hair protected with UV filters\",\"Hair protein damage, strength and colour\",\"35510860\",2022,\"Photobiomodulation Therapy With Different Wavebands for Hair Loss: A Systematic Review and Meta-Analysis.\",\"Background Photobiomodulation is a promising therapy for hair loss with negligible side effects. However, the reported effects of photobiomodulation therapy for hair loss are inconsistent. Objective To assess the curative effect of photobiomodulation therapy for the treatment of hair loss. Methods A systematic review of self-controlled studies and randomized controlled trials was conducted. ScienceDirect, PubMed, and Wiley Online Library were searched from the earliest date to May 30, 2021. Results Thirty-six studies (966 patients) were included. Two to 4 meta-analyses with different indices were performed separately on 4 groups of studies to test the effectiveness of the following hair loss treatments: ultraviolet light for alopecia areata (AA), red light for androgenetic alopecia (AGA), infrared light for AA, and infrared light for AGA. All meta-analyses showed that treatments were superior to control ( p < .05). Conclusion The meta-analyses strongly suggested that photobiomodulation therapies with ultraviolet and infrared light were effective for treating AA, and photobiomodulation therapies with red light and infrared light were effective for treating AGA.\",\"You are screening systematic reviews for an evidence map. For each review below, decide whether it answers this question:\\n\\nPopulation: Human hair (laboratory and human studies)\\nHabit or exposure: UV or sunlight exposure\\nComparison: No UV exposure, or hair protected with UV filters\\nOutcome: Hair protein damage, strength and colour\\n\\nfits = \\\"yes\\\": the review pooled or systematically reviewed studies of any design (randomised trials or studies following people over time) that match the population, habit or exposure, comparison and outcome (a separate analysis or subgroup that matches counts).\\nfits = \\\"partly\\\": close, but one part differs (for example a different kind of exercise, heat, cold or light than the question names, a combined programme where this habit is not analysed on its own, a narrower or different group of people, or only one part of the outcome).\\nfits = \\\"no\\\": a different question.\\nJudge only from the title and abstract given. Don't judge whether the habit works, and don't use outside knowledge about the paper.\\n\\nAnswer with JSON only, no other text: [{\\\"pmid\\\": \\\"...\\\", \\\"fits\\\": \\\"yes\\\" | \\\"partly\\\" | \\\"no\\\", \\\"reason\\\": \\\"one plain sentence, under 200 characters, saying which part matches or differs\\\"}], one entry per review, in the same order.\\n\\nReviews:\\n\\nPMID 35510860 (2022)\\nTitle: Photobiomodulation Therapy With Different Wavebands for Hair Loss: A Systematic Review and Meta-Analysis.\\nAbstract: Background Photobiomodulation is a promising therapy for hair loss with negligible side effects. However, the reported effects of photobiomodulation therapy for hair loss are inconsistent. Objective To assess the curative effect of photobiomodulation therapy for the treatment of hair loss. Methods A systematic review of self-controlled studies and randomized controlled trials was conducted. ScienceDirect, PubMed, and Wiley Online Library were searched from the earliest date to May 30, 2021. Results Thirty-six studies (966 patients) were included. Two to 4 meta-analyses with different indices were performed separately on 4 groups of studies to test the effectiveness of the following hair loss treatments: ultraviolet light for alopecia areata (AA), red light for androgenetic alopecia (AGA), infrared light for AA, and infrared light for AGA. All meta-analyses showed that treatments were superior to control ( p < .05). Conclusion The meta-analyses strongly suggested that photobiomodulation therapies with ultraviolet and infrared light were effective for treating AA, and photobiomodulation therapies with red light and infrared light were effective for treating AGA.\"]",
+      "by": "Claude Code (opus), titles and abstracts only",
+      "at": "2026-12-02"
+     }
+    ],
+    "counts": {
+     "yes": 0,
+     "partly": 0,
+     "no": 2,
+     "unscreened": 0
+    },
+    "left": [
+     {
+      "pmid": "40968340",
+      "title": "Full-Spectrum phototherapy in hair loss management: a systematic review of wavelength-dependent mechanisms, clinical efficacy, and future directions",
+      "year": 2025,
+      "fits": "no",
+      "reason": "This review covers phototherapy (UV to infrared) as a treatment for hair loss, not UV damage to hair protein, strength or colour."
+     },
+     {
+      "pmid": "35510860",
+      "title": "Photobiomodulation Therapy With Different Wavebands for Hair Loss: A Systematic Review and Meta-Analysis",
+      "year": 2022,
+      "fits": "no",
+      "reason": "This meta-analysis tests light therapy, including UV, as a treatment for alopecia, not UV damage to hair protein, strength or colour."
+     }
+    ]
    }
   }
  ]

@@ -1,24 +1,40 @@
 {
   "id": "uv_protection",
-  "name": "UV protection",
+  "name": "Sunscreen (SPF) and UV protection",
   "category": "light",
   "otherNames": [
-    "Sun protection",
+    "SPF",
+    "Sun protection factor",
     "Sunscreen",
+    "Sunblock",
+    "Sun cream",
+    "Broad-spectrum sunscreen",
+    "UV filters",
+    "UVA and UVB protection",
+    "Tinted sunscreen",
+    "Sunglasses",
+    "Sun protection",
     "Sun avoidance",
     "Sun-protective clothing",
     "Shade",
     "Photoprotection",
     "Sun safety"
   ],
-  "summary": "In randomised trials in Australia, daily sunscreen led to fewer sun spots (precancerous skin patches), slower skin ageing and fewer squamous cell skin cancers, but trials found no clear drop in basal cell cancer and the evidence on melanoma is uncertain. The trade-off is vitamin D: the newest trial found lower vitamin D levels with daily high-SPF sunscreen.",
+  "summary": "In randomised trials in Australia, daily sunscreen led to fewer sun spots (precancerous skin patches), slower skin ageing and fewer squamous cell skin cancers, but trials found no clear drop in basal cell cancer and the evidence on melanoma is uncertain. People usually apply far less sunscreen than the amount used to set the SPF number; in real-use trials SPF 100+ led to less sunburn than SPF 50+, small studies found less UV damage to skin DNA, and one trial found slightly fewer new moles in children given sunscreen. The trade-off is vitamin D: the newest trial found lower vitamin D levels with daily high-SPF sunscreen.",
   "howItWorks": [
+    "Ultraviolet light is split by wavelength. UVC (100 to 280 nm) has the most energy but is absorbed by the ozone layer, so the UV in sunlight at ground level is mostly UVA (90% to 95%) with some UVB (5% to 10%). UVA has the longest wavelengths (315 to 400 nm) and UVB sits in between.",
+    "UVB is almost completely absorbed by the outer layer of skin (the epidermis). It drives sunburn and is absorbed directly by DNA, forming damage such as cyclobutane pyrimidine dimers (CPDs), which can cause mutations. UVA reaches well into the deeper layer (the dermis) and harms DNA and other molecules mainly through oxidative free radicals. Visible light, about half of the sunlight reaching the ground, can pass through the full thickness of skin and cause pigmentation.",
     "Ultraviolet (UV) light from the sun damages skin cells. It is the main cause of sunburn and of most skin cancers, and it speeds up skin ageing.",
     "Sunscreen contains filters that absorb or block UV light. Clothing, shade and staying out of strong midday sun reduce the amount of UV reaching the skin in the first place.",
     "The same UVB light that burns skin also lets the skin make vitamin D. Under artificial UV, sunscreen cut vitamin D production a lot in experiments; in real life the effect is smaller and depends on how much and how often people use it.",
-    "Some sunscreen filters pass through the skin into the blood. What this means for health is not yet known."
+    "Some sunscreen filters pass through the skin into the blood. What this means for health is not yet known.",
+    "SPF (sun protection factor) measures how much a sunscreen delays sunburn (reddening of the skin). It is tested with 2 mg of sunscreen per square centimetre of skin. In studies of real use, European students on holiday applied a median of 0.39 mg per square centimetre and Australian schoolchildren 0.48, so most people get less protection than the label number.",
+    "SPF is about sunburn, so it says little about UVA or visible light. In small human experiments, sunlight and UVA lamps weakened the skin's immune response, and how well a sunscreen protected that response depended on its UVA protection rather than its SPF.",
+    "Ordinary window and car glass block most UVB, but how much UVA passes through depends on the type of glass; laminated glass blocks more UVA than tempered glass. UV doses are higher near the equator, at high altitude and when there is little cloud or few particles in the air.",
+    "Sunburns at any age are linked to melanoma. A meta-analysis of 51 study populations found melanoma risk rose with the number of sunburns in childhood, adolescence and adulthood, not only in childhood.",
+    "Sunlight on the eyes is linked to eye disease. A 2026 meta-analysis found cataract (clouding of the lens) more common in sunlight-exposed outdoor workers (odds ratio 1.43, 95% confidence interval 1.12 to 1.83), and its authors called lifetime UVB from sunlight an established risk factor for cataract."
   ],
-  "whatStudiesDid": "The main trials come from Nambour, Australia. About 1,600 adults aged 25 to 75 were randomly assigned to daily broad-spectrum sunscreen (SPF 15 or higher, on the head, neck, arms and hands) or to using it as they chose, for 4.5 years, and were then followed for up to 10 more years. Another Australian trial gave 588 people over 40 daily SPF 17 sunscreen or a base cream for one summer. The 2025 vitamin D trial gave 639 adults SPF 50+ sunscreen to apply on days when the UV index was forecast to reach 3 or more, or discretionary use, for about a year. A large Swedish cohort asked 29,518 women about their sun habits and followed them for 20 years. In the absorption trials, healthy volunteers applied sunscreen to 75% of the body four times a day for 4 days in a clinical unit, which is more than most people use.",
+  "whatStudiesDid": "The main trials come from Nambour, Australia. About 1,600 adults aged 25 to 75 were randomly assigned to daily broad-spectrum sunscreen (SPF 15 or higher, on the head, neck, arms and hands) or to using it as they chose, for 4.5 years, and were then followed for up to 10 more years. Another Australian trial gave 588 people over 40 daily SPF 17 sunscreen or a base cream for one summer. The 2025 vitamin D trial gave 639 adults SPF 50+ sunscreen to apply on days when the UV index was forecast to reach 3 or more, or discretionary use, for about a year. A large Swedish cohort asked 29,518 women about their sun habits and followed them for 20 years. In the absorption trials, healthy volunteers applied sunscreen to 75% of the body four times a day for 4 days in a clinical unit, which is more than most people use. In two sunburn trials, adults wore SPF 50+ on one side of the face or body and SPF 100+ on the other, during a day outdoors in Colorado or up to 5 days at a beach, and were checked for sunburn the next morning. DNA damage studies measured CPDs in skin and urine after summer holidays or after lamp light in a laboratory. In Vancouver, Canada, parents of schoolchildren were given SPF 30 sunscreen or nothing, and the children's new moles were counted after 3 years. Melasma trials compared tinted sunscreen containing iron oxide with untinted sunscreen for 8 weeks to 5 months. Hair studies exposed hair samples and donated scalp skin to lamps in laboratories, and eye studies were surveys of people's sun habits and eyes.",
   "markers": [
     "vitamin_d"
   ],
@@ -70,6 +86,66 @@
       "topic": "Tanning and protection from sunburn",
       "label": "Base tan",
       "category": "appearance"
+    },
+    {
+      "claim": "SPF 100 protects much better than SPF 50",
+      "topic": "SPF 100 versus SPF 50 and sunburn",
+      "label": "SPF 100 versus 50",
+      "category": "health"
+    },
+    {
+      "claim": "You can't get sunburned on a cloudy day",
+      "topic": "Cloud cover and UV exposure",
+      "label": "Cloudy days",
+      "category": "health"
+    },
+    {
+      "claim": "UV rays pass through window glass, so you need protection indoors and in the car",
+      "topic": "UVA through window glass",
+      "label": "Window glass",
+      "category": "appearance"
+    },
+    {
+      "claim": "Sunscreen stops the sun from damaging your skin's DNA",
+      "topic": "Sunscreen and UV DNA damage in skin",
+      "label": "DNA damage",
+      "category": "health"
+    },
+    {
+      "claim": "Tinted sunscreen with iron oxides prevents melasma and dark spots",
+      "topic": "Tinted sunscreen with iron oxide and melasma",
+      "label": "Dark spots and melasma",
+      "category": "appearance"
+    },
+    {
+      "claim": "The sun damages your hair, and UV protection for hair prevents it",
+      "topic": "UV damage and protection for hair",
+      "label": "Hair damage",
+      "category": "appearance"
+    },
+    {
+      "claim": "Sunglasses protect the eyes from cataracts and pterygium",
+      "topic": "Sunglasses and eye disease from UV",
+      "label": "Sunglasses and eyes",
+      "category": "health"
+    },
+    {
+      "claim": "Sunscreen in childhood prevents moles",
+      "topic": "Sunscreen and new moles in children",
+      "label": "Moles in children",
+      "category": "health"
+    },
+    {
+      "claim": "Sunburns in childhood are what matter most for melanoma",
+      "topic": "Childhood sunburn and melanoma risk",
+      "label": "Childhood sunburn",
+      "category": "health"
+    },
+    {
+      "claim": "Lips need sun protection too",
+      "topic": "Lip sun protection and lip cancer",
+      "label": "Lips",
+      "category": "health"
     }
   ],
   "findings": [
@@ -234,7 +310,7 @@
     },
     {
       "outcome": "Sunscreen ingredients in the blood",
-      "population": "Healthy volunteers: 24 people in one trial and 48 in another, in clinical units, with sunscreen applied to 75% of the body four times a day for four days",
+      "population": "Healthy volunteers in clinical units: 24 people in one trial (sunscreen on 75% of the body four times a day for four days) and 48 in another (once on the first day, then four times a day for three days)",
       "effect": "mixed",
       "grade": "low",
       "whyThisGrade": [
@@ -264,9 +340,361 @@
           "n": 48
         }
       ]
+    },
+    {
+      "outcome": "Sunburn in real use (SPF 100+ versus SPF 50+)",
+      "population": "Healthy adults in two split-face trials (199 people during a day outdoors in Vail, Colorado; 55 people over up to 5 beach days), plus studies of how much sunscreen people apply",
+      "effect": "helps",
+      "grade": "moderate",
+      "whyThisGrade": [
+        "Two randomised, double-blind trials in which each person was their own comparison (one sunscreen on each side)",
+        "Short exposure: one day in one trial and up to 5 days in the other, with sunburn the next morning as the outcome",
+        "In the 5-day trial only the first application was monitored, and only 1 person with the fairest skin type took part",
+        "Sunburn is a short-term outcome; neither trial measured skin cancer"
+      ],
+      "summary": "In a randomised, double-blind, split-face trial in Vail, Colorado, 199 adults wore SPF 50+ on one side of the face and SPF 100+ on the other during an average of 6.1 hours in the sun. The next day, 55.3% (110 of 199) were more sunburned on the SPF 50+ side and 5% (10 of 199) on the SPF 100+ side. In a second trial of 55 people who applied both sunscreens to opposite sides of the face and body for up to 5 days at a beach, 31 (56%) had more sunburn on the SPF 50+ side and 4 (7%) on the SPF 100+ side. SPF is measured with 2 mg of sunscreen per square centimetre; in trials of real use, European students on holiday applied a median of 0.39 mg per square centimetre and Australian schoolchildren a median of 0.48. In a week in Tenerife, 22 holidaymakers who used their own sunscreen without instruction had daily reddening (erythema) of sun-exposed skin, while in 40 people given SPF 15 with instructions, reddening was virtually absent when they applied at least 2 mg per square centimetre.",
+      "bottomLine": "In two split-face trials in real sun, the SPF 50+ side was more often the more sunburned side (55.3% of 199 people) than the SPF 100+ side (5%). People usually apply far less sunscreen than the amount used to set the SPF number.",
+      "label": "Sunburn in real use",
+      "line": "Less sunburn on the SPF 100+ side than the SPF 50+ side in two split-face trials",
+      "studies": [
+        {
+          "pmid": "29291958",
+          "doi": "10.1016/j.jaad.2017.12.062",
+          "title": "SPF 100+ sunscreen is more protective against sunburn than SPF 50+ in actual use: Results of a randomized, double-blind, split-face, natural sunlight exposure clinical trial.",
+          "year": 2018,
+          "studyType": "rct",
+          "n": 199
+        },
+        {
+          "pmid": "31542406",
+          "doi": "10.1016/j.jaad.2019.09.018",
+          "title": "Greater efficacy of SPF 100+ sunscreen compared with SPF 50+ in sunburn prevention during 5 consecutive days of sunlight exposure: A randomized, double-blind clinical trial.",
+          "year": 2020,
+          "studyType": "rct",
+          "n": 55
+        },
+        {
+          "pmid": "11251560",
+          "doi": "10.1046/j.1365-2133.2001.04016.x",
+          "title": "Quantity of sunscreen used by European students.",
+          "year": 2001,
+          "studyType": "rct",
+          "n": 148
+        },
+        {
+          "pmid": "22250190",
+          "doi": "10.1001/archdermatol.2011.2586",
+          "title": "The children and sunscreen study: a crossover trial investigating children's sunscreen application thickness and the influence of age and dispenser type.",
+          "year": 2012,
+          "studyType": "observational",
+          "n": 87
+        },
+        {
+          "pmid": "30307614",
+          "doi": "10.1111/bjd.17277",
+          "title": "Sunscreen applied at ≥ 2 mg cm-2 during a sunny holiday prevents erythema, a biomarker of ultraviolet radiation-induced DNA damage and suppression of acquired immunity.",
+          "year": 2019,
+          "studyType": "observational",
+          "n": 62
+        }
+      ]
+    },
+    {
+      "outcome": "DNA damage in skin (cyclobutane pyrimidine dimers)",
+      "population": "Adults with fair skin exposed to lamp light in a laboratory, 23 French holidaymakers in a randomised study, and 62 holidaymakers in Tenerife",
+      "effect": "helps",
+      "grade": "low",
+      "whyThisGrade": [
+        "Small studies; only one assigned people to groups at random in real life",
+        "CPDs are a marker of DNA damage linked to skin cancer, not cancer itself",
+        "With the thin layer people usually apply, the reduction in the laboratory study was mostly not significant",
+        "In favour: the laboratory study, the urine study and the holiday comparison point the same way"
+      ],
+      "summary": "Cyclobutane pyrimidine dimers (CPDs) are DNA damage caused by UV and are the basis of most skin cancers. In a laboratory study in people with fair skin (phototypes I and II), a very high SPF sunscreen significantly reduced CPDs when applied at 1.3 and 2.0 mg per square centimetre, but at the typical amount of use (0.75 mg per square centimetre) the reduction was not significant, except in one measurement method in the 5-day part of the study. In a French study, 23 volunteers were randomly assigned before their summer holidays to a control group or to SPF 50+ sunscreen with instructions; a thymine dimer (one type of CPD) was found in the urine of all exposed control volunteers and of 7 of 11 in the sunscreen group, urine levels were significantly lower with sunscreen, and DNA from skin blisters showed the same trend. In Tenerife, holidaymakers using their own sunscreen without instruction had increased CPDs in skin.",
+      "bottomLine": "In small studies, sunscreen lowered UV damage to DNA (CPDs) in skin and urine, both in a laboratory and on real holidays. With the thin layer most people apply, the reduction in the laboratory study was mostly not significant.",
+      "label": "DNA damage in skin",
+      "line": "Less UV DNA damage with sunscreen in small studies; thin layers did less",
+      "studies": [
+        {
+          "pmid": "29944164",
+          "doi": "10.2340/00015555-2992",
+          "title": "Sub-optimal Application of a High SPF Sunscreen Prevents Epidermal DNA Damage in Vivo.",
+          "year": 2018,
+          "studyType": "observational"
+        },
+        {
+          "pmid": "37886699",
+          "doi": "10.1016/j.xjidi.2023.100227",
+          "title": "Nuclear and Urinary Measurements Show the Efficacy of Sun-Protection Factor 50+ Sunscreen against DNA Photoproducts upon Real-Life Recreational Exposure.",
+          "year": 2023,
+          "studyType": "rct",
+          "n": 23
+        },
+        {
+          "pmid": "30307614",
+          "doi": "10.1111/bjd.17277",
+          "title": "Sunscreen applied at ≥ 2 mg cm-2 during a sunny holiday prevents erythema, a biomarker of ultraviolet radiation-induced DNA damage and suppression of acquired immunity.",
+          "year": 2019,
+          "studyType": "observational",
+          "n": 62
+        }
+      ]
+    },
+    {
+      "outcome": "Dark spots (melasma) and visible-light protection",
+      "population": "Adults with melasma in two randomised trials: 68 patients over 8 weeks (all also using a skin-lightening cream) and 42 women in southern France over 5 months",
+      "effect": "helps",
+      "grade": "low",
+      "whyThisGrade": [
+        "Two small randomised trials, each comparing tinted sunscreen containing iron oxide with untinted sunscreen",
+        "In the larger trial all patients also used hydroquinone, a skin-lightening cream",
+        "The 5-month trial was funded by a sunscreen maker and its groups differed at the start",
+        "In that trial a doctor-rated severity score improved in both groups, with no significant difference between them",
+        "For dark marks after acne or skin injury, the evidence comes from a review of small studies"
+      ],
+      "summary": "Melasma is patchy brown discolouration, usually on the face, that tends to return after sun exposure. In a double-blind trial, 68 patients using 4% hydroquinone (a skin-lightening cream) were given either a sunscreen with UV protection plus iron oxide, a pigment that absorbs visible light, or a UV-only sunscreen, both SPF 50 or higher, for 8 weeks; 61 finished. The iron oxide group showed 15%, 28% and 4% greater improvements in a severity score (MASI), skin colour measurements and melanin in skin samples. In a 5-month summer trial in southern France, 42 women with melasma used a tinted sunscreen with iron oxides or an untinted one with similar UV protection; the colour difference between melasma and nearby skin was significantly reduced only in the tinted group, while the doctor-rated score (mMASI) fell in both groups with no significant difference between them. A 2026 review linked blue light (380 to 455 nm) and long-wave UVA to dark spots, especially in darker skin types (IV to VI), found iron oxide sunscreens promising for melasma and post-inflammatory hyperpigmentation (dark marks left after acne or skin injury), and called for research under real-use conditions.",
+      "bottomLine": "In two small trials in people with melasma, tinted sunscreens with iron oxide, which also block visible light, led to more lightening or more even skin colour than UV-only sunscreen. A doctor-rated score improved equally with both in one trial.",
+      "label": "Dark spots (melasma)",
+      "line": "Tinted iron oxide sunscreen did somewhat better than UV-only in two small melasma trials",
+      "studies": [
+        {
+          "pmid": "24313385",
+          "doi": "10.1111/phpp.12086",
+          "title": "Near-visible light and UV photoprotection in the treatment of melasma: a double-blind randomized trial.",
+          "year": 2014,
+          "studyType": "rct",
+          "n": 68
+        },
+        {
+          "pmid": "41014037",
+          "doi": "10.1111/jocd.70450",
+          "title": "Comparison of Visible Light-Protective Tinted Sunscreen to Untinted Sunscreen to Protect Melasma Patients During Summer: A Prospective Randomized Investigator-Blinded Study.",
+          "year": 2025,
+          "studyType": "rct",
+          "n": 42
+        },
+        {
+          "pmid": "42793277",
+          "doi": "10.3390/cimb48090921",
+          "title": "The Influence of Sunscreen Use on Skin Pigmentation Disorders: Melasma, Post-Inflammatory Hyperpigmentation, and Vitiligo.",
+          "year": 2026,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "outcome": "New moles in children",
+      "population": "309 white schoolchildren in Vancouver, Canada, analysed in a 3-year randomised trial, and 15 studies (20,743 children) in a systematic review",
+      "effect": "mixed",
+      "grade": "low",
+      "whyThisGrade": [
+        "One randomised trial with a borderline result (P = .048); 458 children were randomised but 309 were analysed",
+        "The number of moles is a risk marker for melanoma, not melanoma itself",
+        "Observational studies disagree: 8 of 15 reported more moles with sunscreen use, which the review authors said differences in sun overexposure and inadequate sunscreen use in fair-skinned children could explain",
+        "In favour: the trial effect was larger in freckled children and on the trunk"
+      ],
+      "summary": "In a randomised trial in Vancouver, parents of 458 schoolchildren in grades 1 and 4 were given SPF 30 broad-spectrum sunscreen with directions to apply it when the child would be in the sun for 30 minutes or more, or were given no sunscreen and no advice; 309 white children were analysed. Over 3 years the sunscreen group developed fewer new moles (median counts 24 versus 28; P = .048). The difference was larger in freckled children, for whom the authors' model suggested 30% to 40% fewer new moles, and a later analysis of the trial found fewer new moles on the trunk. A systematic review of 15 studies (20,743 children) could not pool the results: 12 did not report a protective effect, 3 found lower mole counts with sunscreen, 8 reported more moles with sunscreen use, and the authors concluded there was still no evidence that sunscreen protects against new moles in children.",
+      "bottomLine": "In one randomised trial, children given sunscreen developed slightly fewer new moles over 3 years (median 24 versus 28), more so if they had freckles. Observational studies disagree, and a systematic review found no clear evidence of protection.",
+      "label": "New moles in children",
+      "line": "Slightly fewer new moles in one trial; observational studies disagree",
+      "studies": [
+        {
+          "pmid": "10865273",
+          "doi": "10.1001/jama.283.22.2955",
+          "title": "Broad-spectrum sunscreen use and the development of new nevi in white children: A randomized controlled trial.",
+          "year": 2000,
+          "studyType": "rct",
+          "n": 458
+        },
+        {
+          "pmid": "15858467",
+          "doi": "10.1016/j.jaad.2004.12.009",
+          "title": "Site-specific protective effect of broad-spectrum sunscreen on nevus development among white schoolchildren in a randomized trial.",
+          "year": 2005,
+          "studyType": "rct",
+          "n": 309
+        },
+        {
+          "pmid": "22994908",
+          "doi": "10.1111/j.1525-1470.2012.01847.x",
+          "title": "Sunscreen use and melanocytic nevi in children: a systematic review.",
+          "year": 2013,
+          "studyType": "review",
+          "n": 20743
+        }
+      ]
+    },
+    {
+      "outcome": "Eye growths (pterygium) and sunglasses",
+      "population": "Population studies in two meta-analyses: 68 studies with 415,911 people in 24 countries, and 20 studies with 900,545 people",
+      "effect": "helps",
+      "grade": "very low",
+      "whyThisGrade": [
+        "Observational studies only, so sunglasses users may differ in other ways, such as time outdoors or type of work",
+        "The sunglasses estimate (0.47) is not in the middle of its reported interval (0.19 to 0.57), so the figure may contain a reporting error",
+        "No trial has tested sunglasses for preventing eye disease",
+        "In favour: two meta-analyses link more sun and outdoor work to more pterygium"
+      ],
+      "summary": "Pterygium is a fleshy growth on the white of the eye that can spread onto the cornea and affect vision. A 2018 meta-analysis of 68 studies (415,911 people in 24 countries) found pterygium in 12% of people. The odds were higher with more than 5 hours of sunlight exposure (odds ratio 1.24, 95% confidence interval 1.11 to 1.36) and outdoor jobs (1.46, 1.36 to 1.55), and lower in people who used sunglasses (0.47, 0.19 to 0.57). A 2013 meta-analysis of 20 population studies (900,545 people) found higher odds with outdoor activity (1.76, 1.55 to 2.00) and more pterygium at lower latitudes, nearer the equator.",
+      "bottomLine": "In population studies from many countries, pterygium (a growth on the white of the eye) was more common with more sun and outdoor work, and less common in people who used sunglasses. These are links from observational studies, not proof that sunglasses prevent it.",
+      "label": "Eye growths (pterygium)",
+      "line": "Less common in sunglasses users, more common with sun exposure (links, not trials)",
+      "studies": [
+        {
+          "pmid": "29551597",
+          "doi": "10.1016/j.survophthal.2018.03.001",
+          "title": "Prevalence and risk factors of pterygium: a systematic review and meta-analysis.",
+          "year": 2018,
+          "studyType": "meta-analysis",
+          "n": 415911
+        },
+        {
+          "pmid": "24253031",
+          "doi": "10.1136/bmjopen-2013-003787",
+          "title": "Geographical prevalence and risk factors for pterygium: a systematic review and meta-analysis.",
+          "year": 2013,
+          "studyType": "meta-analysis",
+          "n": 900545
+        }
+      ]
+    },
+    {
+      "outcome": "Hair damage from UV (lab studies)",
+      "population": "Hair samples and donated human scalp skin in laboratories; no studies of hair outcomes in people",
+      "effect": "helps",
+      "grade": "very low",
+      "whyThisGrade": [
+        "Laboratory studies only, on cut hair or donated scalp skin",
+        "Lamps and doses differ from everyday sun",
+        "The studies disagree on whether UV weakens hair strength",
+        "The test of UV filters on hair was a study of a testing method, not of hair health in people"
+      ],
+      "summary": "In a 2004 laboratory study, UV lamps and sunlight increased protein loss from dark-brown, blond, red and black hair samples; UVB was about 2 to 5 times more damaging than UVA plus visible light, colour changed most in light hair (mainly from UVA), and no significant change in strength or surface was seen. A 2026 laboratory study that mimicked 3 months of intense Brazilian summer sun found damage to the hair's outer layer (cuticle) and, after 192 hours of UV, a significant drop in measures of strength and stretch. In donated human scalp skin, UV shone through the skin damaged hair follicles (the roots that make hair) and pushed them toward catagen, the phase in which a hair stops growing. In a 2025 laboratory study, hair-care products with higher SPF led to less colour fading of hair samples.",
+      "bottomLine": "Laboratory studies found UV can strip protein and colour from hair and damage hair roots in donated scalp skin, and that UV filters on hair samples reduced colour fading. No study has tested hair outcomes in people.",
+      "label": "Hair damage",
+      "line": "UV damaged hair samples in the lab; UV filters reduced fading; no studies in people",
+      "studies": [
+        {
+          "pmid": "15157906",
+          "doi": "10.1016/j.jphotobiol.2004.03.001",
+          "title": "Hair color changes and protein damage caused by ultraviolet radiation.",
+          "year": 2004,
+          "studyType": "in vitro"
+        },
+        {
+          "pmid": "42130407",
+          "doi": "10.1111/ics.70104",
+          "title": "Impact of ultraviolet radiation-induced damage to hair fiber integrity: A multi-technique physicochemical characterization of surface and cortex properties.",
+          "year": 2026,
+          "studyType": "in vitro"
+        },
+        {
+          "pmid": "30746733",
+          "doi": "10.1111/ics.12521",
+          "title": "Transepidermal UV radiation of scalp skin ex vivo induces hair follicle damage that is alleviated by the topical treatment with caffeine.",
+          "year": 2019,
+          "studyType": "in vitro"
+        },
+        {
+          "pmid": "41408927",
+          "doi": "10.1111/srt.70299",
+          "title": "Correlation Between Sun Protection Factor and Hair Color Difference Index in a New Method for Evaluating Sunscreens' Ultraviolet Protection Efficacy in Hair: An Experimental Study.",
+          "year": 2025,
+          "studyType": "in vitro"
+        }
+      ]
     }
   ],
   "visuals": [
+    {
+      "kind": "spectrum",
+      "title": "UVC, UVB, UVA and visible light",
+      "caption": "Light is measured by its wavelength in nanometres (nm). UVC (100 to 280 nm) is absorbed by the ozone layer, so ultraviolet in sunlight at ground level is mostly UVA (90% to 95%) with some UVB (5% to 10%). UVB is almost completely absorbed in the outer skin layer (epidermis), UVA reaches well into the deeper layer (dermis), and visible light (400 to 700 nm), about half of the sunlight reaching the ground, can pass through the full thickness of skin. Blue light (380 to 455 nm) has been linked to dark spots, especially in darker skin. Edges differ between sources: some studies put the UVB to UVA edge at 320 nm instead of 315 nm. A study of 20 people measured how deep UV goes into skin from 290 to 341 nm: depth depended strongly on wavelength and skin area, and varied a lot between people.",
+      "from": 100,
+      "to": 750,
+      "bands": [
+        {
+          "label": "UVC (absorbed by the ozone layer)",
+          "from": 100,
+          "to": 280
+        },
+        {
+          "label": "UVB (mostly stops in the epidermis)",
+          "from": 280,
+          "to": 315
+        },
+        {
+          "label": "UVA (reaches the dermis)",
+          "from": 315,
+          "to": 400
+        },
+        {
+          "label": "Visible light",
+          "from": 400,
+          "to": 700
+        },
+        {
+          "label": "Blue light linked to dark spots",
+          "from": 380,
+          "to": 455
+        }
+      ],
+      "marks": [
+        {
+          "nm": 290,
+          "label": "start of the skin-depth measurements",
+          "group": "Studies on this page"
+        },
+        {
+          "nm": 341,
+          "label": "end of the skin-depth measurements",
+          "group": "Studies on this page"
+        },
+        {
+          "nm": 320,
+          "label": "UVB to UVA edge used in some studies",
+          "group": "Other definitions"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "23749111",
+          "doi": "10.3390/ijms140612222",
+          "title": "UV radiation and the skin.",
+          "year": 2013,
+          "studyType": "review"
+        },
+        {
+          "pmid": "33640508",
+          "doi": "10.1016/j.jaad.2021.02.048",
+          "title": "Visible light. Part I: Properties and cutaneous effects of visible light.",
+          "year": 2021,
+          "studyType": "review"
+        },
+        {
+          "pmid": "42793277",
+          "doi": "10.3390/cimb48090921",
+          "title": "The Influence of Sunscreen Use on Skin Pigmentation Disorders: Melasma, Post-Inflammatory Hyperpigmentation, and Vitiligo.",
+          "year": 2026,
+          "studyType": "review"
+        },
+        {
+          "pmid": "18410801",
+          "doi": "10.1016/j.jaad.2007.04.035",
+          "title": "Broad-spectrum sunscreens provide better protection from solar ultraviolet-simulated radiation and natural sunlight-induced immunosuppression in human beings.",
+          "year": 2008,
+          "studyType": "observational"
+        },
+        {
+          "pmid": "19021357",
+          "doi": "10.1117/1.2957970",
+          "title": "Wavelength-dependent penetration depths of ultraviolet radiation in human skin.",
+          "year": 2008,
+          "studyType": "observational",
+          "n": 20
+        }
+      ]
+    },
     {
       "kind": "bars",
       "title": "Skin cancer and sunscreen: a trial and a meta-analysis",
@@ -478,20 +906,38 @@
     {
       "with": "Skin that reacts to sunscreen",
       "note": "Rash was the most common side effect in the absorption trials (1 participant per product in one, 14 participants in the other). A doctor or pharmacist can suggest what to try if a product irritates."
+    },
+    {
+      "with": "Melasma or dark spots that come back after sun",
+      "note": "Trials in melasma suggest visible light, not only UV, plays a part. A doctor or dermatologist can explain the options for protection and treatment."
+    },
+    {
+      "with": "Children and teenagers",
+      "note": "Sunburns at every age, including childhood, are linked to melanoma. A doctor or pharmacist can say which sun protection suits a child's age and skin."
     }
   ],
   "cautions": [
-    "The sunscreen trials on this page ran in Australia. How well the results carry over to other skin types and to places with weaker sun is less certain.",
+    "The skin cancer, skin ageing and vitamin D trials on this page ran in Australia. How well the results carry over to other skin types and to places with weaker sun is less certain.",
     "Sunscreen is only one part of sun protection. This page has no graded finding on clothing, shade or avoiding midday sun, because it did not find trials of them that could be graded here.",
     "The sunscreen absorption trials used much more sunscreen, much more often, than people usually do. Their authors said the results do not mean people should stop using sunscreen.",
-    "Sun avoidance and sunscreen are different things. The Swedish link between sun avoidance and death says nothing on its own about sunscreen."
+    "Sun avoidance and sunscreen are different things. The Swedish link between sun avoidance and death says nothing on its own about sunscreen.",
+    "SPF numbers are set with 2 mg of sunscreen per square centimetre of skin. Studies of real use found people apply far less, so the protection they get is lower than the label.",
+    "In a double-blind trial of 87 young French and Swiss adults, those given SPF 30 spent more time in the sun on holiday than those given SPF 10 (mean 72.6 versus 58.2 hours) with no difference in sunburn. A systematic review found this longer time in the sun only when sun exposure was intentional, such as sunbathing or seeking a tan, not when it was not.",
+    "SPF measures protection from sunburn. It does not say how well a sunscreen blocks UVA or visible light, which matter for dark spots and, in small human experiments, for the immune response.",
+    "The findings on hair are from laboratory studies and the findings on eyes are from observational studies; neither has been tested in trials.",
+    "The 5-month melasma trial was funded by a sunscreen maker."
   ],
   "unknowns": [
     "Whether sunscreen prevents melanoma is not settled: the randomised result rests on few cases and the observational studies show no clear link.",
     "No trial of the high-SPF sunscreens that are now widely used had measured vitamin D before the 2025 trial, and it is one trial.",
     "Whether the sunscreen ingredients found in blood cause any harm is not known; the authors call for more studies.",
     "Whether avoiding the sun raises the risk of death, or whether sun avoiders simply differ in other ways, has not been tested in a trial.",
-    "How well clothing, shade and timing outdoor activity work for preventing skin cancer is not graded on this page."
+    "How well clothing, shade and timing outdoor activity work for preventing skin cancer is not graded on this page.",
+    "Whether the extra sunburn protection of SPF 100+ over SPF 50+ in real use leads to less skin cancer has not been tested.",
+    "Whether sunglasses prevent pterygium or cataract has not been tested in a trial; the evidence is from surveys.",
+    "Whether protecting hair from UV makes any difference to hair health in people is not known; studies so far are in laboratories.",
+    "Whether lip sun protection prevents lip cancer is not graded on this page; no study of it was used here.",
+    "How much UVA passes through a particular window, car window or cloud cover varies with the glass type and conditions."
   ],
   "sources": [
     {
@@ -533,6 +979,103 @@
       "year": 2018,
       "studyType": "meta-analysis",
       "n": 313717
+    },
+    {
+      "pmid": "29291958",
+      "doi": "10.1016/j.jaad.2017.12.062",
+      "title": "SPF 100+ sunscreen is more protective against sunburn than SPF 50+ in actual use: Results of a randomized, double-blind, split-face, natural sunlight exposure clinical trial.",
+      "year": 2018,
+      "studyType": "rct",
+      "n": 199
+    },
+    {
+      "pmid": "37886699",
+      "doi": "10.1016/j.xjidi.2023.100227",
+      "title": "Nuclear and Urinary Measurements Show the Efficacy of Sun-Protection Factor 50+ Sunscreen against DNA Photoproducts upon Real-Life Recreational Exposure.",
+      "year": 2023,
+      "studyType": "rct",
+      "n": 23
+    },
+    {
+      "pmid": "10865273",
+      "doi": "10.1001/jama.283.22.2955",
+      "title": "Broad-spectrum sunscreen use and the development of new nevi in white children: A randomized controlled trial.",
+      "year": 2000,
+      "studyType": "rct",
+      "n": 458
+    },
+    {
+      "pmid": "23749111",
+      "doi": "10.3390/ijms140612222",
+      "title": "UV radiation and the skin.",
+      "year": 2013,
+      "studyType": "review"
+    },
+    {
+      "pmid": "18652979",
+      "doi": "10.1016/j.annepidem.2008.04.006",
+      "title": "Sunburns and risk of cutaneous melanoma: does age matter? A comprehensive meta-analysis.",
+      "year": 2008,
+      "studyType": "meta-analysis"
+    },
+    {
+      "pmid": "23458389",
+      "doi": "10.1111/phpp.12022",
+      "title": "Current status of photoprotection by window glass, automobile glass, window films, and sunglasses.",
+      "year": 2013,
+      "studyType": "review"
+    },
+    {
+      "pmid": "18410801",
+      "doi": "10.1016/j.jaad.2007.04.035",
+      "title": "Broad-spectrum sunscreens provide better protection from solar ultraviolet-simulated radiation and natural sunlight-induced immunosuppression in human beings.",
+      "year": 2008,
+      "studyType": "observational"
+    },
+    {
+      "pmid": "12839580",
+      "doi": "10.1046/j.1523-1747.2003.12317.x",
+      "title": "Prevention of immunosuppression by sunscreens in humans is unrelated to protection from erythema and dependent on protection from ultraviolet a in the face of constant ultraviolet B protection.",
+      "year": 2003,
+      "studyType": "observational"
+    },
+    {
+      "pmid": "10433619",
+      "doi": "10.1093/jnci/91.15.1304",
+      "title": "Sunscreen use and duration of sun exposure: a double-blind, randomized trial.",
+      "year": 1999,
+      "studyType": "rct",
+      "n": 87
+    },
+    {
+      "pmid": "17415716",
+      "doi": "10.1002/ijc.22745",
+      "title": "Sunscreen use and increased duration of intentional sun exposure: still a burning issue.",
+      "year": 2007,
+      "studyType": "review"
+    },
+    {
+      "pmid": "43058732",
+      "doi": "10.1186/s12995-026-00525-5",
+      "title": "Cataract in outdoor workers: a systematic review with meta-analysis.",
+      "year": 2026,
+      "studyType": "meta-analysis"
+    },
+    {
+      "pmid": "11251560",
+      "doi": "10.1046/j.1365-2133.2001.04016.x",
+      "title": "Quantity of sunscreen used by European students.",
+      "year": 2001,
+      "studyType": "rct",
+      "n": 148
+    },
+    {
+      "pmid": "22250190",
+      "doi": "10.1001/archdermatol.2011.2586",
+      "title": "The children and sunscreen study: a crossover trial investigating children's sunscreen application thickness and the influence of age and dispenser type.",
+      "year": 2012,
+      "studyType": "observational",
+      "n": 87
     }
   ]
 }

@@ -1,0 +1,840 @@
+{
+  "id": "air_humidity",
+  "name": "Air humidity",
+  "category": "air",
+  "otherNames": [
+    "Indoor humidity",
+    "Relative humidity",
+    "Absolute humidity",
+    "Dry air",
+    "Damp air",
+    "Humidifier",
+    "Dehumidifier",
+    "Humidification"
+  ],
+  "summary": "In laboratory studies, very dry air dried the eyes, nose and throat and helped flu viruses survive, while damp and mouldy homes are linked with more asthma and chest infections. Trials of humidifying workplaces and schools are few and weak: they found little clear effect on dryness symptoms, very uncertain effects on sick days, and air that felt stuffier. Disinfectant chemicals added to humidifiers, and microbes growing in them, have been linked to serious lung disease.",
+  "howItWorks": [
+    "Relative humidity (RH) says how close the air is to holding all the water vapour it can at its temperature. Absolute humidity is the actual amount of water vapour in the air. When cold outdoor air is heated indoors, its relative humidity falls: in well ventilated Scandinavian buildings indoor RH is usually 10 to 35% in winter, according to a Swedish study.",
+    "The eyes, nose and airways are covered by a thin layer of fluid. In short laboratory tests, very dry air made tears evaporate faster and slowed the movement of mucus in the nose, which normally carries trapped particles and germs away.",
+    "Flu viruses in tiny droplets and airborne particles stayed infectious longer in dry air in laboratory experiments, and guinea pigs passed flu on more easily in cold, dry air. Mice kept in dry air cleared mucus less well and got sicker from flu. Whether this changes infection rates in people indoors is not known.",
+    "Damp air has its own costs. In laboratory work, keeping the mean daily RH below 50% restricted the growth of house dust mites, and a review noted that most moulds cannot grow unless RH is above 60%. Damp, water damage and mould in buildings are a different thing from a humidity reading, though high humidity can contribute to them.",
+    "In hot weather, sweat evaporates less well when the air is humid, so the body cools less. In a laboratory study of young, healthy adults doing light activity in hot, humid conditions, heat stress became uncompensable (body temperature kept rising) at an average wet-bulb temperature of 30.55 °C, well below the theoretical 35 °C limit often quoted.",
+    "People have no sense organ for humidity. A review suggests that the feeling of 'dry air' also reflects other things, such as smells, dust and a warm room."
+  ],
+  "whatStudiesDid": "Workplace studies, including several from Finland and Sweden in the 1990s, humidified the air of office buildings or hospital units in winter and compared them with similar areas left dry: for example 30 to 40% RH against 20 to 30% in a Helsinki office, or 40 to 45% against 25 to 35% in Swedish hospital units for four months. Older school studies (1963 to 1975) and a 2018 US study of four preschool classrooms compared humidified with non-humidified rooms. Laboratory studies kept small groups of healthy volunteers in climate chambers at set humidities, from 5 to 60% RH, for 10 minutes to 7 hours, and measured tears, nasal mucus clearance, voice, skin and body water. Animal studies used guinea pigs and mice. Large observational studies compared weather or home dampness with flu, COVID-19, asthma, eczema and nosebleeds. Treatment trials gave heated, humidified air into the nose for colds, or humidified air (steam or a mist tent) to children with croup in emergency departments. Studies of humidifier harms come from South Korea, where disinfectant chemicals were added to humidifier water until 2011, and from a nationwide survey in Japan.",
+  "markers": [],
+  "claims": [
+    {
+      "claim": "Dry indoor air makes you catch more colds and flu",
+      "topic": "Low indoor humidity and respiratory infections",
+      "label": "Dry air and infections",
+      "category": "health"
+    },
+    {
+      "claim": "Running a humidifier at home helps prevent the flu",
+      "topic": "Home humidifiers and influenza prevention",
+      "label": "Humidifiers and flu",
+      "category": "health"
+    },
+    {
+      "claim": "Indoor humidity between 40 and 60 percent is the healthiest",
+      "topic": "Indoor relative humidity 40 to 60 percent and health",
+      "label": "The 40 to 60% range",
+      "category": "health"
+    },
+    {
+      "claim": "Dry air dries out your skin and makes it age faster",
+      "topic": "Low humidity and dry skin",
+      "label": "Dry air and skin",
+      "category": "appearance"
+    },
+    {
+      "claim": "A humidifier helps eczema",
+      "topic": "Humidifiers and atopic dermatitis",
+      "label": "Humidifiers and eczema",
+      "category": "health"
+    },
+    {
+      "claim": "Dry air gives you dry, itchy eyes",
+      "topic": "Low humidity and dry eye",
+      "label": "Dry air and dry eyes",
+      "category": "health"
+    },
+    {
+      "claim": "Dry air causes nosebleeds",
+      "topic": "Low humidity and nosebleeds",
+      "label": "Dry air and nosebleeds",
+      "category": "health"
+    },
+    {
+      "claim": "Dry air dehydrates you, especially on long flights",
+      "topic": "Low humidity and body water loss",
+      "label": "Dry air and dehydration",
+      "category": "health"
+    },
+    {
+      "claim": "Dry air makes your voice hoarse and your throat sore",
+      "topic": "Low humidity and voice hoarseness",
+      "label": "Dry air and the voice",
+      "category": "health"
+    },
+    {
+      "claim": "A humidifier in the bedroom helps you sleep better",
+      "topic": "Bedroom humidity and sleep quality",
+      "label": "Humidity and sleep",
+      "category": "health"
+    },
+    {
+      "claim": "Breathing in steam clears a cold faster",
+      "topic": "Steam inhalation for the common cold",
+      "label": "Steam for colds",
+      "category": "health"
+    },
+    {
+      "claim": "Steam or cool mist helps a child with croup",
+      "topic": "Humidified air for croup",
+      "label": "Steam for croup",
+      "category": "health"
+    },
+    {
+      "claim": "Humid air makes asthma worse",
+      "topic": "Humidity and asthma",
+      "label": "Humidity and asthma",
+      "category": "health"
+    },
+    {
+      "claim": "A dehumidifier gets rid of dust mites and helps allergies",
+      "topic": "Dehumidifiers and house dust mite allergy",
+      "label": "Dehumidifiers and mites",
+      "category": "health"
+    },
+    {
+      "claim": "Humid heat is more dangerous than dry heat",
+      "topic": "Humid heat and heat illness",
+      "label": "Humid heat",
+      "category": "health"
+    },
+    {
+      "claim": "A humidifier that isn't cleaned can make you ill",
+      "topic": "Contaminated humidifiers and lung disease",
+      "label": "Dirty humidifiers",
+      "category": "health"
+    }
+  ],
+  "findings": [
+    {
+      "outcome": "How the air feels and dryness symptoms at work (humidifying indoor air in winter)",
+      "population": "Office and hospital workers in winter, in studies from Finland and Sweden among others; a Cochrane review of 13 studies with at least 4,551 people",
+      "effect": "mixed",
+      "grade": "low",
+      "whyThisGrade": [
+        "Cochrane rated the certainty of the evidence low or very low",
+        "Most studies were not randomised, and their risk of bias was mainly high or unclear",
+        "Results point different ways: some studies found less felt dryness, but humidified air was also rated stuffier",
+        "Only one study was a cluster randomised trial"
+      ],
+      "summary": "A 2021 Cochrane review concluded that humidifying the air at work may have little to no effect on dryness of the eyes, skin and upper airways. Its only cluster randomised trial found fewer dry-eye complaints (odds ratio 0.54, 95% confidence interval 0.37 to 0.79, low certainty); dry nose (0.87, 0.53 to 1.42) and dry skin (0.66, 0.33 to 1.32) did not differ clearly. In two cross-over studies, people rated the humidified air as stuffier (odds ratios 2.18, 1.47 to 3.23, and 1.70, 1.10 to 2.61). In a Swedish study of 104 hospital staff, raising humidity to 40 to 45% for four months left 24% reporting a weekly feeling of dry air, against 73% in units at 25 to 35%, and also reduced static electricity. In a Helsinki office trial (30 to 40% against 20 to 30%), the dryness symptom score was lower with humidification, but a panel in the same building rated humidified air more odorous and stuffy. Another office study found that room temperatures above 22 °C increased dryness symptoms whether or not the air was humidified.",
+      "bottomLine": "In some workplace studies, humidifying dry winter air made the air feel less dry, and one trial found fewer dry-eye complaints. Overall, a Cochrane review found little to no clear effect on dryness symptoms, and people rated humidified air as stuffier.",
+      "label": "How the air feels",
+      "line": "Felt less dry in some studies, but stuffier; little clear effect overall",
+      "studies": [
+        {
+          "pmid": "34891215",
+          "doi": "10.1002/14651858.cd012219.pub2",
+          "title": "Humidification of indoor air for preventing or reducing dryness symptoms or upper respiratory infections in educational settings and at the workplace.",
+          "year": 2021,
+          "studyType": "meta-analysis",
+          "n": 4551
+        },
+        {
+          "pmid": "8000493",
+          "doi": "10.1136/oem.51.10.683",
+          "title": "Effect of air humidification on the sick building syndrome and perceived indoor air quality in hospitals: a four month longitudinal study.",
+          "year": 1994,
+          "studyType": "observational",
+          "n": 104
+        },
+        {
+          "pmid": "1540009",
+          "doi": "10.1080/00039896.1992.9935938",
+          "title": "The effect of air humidification on symptoms and perception of indoor air quality in office workers: a six-period cross-over trial.",
+          "year": 1992,
+          "studyType": "observational",
+          "n": 290
+        },
+        {
+          "pmid": "9196454",
+          "doi": "10.1136/oem.54.5.322",
+          "title": "Humidification and perceived indoor air quality in the office environment.",
+          "year": 1997,
+          "studyType": "observational"
+        },
+        {
+          "pmid": "11572281",
+          "doi": "10.1080/00039890109604469",
+          "title": "Effects of temperature and humidification in the office environment.",
+          "year": 2001,
+          "studyType": "rct"
+        }
+      ]
+    },
+    {
+      "outcome": "Tear film and nasal mucus clearance in very dry air (short laboratory tests)",
+      "population": "Small groups of healthy volunteers and people with dry eye in climate chambers or breathing dry air through a nasal mask (for example 11, 16 and 29 people), and a mouse study",
+      "effect": "harms",
+      "grade": "low",
+      "whyThisGrade": [
+        "Small studies with short exposures, from 30 minutes to 3 hours",
+        "Some tests used very dry air (5 to 10% humidity), drier than most homes",
+        "They measured how the eyes and nose work, not illness",
+        "Results agree across studies and with a mouse study"
+      ],
+      "summary": "In a climate chamber at 21 °C, one hour at 5% relative humidity, compared with 40%, increased tear evaporation and worsened tear break-up time, lipid layer thickness, eye comfort and tear production; tear saltiness (osmolarity) and eye surface temperature did not differ. Another laboratory study found faster tear evaporation at 20 to 25% humidity, similar to aircraft cabins, than at 40 to 45%, both in 18 people with dry eye and in 11 healthy people. In a randomised cross-over study of 11 healthy adults, after 30 minutes of breathing dry air through the nose, a sweet test substance took 18.5 ± 8.6 minutes to move through the nose, against 11.9 ± 5.3 minutes on room air, meaning slower mucus clearance. In 16 men at 25 °C, eyes and skin became dry below 30% humidity and the lining of the nose below 10%; older men's nasal clearance was slower than younger men's at 10%, yet they felt the dryness less. In mice, breathing dry air impaired mucus clearance and antiviral defences.",
+      "bottomLine": "In short laboratory tests, very dry air made tears evaporate faster, made the tear film less stable and slowed the clearing of mucus from the nose. These are small studies of how the eyes and nose work, not of eye disease or infections.",
+      "label": "Eyes and nose",
+      "line": "Very dry air upset the tear film and slowed nasal mucus in short lab tests",
+      "studies": [
+        {
+          "pmid": "23023409",
+          "doi": "10.1097/ico.0b013e31826671ab",
+          "title": "The effect of low humidity on the human tear film.",
+          "year": 2013,
+          "studyType": "observational"
+        },
+        {
+          "pmid": "17630623",
+          "doi": "10.1097/01.icl.0000252881.04636.5e",
+          "title": "Increased evaporative rates in laboratory testing conditions simulating airplane cabin relative humidity: an important factor for dry eye syndrome.",
+          "year": 2007,
+          "studyType": "observational",
+          "n": 29
+        },
+        {
+          "pmid": "3229484",
+          "doi": "10.1183/09031936.93.01090852",
+          "title": "Nasal mucociliary transport in healthy subjects is slower when breathing dry air.",
+          "year": 1988,
+          "studyType": "rct",
+          "n": 11
+        },
+        {
+          "pmid": "16763365",
+          "doi": "10.2114/jpa2.25.229",
+          "title": "Physiological and subjective responses to low relative humidity in young and elderly men.",
+          "year": 2006,
+          "studyType": "observational",
+          "n": 16
+        },
+        {
+          "pmid": "31085641",
+          "doi": "10.1073/pnas.1902840116",
+          "title": "Low ambient humidity impairs barrier function and innate resistance against influenza infection.",
+          "year": 2019,
+          "studyType": "animal"
+        }
+      ]
+    },
+    {
+      "outcome": "Voice after breathing dry air",
+      "population": "Healthy adults in laboratory tests (8 adults; 13 adults over 65) and a systematic review of hydration and voice",
+      "effect": "harms",
+      "grade": "low",
+      "whyThisGrade": [
+        "Very small laboratory studies",
+        "Voice was measured with acoustic tests and ratings over minutes, not as lasting hoarseness or voice disorders",
+        "An overview found no clear voice improvement from humidified air, except in people with vocal fatigue"
+      ],
+      "summary": "In 8 healthy adults who breathed dry, normal room or humidified air for ten minutes, measures of voice unsteadiness (perturbation) rose after dry air; standard and humidified air did not differ, and the noise-to-harmonic ratio did not change. In 13 adults over 65 who spoke for 45 minutes over background noise, moderate humidity, compared with low humidity, reduced the rise in felt effort and vocal tiredness and improved one acoustic measure of voice quality. A 2019 systematic review found that drying the voice box surface by mouth breathing worsened several voice measures, and that steam inhalation improved some of them. A 2018 overview of indoor humidity research found no clear improvement in voice production from humidified air, except in people with vocal fatigue.",
+      "bottomLine": "In small laboratory studies, breathing dry air for minutes made the voice measurably less steady, and moderate humidity eased felt effort and tiredness in older adults after long talking. Whether room humidity affects lasting hoarseness is not known.",
+      "label": "Voice",
+      "line": "Dry air made the voice less steady in small lab tests",
+      "studies": [
+        {
+          "pmid": "9297673",
+          "doi": "10.1016/s0892-1997(97)80007-0",
+          "title": "The effect of relative humidity of inhaled air on acoustic parameters of voice in normal subjects.",
+          "year": 1997,
+          "studyType": "observational",
+          "n": 8
+        },
+        {
+          "pmid": "28238589",
+          "doi": "10.1016/j.jvoice.2017.02.002",
+          "title": "Vocal Loading and Environmental Humidity Effects in Older Adults.",
+          "year": 2017,
+          "studyType": "observational",
+          "n": 13
+        },
+        {
+          "pmid": "29122414",
+          "doi": "10.1016/j.jvoice.2017.10.001",
+          "title": "The Effect of Hydration on Voice Quality in Adults: A Systematic Review.",
+          "year": 2019,
+          "studyType": "review"
+        },
+        {
+          "pmid": "29398406",
+          "doi": "10.1016/j.ijheh.2018.01.015",
+          "title": "Indoor air humidity, air quality, and health - An overview.",
+          "year": 2018,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "outcome": "Dry skin and eczema (atopic dermatitis)",
+      "population": "Office workers in humidification studies, 40 women in a climate chamber, 100,304 Japanese children followed to age 3, and a meta-analysis of 42 studies in adults",
+      "effect": "mixed",
+      "grade": "low",
+      "whyThisGrade": [
+        "Humidification studies at work were few, not randomised and not statistically clear",
+        "Eczema studies are observational and point in different directions",
+        "Laboratory skin measurements over hours are not the same as skin disease"
+      ],
+      "summary": "The Cochrane review of workplace humidification found no clear reduction in dry skin (pooled odds ratio 0.66, 95% confidence interval 0.33 to 1.32, low certainty; before-and-after studies 0.69, 0.33 to 1.47, very low certainty). In 40 healthy Japanese women who spent 6 hours at 60% humidity and, on the next day, 6 hours at 20%, skin surface moisture (capacitance) rose only at 60%, and responses to the dry stay varied with how the skin was at the start. A 2016 review concluded that low humidity and low temperatures reduce skin barrier function and that cold, dry weather raises the risk of eczema flares. But in a Japanese cohort of 100,304 children, the link between low humidity in the first 6 months and later eczema disappeared after taking birth season and parental allergy into account. A 2025 meta-analysis in adults found that higher humidity is probably associated with more severe eczema (moderate certainty), and that hot and cold temperature extremes were associated with more eczema visits.",
+      "bottomLine": "Dry, cold weather is linked with drier skin and eczema flares in a review, but humidifying workplaces did not clearly reduce dry skin. Eczema studies disagree: in a large Japanese study dry air in infancy was not linked to eczema after adjustment, and an adult meta-analysis linked higher humidity with more severe eczema.",
+      "label": "Skin and eczema",
+      "line": "Workplace humidifying did not clearly ease dry skin; eczema studies disagree",
+      "studies": [
+        {
+          "pmid": "34891215",
+          "doi": "10.1002/14651858.cd012219.pub2",
+          "title": "Humidification of indoor air for preventing or reducing dryness symptoms or upper respiratory infections in educational settings and at the workplace.",
+          "year": 2021,
+          "studyType": "meta-analysis",
+          "n": 4551
+        },
+        {
+          "pmid": "42960976",
+          "doi": "10.1111/srt.70398",
+          "title": "Rapid Skin Responses to a Low Humidity Environment and the Benefits of a Fine Fiber Film.",
+          "year": 2026,
+          "studyType": "observational",
+          "n": 40
+        },
+        {
+          "pmid": "26449379",
+          "doi": "10.1111/jdv.13301",
+          "title": "The effect of environmental humidity and temperature on skin barrier function and dermatitis.",
+          "year": 2016,
+          "studyType": "review"
+        },
+        {
+          "pmid": "34226223",
+          "doi": "10.1136/bmjopen-2020-047226",
+          "title": "Association of the incidence of atopic dermatitis until 3 years old with birth month and with sunshine duration and humidity in the first 6 months of life: Japan Environment and Children's Study.",
+          "year": 2021,
+          "studyType": "observational",
+          "n": 100304
+        },
+        {
+          "pmid": "40560568",
+          "doi": "10.1001/jamadermatol.2025.1790",
+          "title": "Climate Conditions, Weather Changes, and Air Pollutants and Atopic Dermatitis: A Meta-Analysis.",
+          "year": 2025,
+          "studyType": "meta-analysis"
+        }
+      ]
+    },
+    {
+      "outcome": "Flu virus survival and spread in dry air (laboratory and animal studies)",
+      "population": "Influenza viruses in laboratory particles and droplets, guinea pigs and mice; a systematic review of 24 studies on coronaviruses and flu",
+      "effect": "harms",
+      "grade": "low",
+      "whyThisGrade": [
+        "Laboratory and animal studies only; they do not show what happens to infections in people",
+        "Results depend on the virus, the fluid it is in, temperature and time",
+        "Consistent finding that flu survives and spreads better in dry than in medium humidity"
+      ],
+      "summary": "In 20 experiments with guinea pigs at 20 to 80% relative humidity and 5, 20 or 30 °C, cold and dry conditions favoured spread of flu through the air. A reanalysis of earlier experiments found that absolute humidity explained 50% of the variation in flu transmission and 90% of the variation in virus survival, against 12% and 36% for relative humidity. In a 2024 aerosol chamber study, influenza A in salty particles stayed infectious for more than 5 hours below 30% humidity, and lost infectivity fastest at 40 to 70% (99% loss in about 15 to 20 minutes). A 2022 systematic review of 24 studies found that going from low (below 40%) to medium (40 to 60%) humidity was associated with lower flu virus survival and infectivity, while going from medium to high gave inconsistent results; for the COVID-19 virus, going from medium to high humidity was associated with lower survival. Mice kept in low humidity got more severe flu.",
+      "bottomLine": "In laboratory and animal studies, flu viruses stayed infectious longer, and spread between guinea pigs more easily, in dry air than in medium humidity, and mice kept in dry air got sicker from flu. These studies do not show how often people catch flu indoors.",
+      "label": "Flu virus in dry air",
+      "line": "Flu virus lasted longer and spread more in dry air in lab and animal studies",
+      "studies": [
+        {
+          "pmid": "17953482",
+          "doi": "10.1371/journal.ppat.0030151",
+          "title": "Influenza virus transmission is dependent on relative humidity and temperature.",
+          "year": 2007,
+          "studyType": "animal"
+        },
+        {
+          "pmid": "19204283",
+          "doi": "10.1073/pnas.0806852106",
+          "title": "Absolute humidity modulates influenza survival, transmission, and seasonality.",
+          "year": 2009,
+          "studyType": "in vitro"
+        },
+        {
+          "pmid": "39479211",
+          "doi": "10.3389/fmicb.2024.1484992",
+          "title": "Dependence of aerosol-borne influenza A virus infectivity on relative humidity and aerosol composition.",
+          "year": 2024,
+          "studyType": "in vitro"
+        },
+        {
+          "pmid": "36215321",
+          "doi": "10.1371/journal.pone.0275654",
+          "title": "The impact of heating, ventilation and air conditioning (HVAC) design features on the transmission of viruses, including the 2019 novel coronavirus (COVID-19): A systematic review of humidity.",
+          "year": 2022,
+          "studyType": "review"
+        },
+        {
+          "pmid": "31085641",
+          "doi": "10.1073/pnas.1902840116",
+          "title": "Low ambient humidity impairs barrier function and innate resistance against influenza infection.",
+          "year": 2019,
+          "studyType": "animal"
+        }
+      ]
+    },
+    {
+      "outcome": "Colds, flu, COVID-19 and sick days in people (humidified rooms and population studies)",
+      "population": "Schoolchildren and preschool classrooms in controlled studies; whole populations in weather studies (US flu deaths, 121 countries for COVID-19, 892 military conscripts in a cold northern climate)",
+      "effect": "helps",
+      "grade": "very low",
+      "whyThisGrade": [
+        "No randomised trial has tested whether humidifying rooms prevents infections in people",
+        "The school studies are old (1963 to 1975) or very small (four classrooms), and measured absence or virus in the air rather than confirmed infections",
+        "Weather studies show links in whole populations, not effects on individuals; indoor humidity in the COVID-19 study was estimated, not measured",
+        "Cochrane rated the evidence on absence as very uncertain"
+      ],
+      "summary": "The Cochrane review found no workplace study that reported upper airway infections. In schools, four of six controlled studies found less absence after humidification (for example odds ratio 0.54, 95% confidence interval 0.45 to 0.65, and 0.38, 0.15 to 0.96), but Cochrane judged this evidence very uncertain. In a US study of four preschool classrooms, the two humidified rooms had fewer air and object samples with influenza A virus, and there were 2.3 times as many cases of influenza-like illness in the control rooms; the authors said it is not known whether this is cause and effect. In population studies, the start of winter flu deaths in the United States was associated with unusually low absolute humidity in the weeks before; cold and low humidity were associated with more airway infections in 892 military conscripts in a cold northern climate; and estimated indoor humidity of 40 to 60% was associated with better COVID-19 outcomes across 121 countries. A meta-analysis of 4 studies found that higher humidity was associated with lower COVID-19 transmissibility (correlation −0.426, 95% confidence interval −0.548 to −0.303).",
+      "bottomLine": "A few old or small school studies found fewer sick days or less flu virus in humidified rooms, and population studies link dry weather with flu and COVID-19 spread. No good trial has shown that humidifying rooms prevents infections in people, so the evidence is very uncertain.",
+      "label": "Infections and sick days",
+      "line": "Fewer sick days in some school studies; the evidence is very uncertain",
+      "studies": [
+        {
+          "pmid": "34891215",
+          "doi": "10.1002/14651858.cd012219.pub2",
+          "title": "Humidification of indoor air for preventing or reducing dryness symptoms or upper respiratory infections in educational settings and at the workplace.",
+          "year": 2021,
+          "studyType": "meta-analysis",
+          "n": 4551
+        },
+        {
+          "pmid": "30252890",
+          "doi": "10.1371/journal.pone.0204337",
+          "title": "Humidity as a non-pharmaceutical intervention for influenza A.",
+          "year": 2018,
+          "studyType": "observational"
+        },
+        {
+          "pmid": "20186267",
+          "doi": "10.1371/journal.pbio.1000316",
+          "title": "Absolute humidity and the seasonal onset of influenza in the continental United States.",
+          "year": 2010,
+          "studyType": "observational"
+        },
+        {
+          "pmid": "18977127",
+          "doi": "10.1016/j.rmed.2008.09.011",
+          "title": "Cold temperature and low humidity are associated with increased occurrence of respiratory tract infections.",
+          "year": 2009,
+          "studyType": "observational",
+          "n": 892
+        },
+        {
+          "pmid": "36382379",
+          "doi": "10.1098/rsif.2021.0865",
+          "title": "Associations between indoor relative humidity and global COVID-19 outcomes.",
+          "year": 2022,
+          "studyType": "observational"
+        },
+        {
+          "pmid": "41142721",
+          "doi": "10.3389/fpubh.2025.1570002",
+          "title": "Impact of temperature and humidity on SARS-CoV-2 transmissibility: a systematic review and meta-analysis.",
+          "year": 2025,
+          "studyType": "meta-analysis"
+        }
+      ]
+    },
+    {
+      "outcome": "Asthma and chest infections in damp and mouldy homes",
+      "population": "Children and adults in cohort and case-control studies in many countries; two trials of ventilation or dehumidifying in homes of adults with asthma",
+      "effect": "harms",
+      "grade": "low",
+      "whyThisGrade": [
+        "Observational studies: people in damp homes may differ in other ways",
+        "Case-control studies gave larger estimates than cohort studies, which follow people over time",
+        "Consistent links across several meta-analyses and in cohort studies that followed people over time",
+        "Trials that lowered humidity in homes did not show clear benefits on most measures"
+      ],
+      "summary": "A 2012 meta-analysis of 16 studies (11 cohort, 5 case-control) linked new asthma with dampness (effect estimate 1.33, 95% confidence interval 1.12 to 1.56), visible mould (1.29, 1.04 to 1.60) and mould smell (1.73, 1.19 to 2.50), but not clearly with water damage (1.12, 0.98 to 1.27). A 2025 meta-analysis in children found 53% higher asthma risk in case-control studies (42 to 65%) and 15% in cohort studies (1 to 31%). A 2010 meta-analysis linked damp and mould with respiratory infections (odds ratio 1.44, 1.31 to 1.59) and bronchitis (1.45, 1.32 to 1.59). A Cochrane review of two trials of home ventilation systems meant to lower indoor humidity found, in the larger double-blind trial of 120 adults with dust mite allergy, no difference in morning peak flow, quality of life or asthma medicine use, but better evening peak flow. A trial of portable dehumidifiers in 76 homes found no major effect on dust mite numbers or allergen.",
+      "bottomLine": "Damp, mould and mould smell in homes were linked with more new asthma and chest infections in many observational studies. Trials that lowered humidity in homes of people with asthma or dust mite allergy found no clear benefit on most measures.",
+      "label": "Damp, mould and asthma",
+      "line": "Damp, mouldy homes are linked to more asthma and chest infections",
+      "studies": [
+        {
+          "pmid": "23144822",
+          "doi": "10.1371/journal.pone.0047526",
+          "title": "Residential dampness and molds and the risk of developing asthma: a systematic review and meta-analysis.",
+          "year": 2012,
+          "studyType": "meta-analysis"
+        },
+        {
+          "pmid": "38992293",
+          "doi": "10.1007/s00508-024-02396-4",
+          "title": "Childhood asthma and mould in homes-A meta-analysis.",
+          "year": 2025,
+          "studyType": "meta-analysis"
+        },
+        {
+          "pmid": "21078183",
+          "doi": "10.1186/1476-069x-9-72",
+          "title": "Association of residential dampness and mold with respiratory tract infections and bronchitis: a meta-analysis.",
+          "year": 2010,
+          "studyType": "meta-analysis"
+        },
+        {
+          "pmid": "23760885",
+          "doi": "10.1002/14651858.cd003563.pub2",
+          "title": "Dehumidifiers for chronic asthma.",
+          "year": 2013,
+          "studyType": "review"
+        },
+        {
+          "pmid": "10931126",
+          "doi": "10.1046/j.1365-2222.2000.00858.x",
+          "title": "A randomized trial of dehumidification in the control of house dust mite.",
+          "year": 2000,
+          "studyType": "rct"
+        }
+      ]
+    },
+    {
+      "outcome": "Lung disease linked to humidifiers (disinfectant additives and contaminated humidifiers)",
+      "population": "People in South Korea exposed to humidifier disinfectant chemicals (17 observational studies); 430 people with humidifier lung in a nationwide survey in Japan",
+      "effect": "harms",
+      "grade": "moderate",
+      "whyThisGrade": [
+        "Observational studies, but with a very large association and more harm with more exposure",
+        "Consistent across 17 studies in adults and children",
+        "The disinfectant evidence comes from South Korea and specific chemicals that were withdrawn in 2011",
+        "Humidifier lung is known from case series; how common it is among humidifier users is not known"
+      ],
+      "summary": "In South Korea, disinfectant chemicals were sold to add to humidifier water to stop microbes growing, until they were withdrawn in 2011. A 2026 meta-analysis of 17 observational studies found that exposure was associated with a much higher risk of respiratory disease (pooled odds ratio 7.02, 95% confidence interval 1.97 to 24.98) and, most strongly, lung injury (94.53, 61.31 to 145.73). Risk rose with longer use, more hours a day, and use during sleep; the authors concluded that this supports a causal relationship. Separately, humidifier lung is a rare form of hypersensitivity pneumonitis (an allergic inflammation of the lungs). A survey of 214 Japanese hospitals from 2011 to 2021 found 430 cases, with numbers rising over time and a marked rise during the COVID-19 pandemic.",
+      "bottomLine": "Disinfectant chemicals added to humidifier water in South Korea were very strongly linked to lung injury, with more harm the more they were used. Separately, a rare allergic lung disease called humidifier lung has been reported in hundreds of people in Japan.",
+      "label": "Lung harm from humidifiers",
+      "line": "Humidifier disinfectants were strongly linked to lung injury in South Korea",
+      "studies": [
+        {
+          "pmid": "42928282",
+          "doi": "10.1038/s41370-026-00998-w",
+          "title": "Respiratory health risks associated with humidifier disinfectant exposure in South Korea: A systematic review and meta-analysis with exposure-response evaluation.",
+          "year": 2026,
+          "studyType": "meta-analysis"
+        },
+        {
+          "pmid": "42230300",
+          "doi": "10.1136/bmjresp-2025-003694",
+          "title": "Humidifier lung and summer-type hypersensitivity pneumonitis in Japan: a nationwide retrospective observational study of clinical, radiological and pathological features.",
+          "year": 2026,
+          "studyType": "observational",
+          "n": 430
+        }
+      ]
+    },
+    {
+      "outcome": "Heated or humidified air as a treatment for colds and croup (devices and steam, not room humidity)",
+      "population": "387 people with colds in six trials of heated, humidified air delivered into the nose; 135 children with moderate croup in three emergency department trials",
+      "effect": "no clear effect",
+      "grade": "low",
+      "whyThisGrade": [
+        "Few, small trials",
+        "Results differed between studies and between ways of analysing them",
+        "The cold trials used a device that blows heated, humidified air into the nose, not a room humidifier"
+      ],
+      "summary": "A 2017 Cochrane review of six trials with 387 people found it uncertain whether heated, humidified air relieves cold symptoms: one way of pooling showed a benefit (odds ratio 0.30, 95% confidence interval 0.16 to 0.56; 2 studies), another did not (0.22, 0.03 to 1.95). The number of people whose symptoms resolved did not differ clearly (0.58, 0.28 to 1.18), viral shedding did not differ, and some people reported nose discomfort or irritation. The authors concluded the evidence does not show benefits or harms. A meta-analysis of three emergency department trials in 135 children with moderate croup found croup scores 20 to 60 minutes later only marginally and not significantly better with humidified air (standardised mean difference −0.14, −0.75 to 0.47); no outcome differed.",
+      "bottomLine": "Trials of heated, humidified air for colds and of humidified air or steam for children with croup found no clear benefit. The trials are few and small, so a small benefit or harm can't be ruled out.",
+      "label": "Steam for colds and croup",
+      "line": "No clear benefit for colds or croup in small trials",
+      "studies": [
+        {
+          "pmid": "28849871",
+          "doi": "10.1002/14651858.cd001728.pub6",
+          "title": "Heated, humidified air for the common cold.",
+          "year": 2017,
+          "studyType": "meta-analysis",
+          "n": 387
+        },
+        {
+          "pmid": "17602176",
+          "doi": "10.1093/fampra/cmm022",
+          "title": "Humidified air inhalation for treating croup: a systematic review and meta-analysis.",
+          "year": 2007,
+          "studyType": "meta-analysis",
+          "n": 135
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "ranges",
+      "title": "A humidity range proposed by reviews",
+      "caption": "The top row is where airborne bacteria and viruses survived or stayed infectious least in the experiments a 1986 review looked at. The bottom row is the indoor range that review proposed to limit most humidity-related harms, which a 2021 review of office studies also described as best. These are proposals from experiments and observational studies, not ranges tested in trials. The same 1986 review notes that dust mites were fewest below 50% and that most moulds cannot grow below 60%.",
+      "unit": "% relative humidity",
+      "rows": [
+        {
+          "label": "Lowest survival of airborne bacteria and viruses",
+          "low": 40,
+          "high": 70,
+          "note": "Laboratory experiments summarised in the 1986 review"
+        },
+        {
+          "label": "Range proposed for indoor air",
+          "low": 40,
+          "high": 60,
+          "note": "1986 review; the 2021 office review describes the same range"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "3709462",
+          "doi": "10.1289/ehp.8665351",
+          "title": "Indirect health effects of relative humidity in indoor environments.",
+          "year": 1986,
+          "studyType": "review"
+        },
+        {
+          "pmid": "33601136",
+          "doi": "10.1016/j.ijheh.2021.113709",
+          "title": "Health, work performance, and risk of infection in office-like environments: The role of indoor temperature, air humidity, and ventilation.",
+          "year": 2021,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "kind": "bars",
+      "title": "Humidifying workplaces: dryness complaints and stuffiness",
+      "caption": "Odds ratios with 95% confidence intervals from the 2021 Cochrane review of humidifying indoor air at work. Below 1 means fewer complaints with humidified air, above 1 means more. An interval that crosses 1 could be chance. Certainty was low for every result shown.",
+      "scale": "ratio",
+      "reference": {
+        "value": 1,
+        "label": "No difference"
+      },
+      "items": [
+        {
+          "label": "Dry eyes",
+          "value": 0.54,
+          "low": 0.37,
+          "high": 0.79,
+          "note": "One cluster randomised trial"
+        },
+        {
+          "label": "Dry nose",
+          "value": 0.87,
+          "low": 0.53,
+          "high": 1.42,
+          "note": "One cluster non-randomised cross-over study"
+        },
+        {
+          "label": "Dry skin",
+          "value": 0.66,
+          "low": 0.33,
+          "high": 1.32,
+          "note": "Two cluster non-randomised trials, pooled"
+        },
+        {
+          "label": "Air felt stuffy (study 1)",
+          "value": 2.18,
+          "low": 1.47,
+          "high": 3.23,
+          "note": "Cross-over study"
+        },
+        {
+          "label": "Air felt stuffy (study 2)",
+          "value": 1.7,
+          "low": 1.1,
+          "high": 2.61,
+          "note": "Cross-over study"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "34891215",
+          "doi": "10.1002/14651858.cd012219.pub2",
+          "title": "Humidification of indoor air for preventing or reducing dryness symptoms or upper respiratory infections in educational settings and at the workplace.",
+          "year": 2021,
+          "studyType": "meta-analysis",
+          "n": 4551
+        }
+      ]
+    },
+    {
+      "kind": "bars",
+      "title": "New asthma in homes with damp or mould",
+      "caption": "Summary effect estimates with 95% confidence intervals from a 2012 meta-analysis of 16 cohort and case-control studies, comparing people with and without each sign of damp in the home. Above 1 means more new asthma. An interval that crosses 1 could be chance. These are links from observational studies, not proof that damp causes asthma.",
+      "scale": "ratio",
+      "reference": {
+        "value": 1,
+        "label": "No difference"
+      },
+      "items": [
+        {
+          "label": "Dampness",
+          "value": 1.33,
+          "low": 1.12,
+          "high": 1.56
+        },
+        {
+          "label": "Visible mould",
+          "value": 1.29,
+          "low": 1.04,
+          "high": 1.6
+        },
+        {
+          "label": "Mould smell",
+          "value": 1.73,
+          "low": 1.19,
+          "high": 2.5
+        },
+        {
+          "label": "Water damage",
+          "value": 1.12,
+          "low": 0.98,
+          "high": 1.27
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "23144822",
+          "doi": "10.1371/journal.pone.0047526",
+          "title": "Residential dampness and molds and the risk of developing asthma: a systematic review and meta-analysis.",
+          "year": 2012,
+          "studyType": "meta-analysis"
+        }
+      ]
+    }
+  ],
+  "whoShouldBeCareful": [
+    {
+      "with": "Asthma, or allergy to dust mites or mould",
+      "note": "Damp and mould in homes are linked with more asthma, and dust mites grew more in laboratory work when humidity stayed above 50%. Trials of lowering home humidity did not show clear benefits on most asthma measures. Talk to your doctor about what matters for your allergies."
+    },
+    {
+      "with": "Babies, children and older people near a humidifier",
+      "note": "In South Korea, disinfectant chemicals added to humidifier water were strongly linked to lung injury in adults and children, including with use during sleep. In Japan, people with humidifier lung, from microbes growing in humidifiers, were older on average than people with a similar summer-type lung disease."
+    },
+    {
+      "with": "A cough, fever or breathlessness that keeps coming back at home",
+      "note": "Humidifier lung is a rare allergic lung disease from contaminated humidifiers. Talk to a doctor, and mention any humidifier at home."
+    },
+    {
+      "with": "Older adults in very dry air",
+      "note": "In one small study, older men's noses cleared mucus more slowly than younger men's at 10% humidity, yet they felt the dryness less."
+    },
+    {
+      "with": "Dry eye",
+      "note": "Laboratory studies found faster tear evaporation in dry air both in people with dry eye and in healthy people. Talk to your doctor or optician about eye symptoms."
+    },
+    {
+      "with": "Hot, humid weather",
+      "note": "Humid air makes sweating less effective. Even young, healthy adults doing light activity could no longer keep their body temperature stable at a wet-bulb temperature of about 30.55 °C in humid laboratory conditions. Talk to your doctor if you have a condition that heat affects."
+    }
+  ],
+  "cautions": [
+    "Both too dry and too damp have costs: very dry air dried the eyes, nose and skin in laboratory tests, while damp homes are linked with mould, dust mites and asthma.",
+    "Humidifiers that are not kept clean can grow microbes, and disinfectant chemicals added to humidifier water were linked to a large lung injury disaster in South Korea.",
+    "Humidified air can feel stuffier: in workplace studies people rated it stuffier and, in one office, more odorous.",
+    "Raising humidity by bringing in less fresh air is not the same as humidifying. In a simulated 7-hour flight, raising cabin humidity to 28% by cutting the fresh air supply did not reduce typical flight symptoms and increased complaints of headache and dizziness.",
+    "Room temperature matters too: in one office study, dryness symptoms rose with each degree above 22 °C, with or without humidification.",
+    "Steam and heated humidified air for colds and croup were given with devices or in hospital in trials; these results are about treatment, not about everyday room humidity.",
+    "In hot weather, high humidity adds to heat stress, because sweat evaporates less."
+  ],
+  "unknowns": [
+    "No randomised trial has shown that a humidifier at home or at work prevents colds, flu or COVID-19 in people. The infection evidence comes from laboratory and animal studies, old or small school studies, and population weather studies.",
+    "Whether relative or absolute humidity matters more for infections is still debated; a reanalysis of laboratory data found absolute humidity explained much more of flu survival and spread.",
+    "Nosebleeds: hospital studies link lower humidity with more nosebleeds (in a Japanese study of 4,184 cases, each 1% rise in daily relative humidity went with 1.1% fewer cases a day), but a two-year UK study found the humidity link reversed from one year to the next, and none of its weather links was statistically significant. Whether humidifying air prevents nosebleeds has not been tested.",
+    "Dehydration: in a simulated aircraft cabin, 14 young men lost more water through skin and breath at 10% humidity with low air pressure than at 60% humidity at sea level, but low pressure itself also raised body fluid loss. Whether dry indoor air leaves people meaningfully dehydrated has not been shown.",
+    "Sleep: few studies have measured bedroom humidity and sleep, and no trial of humidifying a bedroom was found.",
+    "Several of the workplace humidification studies come from Finnish and Swedish offices and hospitals in winter. It is not known how well they apply to homes, other climates, or different kinds of humidifier.",
+    "Long-term effects of indoor humidity on skin ageing, eczema and the voice have not been studied in trials."
+  ],
+  "sources": [
+    {
+      "pmid": "34891215",
+      "doi": "10.1002/14651858.cd012219.pub2",
+      "title": "Humidification of indoor air for preventing or reducing dryness symptoms or upper respiratory infections in educational settings and at the workplace.",
+      "year": 2021,
+      "studyType": "meta-analysis",
+      "n": 4551
+    },
+    {
+      "pmid": "29398406",
+      "doi": "10.1016/j.ijheh.2018.01.015",
+      "title": "Indoor air humidity, air quality, and health - An overview.",
+      "year": 2018,
+      "studyType": "review"
+    },
+    {
+      "pmid": "38154254",
+      "doi": "10.1016/j.ijheh.2023.114313",
+      "title": "Indoor air humidity revisited: Impact on acute symptoms, work productivity, and risk of influenza and COVID-19 infection.",
+      "year": 2024,
+      "studyType": "review"
+    },
+    {
+      "pmid": "3709462",
+      "doi": "10.1289/ehp.8665351",
+      "title": "Indirect health effects of relative humidity in indoor environments.",
+      "year": 1986,
+      "studyType": "review"
+    },
+    {
+      "pmid": "10518832",
+      "doi": "10.1016/s0091-6749(99)70298-8",
+      "title": "Reducing relative humidity to control the house dust mite Dermatophagoides farinae.",
+      "year": 1999,
+      "studyType": "animal"
+    },
+    {
+      "pmid": "34913738",
+      "doi": "10.1152/japplphysiol.00738.2021",
+      "title": "Evaluating the 35°C wet-bulb temperature adaptability threshold for young, healthy subjects (PSU HEAT Project).",
+      "year": 2022,
+      "studyType": "observational"
+    },
+    {
+      "pmid": "23464811",
+      "doi": "10.1111/ina.12039",
+      "title": "Effects of 6-h exposure to low relative humidity and low air pressure on body fluid loss and blood viscosity.",
+      "year": 2013,
+      "studyType": "observational",
+      "n": 14
+    },
+    {
+      "pmid": "17391232",
+      "doi": "10.1111/j.1600-0668.2006.00458.x",
+      "title": "Passenger evaluation of the optimum balance between fresh air supply and humidity from 7-h exposures in a simulated aircraft cabin.",
+      "year": 2007,
+      "studyType": "observational"
+    },
+    {
+      "pmid": "37056533",
+      "doi": "10.7759/cureus.36063",
+      "title": "Effect of Average Relative Humidity on Epistaxis.",
+      "year": 2023,
+      "studyType": "observational",
+      "n": 4184
+    },
+    {
+      "pmid": "41677140",
+      "doi": "10.1080/00016489.2026.2619501",
+      "title": "Year-to-year variation in weather-epistaxis correlations: a pilot study for multi-year research design.",
+      "year": 2026,
+      "studyType": "observational",
+      "n": 2201
+    },
+    {
+      "pmid": "33601136",
+      "doi": "10.1016/j.ijheh.2021.113709",
+      "title": "Health, work performance, and risk of infection in office-like environments: The role of indoor temperature, air humidity, and ventilation.",
+      "year": 2021,
+      "studyType": "review"
+    }
+  ]
+}

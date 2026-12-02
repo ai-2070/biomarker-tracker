@@ -10,8 +10,8 @@ import type { Citation, SafetyId } from "./types";
  * Every number in a visual comes from a cited source; the app draws it, it never invents one.
  */
 
-export type LifestyleCategory = "movement" | "heat and cold" | "light" | "sleep" | "breathing and mind" | "diet";
-export const LIFESTYLE_CATEGORIES: readonly LifestyleCategory[] = ["movement", "heat and cold", "light", "sleep", "breathing and mind", "diet"];
+export type LifestyleCategory = "movement" | "heat and cold" | "light" | "air" | "sleep" | "breathing and mind" | "diet";
+export const LIFESTYLE_CATEGORIES: readonly LifestyleCategory[] = ["movement", "heat and cold", "light", "air", "sleep", "breathing and mind", "diet"];
 
 /** Bars, each with an optional interval: hazard ratios against a reference group, or amounts. */
 export interface BarsVisual {

@@ -1,0 +1,956 @@
+{
+  "id": "posture",
+  "name": "Posture",
+  "category": "movement",
+  "otherNames": [
+    "Correct posture",
+    "Good posture",
+    "Sitting posture",
+    "Forward head posture",
+    "Text neck",
+    "Pelvic tilt",
+    "Slouching",
+    "Kyphosis",
+    "Hunchback",
+    "Ergonomics"
+  ],
+  "summary": "Studies don't support a single correct posture: people with neck or back pain sometimes hold themselves a little differently, but posture measured beforehand mostly did not predict later pain, and no study found shows that everyday posture blocks the neck arteries. What has better evidence is narrower: exercise can change posture angles a little and ease neck pain, long unbroken sitting affects leg blood vessels, and a stooped upper back in older age is linked with falls and earlier death.",
+  "howItWorks": [
+    "Posture is how the body holds itself while sitting, standing or moving. The spine has natural curves: forward at the neck and lower back, backward at the upper back. People's curves vary a lot, and there is no agreed single correct posture.",
+    "Holding any position for a long time, upright or slumped, keeps the same muscles and joints loaded. The common explanation is that varying position matters more than finding one ideal shape, but this has not been tested directly.",
+    "A forward head or slumped back changes how the chest moves. In a laboratory test, pushing the head forward lowered breathing measures at that moment.",
+    "Sitting still for hours slows blood flow in the legs. In laboratory trials this reduced how well leg arteries widen, and short walks prevented it.",
+    "The vertebral arteries run through small holes in the neck bones. Turning the head fully can, rarely, squeeze one of them, usually when a bone spur or other structural change is present. Carotid artery narrowing is mainly linked with age, smoking, diabetes and high blood pressure.",
+    "In older adults, a stooped upper back (hyperkyphosis) can come from weak back muscles, worn discs or spine fractures from osteoporosis (thin bones). Fractures and poor health may explain part of its link with falls and death."
+  ],
+  "whatStudiesDid": "Most posture studies photographed or measured people once, often while sitting at a computer or texting, and asked about neck or back pain at the same time; a few cohorts in Australia, Brazil and South Africa measured posture first and asked about pain 6 months to 5 years later. Exercise trials gave people with forward head posture and neck pain strengthening and stretching programmes, often for 4 to 8 weeks; in the SHEAF trial, adults over 60 with a rounded upper back did group spine-strengthening exercise and posture training with a physical therapist for 1 hour three times a week for 6 months. Workplace trials adjusted desks and chairs to workers' body size or gave sit-stand desks. Blood vessel studies measured flow in the neck arteries with Doppler ultrasound in different head positions, or had young adults sit for 3 hours with or without short walks. Studies of older adults measured upper-back stoop by X-ray or by the number of 1.7-cm blocks needed under the head when lying flat, and followed them for falls and deaths for up to 13.5 years.",
+  "markers": [],
+  "claims": [
+    {
+      "claim": "Sitting up straight prevents back pain",
+      "topic": "Upright sitting posture and low back pain",
+      "label": "Sitting up straight",
+      "category": "health"
+    },
+    {
+      "claim": "Bad posture causes neck pain",
+      "topic": "Forward head posture and neck pain",
+      "label": "Posture and neck pain",
+      "category": "health"
+    },
+    {
+      "claim": "Text neck from looking down at your phone damages your spine",
+      "topic": "Smartphone neck flexion and neck pain",
+      "label": "Text neck",
+      "category": "health"
+    },
+    {
+      "claim": "Bad posture causes blockages in the arteries of the neck",
+      "topic": "Head and neck posture and carotid artery stenosis",
+      "label": "Posture and neck arteries",
+      "category": "health"
+    },
+    {
+      "claim": "A forward head cuts blood flow to the brain",
+      "topic": "Forward head posture and vertebral artery blood flow",
+      "label": "Blood flow to the brain",
+      "category": "health"
+    },
+    {
+      "claim": "Poor posture causes headaches",
+      "topic": "Forward head posture and headache",
+      "label": "Posture and headaches",
+      "category": "health"
+    },
+    {
+      "claim": "A tilted pelvis is the cause of lower back pain",
+      "topic": "Pelvic tilt and low back pain",
+      "label": "Pelvic tilt",
+      "category": "health"
+    },
+    {
+      "claim": "Slouching as a child causes scoliosis",
+      "topic": "Posture and adolescent idiopathic scoliosis",
+      "label": "Posture and scoliosis",
+      "category": "health"
+    },
+    {
+      "claim": "Bad posture wears out your hips and knees",
+      "topic": "Spinal alignment and knee or hip osteoarthritis",
+      "label": "Hips and knees",
+      "category": "health"
+    },
+    {
+      "claim": "Bad posture causes jaw pain and clicking (TMJ)",
+      "topic": "Head posture and temporomandibular disorders",
+      "label": "Posture and jaw pain",
+      "category": "health"
+    },
+    {
+      "claim": "Slouching after meals causes acid reflux",
+      "topic": "Slouching and gastro-oesophageal reflux",
+      "label": "Posture and reflux",
+      "category": "health"
+    },
+    {
+      "claim": "Posture braces and correctors fix your posture",
+      "topic": "Posture braces and forward head posture",
+      "label": "Posture braces",
+      "category": "appearance"
+    },
+    {
+      "claim": "Standing desks prevent back pain",
+      "topic": "Sit-stand desks and low back pain",
+      "label": "Standing desks",
+      "category": "health"
+    },
+    {
+      "claim": "Power posing boosts your confidence and testosterone",
+      "topic": "Power posing and testosterone",
+      "label": "Power posing",
+      "category": "health"
+    },
+    {
+      "claim": "A hunched back shortens your life",
+      "topic": "Hyperkyphosis and mortality in older adults",
+      "label": "Hunched back and lifespan",
+      "category": "longevity"
+    },
+    {
+      "claim": "Good posture makes you look taller and more attractive",
+      "topic": "Posture and perceived attractiveness",
+      "label": "Posture and looks",
+      "category": "appearance"
+    }
+  ],
+  "findings": [
+    {
+      "outcome": "Neck pain and forward head posture",
+      "population": "Adults and teenagers with and without neck pain: 15 and 26 mostly cross-sectional studies pooled in two meta-analyses, and three cohorts that measured posture first and pain later (Australia, Brazil, South Africa)",
+      "effect": "mixed",
+      "grade": "low",
+      "whyThisGrade": [
+        "The meta-analyses pool cross-sectional studies, which measure posture and pain at the same moment, so they can't show which came first",
+        "The differences in head position between people with and without pain were small, and some measures of head position showed no difference",
+        "The studies that followed people over time mostly found that neck posture did not predict later neck pain",
+        "Age changed the result: in teenagers, head posture was not linked with most neck pain measures"
+      ],
+      "summary": "A 2019 meta-analysis of 15 cross-sectional studies found that adults with neck pain held their head further forward than adults without pain (mean difference 4.84, 95% confidence interval 0.14 to 9.54), and that a more forward head went with more pain (correlation -0.55, -0.69 to -0.36) and disability in adults and older adults. In teenagers there was no difference (-1.05, -4.23 to 2.12). A 2023 meta-analysis of 26 studies found a difference in one measure, the craniovertebral angle (the angle between the neck and a line to the ear), of -2.93 (-4.95 to -0.91), but not in two other measures of forward head posture. Studies that followed people over time point the other way. In 457 Brazilian adults without neck pain, how far the neck bent while texting did not predict neck pain a year later (odds ratio 1.0, 0.97 to 1.04 standing; 1.01, 0.98 to 1.04 sitting), while poor sleep (1.76, 1.17 to 2.63) and too little physical activity (2.41, 1.03 to 5.65) did. In 686 Australians, sitting neck posture at 17 did not predict lasting neck pain at 22 in men; in women, slumped thorax with forward head (0.24, 0.08 to 0.76) and intermediate postures (0.38, 0.15 to 0.99) went with lower odds of neck pain than upright sitting. In 1,108 Australian 17-year-olds, the odds of neck pain or headache did not differ between posture groups. In 211 South African teenagers, more head bending at the computer predicted pain only in a small group with the highest pain scores.",
+      "bottomLine": "Adults with neck pain tend to hold their head slightly further forward, but this is measured at one moment and can't show which came first. Studies that followed people over time mostly found that neck posture, including looking down at a phone, did not predict later neck pain.",
+      "label": "Neck pain",
+      "line": "Linked in snapshots; posture mostly did not predict later neck pain",
+      "studies": [
+        {
+          "pmid": "31773477",
+          "doi": "10.1007/s12178-019-09594-y",
+          "title": "The Relationship Between Forward Head Posture and Neck Pain: a Systematic Review and Meta-Analysis.",
+          "year": 2019,
+          "studyType": "meta-analysis"
+        },
+        {
+          "pmid": "36825268",
+          "doi": "10.1007/s43465-023-00820-x",
+          "title": "Is Neck Pain Related to Sagittal Head and Neck Posture?: A Systematic Review and Meta-analysis.",
+          "year": 2023,
+          "studyType": "meta-analysis"
+        },
+        {
+          "pmid": "40845624",
+          "doi": "10.1016/j.bjpt.2025.101258",
+          "title": "Cervical flexion posture during smartphone use was not a risk factor for neck pain, but low sleep quality and insufficient levels of physical activity were. A longitudinal investigation.",
+          "year": 2025,
+          "studyType": "observational",
+          "n": 457
+        },
+        {
+          "pmid": "33444448",
+          "doi": "10.1093/ptj/pzab007",
+          "title": "Is Neck Posture Subgroup in Late Adolescence a Risk Factor for Persistent Neck Pain in Young Adults? A Prospective Study.",
+          "year": 2021,
+          "studyType": "observational",
+          "n": 686
+        },
+        {
+          "pmid": "27174256",
+          "doi": "10.2522/ptj.20150660",
+          "title": "Neck Posture Clusters and Their Association With Biopsychosocial Factors and Neck Pain in Australian Adolescents.",
+          "year": 2016,
+          "studyType": "observational",
+          "n": 1108
+        },
+        {
+          "pmid": "25882626",
+          "doi": "10.1016/j.math.2015.03.015",
+          "title": "The relationship between sitting posture and seated-related upper quadrant musculoskeletal pain in computing South African adolescents: A prospective study.",
+          "year": 2015,
+          "studyType": "observational",
+          "n": 211
+        }
+      ]
+    },
+    {
+      "outcome": "Low back pain and spine posture",
+      "population": "Adults in 41 systematic reviews of posture and physical work, 12 cohort studies of 5,459 people followed for at least a year, 13 studies comparing the lower back curve in people with and without back pain, and 7 studies of professional drivers",
+      "effect": "mixed",
+      "grade": "low",
+      "whyThisGrade": [
+        "An umbrella review of 41 reviews found no agreement that any posture causes low back pain",
+        "Most evidence is from studies that measure posture and pain at the same time",
+        "Where posture was measured before the pain started, the links were weak and inconsistent",
+        "Studies of drivers' posture used measuring tools that had not been shown to be valid"
+      ],
+      "summary": "A 2020 review of 41 systematic reviews looked at spine posture, prolonged standing, sitting, bending and twisting, awkward postures and heavy physical work. Both links and no links with low back pain were reported. Reviews that included only studies that measured posture before the pain were less consistent, and evidence that these factors come before a first episode of back pain was mixed. The authors concluded that there is no consensus that physical exposures cause low back pain, and that an association does not explain it. A 2017 meta-analysis of 12 cohort studies (5,459 people) found that a flatter lower back curve was linked with developing low back pain (odds ratio 0.73, 95% confidence interval 0.55 to 0.98), as were stiffer sideways bending and tighter hamstrings. Another 2017 meta-analysis found that people with low back pain had a flatter lower back curve than age-matched people without pain (standardised mean difference -0.33, -0.46 to -0.21), which could be a result of the pain or of disc problems rather than a cause. A review of 7 studies of professional drivers found that the specific driving postures linked with low back pain had not been confirmed.",
+      "bottomLine": "Many studies link some spine shapes or postures with low back pain, but a review of 41 reviews found no agreement that any posture causes it. A flatter lower back curve was linked with later back pain in cohort studies; whether it is a cause is not known.",
+      "label": "Low back pain",
+      "line": "Some links, but no agreement that any posture causes back pain",
+      "studies": [
+        {
+          "pmid": "31451200",
+          "doi": "10.1016/j.jbiomech.2019.08.006",
+          "title": "No consensus on causality of spine postures or physical exposure and low back pain: A systematic review of systematic reviews.",
+          "year": 2020,
+          "studyType": "review"
+        },
+        {
+          "pmid": "28476110",
+          "doi": "10.1186/s12891-017-1534-0",
+          "title": "Restriction in lateral bending range of motion, lumbar lordosis, and hamstring flexibility predicts the development of low back pain: a systematic review of prospective cohort studies.",
+          "year": 2017,
+          "studyType": "meta-analysis",
+          "n": 5459
+        },
+        {
+          "pmid": "28476690",
+          "doi": "10.1016/j.spinee.2017.04.034",
+          "title": "The relationships between low back pain and lumbar lordosis: a systematic review and meta-analysis.",
+          "year": 2017,
+          "studyType": "meta-analysis"
+        },
+        {
+          "pmid": "31513435",
+          "doi": "10.1177/0018720819871730",
+          "title": "Sitting Posture During Occupational Driving Causes Low Back Pain; Evidence-Based Position or Dogma? A Systematic Review.",
+          "year": 2021,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "outcome": "Posture-correction exercise: posture angles and neck pain",
+      "population": "People with forward head posture and neck pain (10 randomised trials, 550 people), people with a forward head, rounded shoulders and a rounded upper back (22 studies), and 99 adults aged 60 to 88 with a rounded upper back",
+      "effect": "helps",
+      "grade": "low",
+      "whyThisGrade": [
+        "Randomised trials, but mostly small, short and with very different exercise programmes",
+        "The authors of the newest meta-analysis rate the certainty of evidence as low to moderate, with large differences between studies",
+        "Posture angles changed by a few degrees; whether this change is what eases pain is not known",
+        "In favour: pain and neck function improved compared with control groups"
+      ],
+      "summary": "A 2026 meta-analysis of 10 randomised trials (550 people with forward head posture and neck pain) found that therapeutic exercise improved the craniovertebral angle by 3.38 degrees (95% confidence interval 2.10 to 4.65), lowered pain intensity (mean difference -1.42, -2.11 to -0.73) and improved neck function (-5.44, -8.56 to -2.32) compared with control groups. Programmes combining several kinds of exercise and lasting 8 weeks or more seemed to do better, but the authors said these subgroup results need caution and that overall certainty is low to moderate. A 2024 meta-analysis of 22 studies found that strength, stretching and shoulder exercises improved forward head, rounded shoulder and upper-back angles. In the SHEAF trial, 99 adults aged 60 to 88 with a rounded upper back did group spine-strengthening exercise and posture training for 1 hour three times a week for 6 months, or attended four health education meetings. The Cobb angle (the curve measured on an X-ray) improved by 3.0 degrees more in the exercise group (-3.0, -5.2 to -0.8), and they reported better self-image.",
+      "bottomLine": "In small randomised trials, exercise programmes changed head and upper-back angles by a few degrees and lowered neck pain compared with no exercise. The evidence is low in certainty, and it is not known whether the posture change is what eased the pain.",
+      "label": "Posture-correction exercise",
+      "line": "Small posture changes and less neck pain in small trials",
+      "studies": [
+        {
+          "pmid": "42445930",
+          "doi": "10.2147/jpr.s614524",
+          "title": "Therapeutic Exercise for Forward Head Posture in Neck Pain Patients: A Systematic Review and Meta-Analysis.",
+          "year": 2026,
+          "studyType": "meta-analysis",
+          "n": 550
+        },
+        {
+          "pmid": "38302926",
+          "doi": "10.1186/s12891-024-07224-4",
+          "title": "The effect of various therapeutic exercises on forward head posture, rounded shoulder, and hyperkyphosis among people with upper crossed syndrome: a systematic review and meta-analysis.",
+          "year": 2024,
+          "studyType": "meta-analysis"
+        },
+        {
+          "pmid": "28689306",
+          "doi": "10.1007/s00198-017-4109-x",
+          "title": "Targeted spine strengthening exercise and posture training program to reduce hyperkyphosis in older adults: results from the study of hyperkyphosis, exercise, and function (SHEAF) randomized controlled trial.",
+          "year": 2017,
+          "studyType": "rct",
+          "n": 99
+        }
+      ]
+    },
+    {
+      "outcome": "Ergonomic workstations, sit-stand desks and work-related pain",
+      "population": "Office and other workers in randomised trials: 24 trials of ergonomic changes (4,086 workers), 8 studies of sit-stand desks, a Cochrane review of 34 studies on reducing sitting at work (3,397 people), and one office trial of adjusted workstations",
+      "effect": "helps",
+      "grade": "low",
+      "whyThisGrade": [
+        "Randomised trials, but the pain effects are small (less than half a point on a 10-point scale)",
+        "Interventions differed a lot: furniture, equipment, training and breaks",
+        "Workers can't be blinded to getting a new desk or chair",
+        "The Cochrane review rated the evidence on sit-stand desks and sitting time as low quality"
+      ],
+      "summary": "A 2025 meta-analysis of 24 randomised trials (4,086 workers) found that ergonomic interventions lowered pain intensity slightly (mean difference -0.28 on a visual pain scale, 95% confidence interval -0.43 to -0.14) and reduced reported lower back pain (odds ratio 0.53, 0.40 to 0.70), with improvements also in the upper back, ankles, wrists and neck but not in the thighs, arms, knees, shoulders and elbows. A 2018 meta-analysis of sit-stand desks in workers without pain found less low back discomfort (standardised mean difference -0.230). The 2018 Cochrane review found that sit-stand desks reduced sitting at work by about 100 minutes per workday in the first three months (95% confidence interval -116 to -84, low-quality evidence) and by 57 minutes per day at 3 to 12 months, with no evidence over longer periods. In an office trial, adjusting workstations to each worker's body size lowered pain in the neck, shoulder, upper back and wrist or hand over 36 weeks, but not in the lower back or elbow.",
+      "bottomLine": "In randomised trials, adjusting workstations and using sit-stand desks reduced work-related pain a little, and sit-stand desks cut sitting time by about 100 minutes a workday at first. The pain effects are small and the evidence is low in certainty.",
+      "label": "Workstations and standing desks",
+      "line": "Slightly less pain and less sitting in trials; small effects",
+      "studies": [
+        {
+          "pmid": "40364066",
+          "doi": "10.3390/jcm14093034",
+          "title": "Efficacy of Ergonomic Interventions on Work-Related Musculoskeletal Pain: A Systematic Review and Meta-Analysis.",
+          "year": 2025,
+          "studyType": "meta-analysis",
+          "n": 4086
+        },
+        {
+          "pmid": "29115188",
+          "doi": "10.1080/00140139.2017.1402960",
+          "title": "Sit-stand workstations and impact on low back discomfort: a systematic review and meta-analysis.",
+          "year": 2018,
+          "studyType": "meta-analysis"
+        },
+        {
+          "pmid": "30556590",
+          "doi": "10.1002/14651858.cd010912.pub5",
+          "title": "Workplace interventions for reducing sitting at work.",
+          "year": 2018,
+          "studyType": "meta-analysis",
+          "n": 3397
+        },
+        {
+          "pmid": "33250456",
+          "doi": "10.2486/indhealth.2020-0188",
+          "title": "Effect of an ergonomic intervention involving workstation adjustments on musculoskeletal pain in office workers-a randomized controlled clinical trial.",
+          "year": 2021,
+          "studyType": "rct"
+        }
+      ]
+    },
+    {
+      "outcome": "Neck arteries: blood flow, narrowing and blockages",
+      "population": "Small studies measuring blood flow in the neck arteries with Doppler ultrasound (60 adults with and without a flattened neck curve, 20 healthy volunteers, 148 chiropractic patients, 17 children with a tilted head), reviews of rare artery compression on head turning, and a global review of carotid artery narrowing",
+      "effect": "no clear effect",
+      "grade": "very low",
+      "whyThisGrade": [
+        "No study found showed that everyday posture causes plaque, narrowing or blockage in the carotid or vertebral arteries",
+        "The flow studies are small, mostly measured flow at one moment, and none followed people to see whether they had strokes",
+        "One small cross-sectional study found lower vertebral artery flow with a flattened neck curve; the authors said it needs confirming",
+        "Artery compression on head turning (bow hunter's syndrome) is rare and often caused by a bone spur or another structural change"
+      ],
+      "summary": "No human study we found shows that everyday posture, slouching, a forward head or looking down at a phone causes plaque, narrowing or blockage in the neck arteries. In a cross-sectional study, 30 people with a flattened neck curve (loss of cervical lordosis) had a narrower vertebral artery (one of the two arteries at the back of the neck that supply the back of the brain) and lower blood flow on Doppler ultrasound than 30 matched people without it; the authors said further studies are needed to confirm this and its meaning. In 20 healthy volunteers, turning the head did not change the volume of blood flowing through the vertebral artery. In 148 chiropractic patients, the Doppler signal stopped during full head turning in 5% of 280 vertebral arteries, which the author called unusual, and in none of 187 during sideways bending. In 17 children with a tilted head, blood flow in the carotid artery (the main artery at the front of the neck) did not change with the tilt (7.8 versus 7.5 mL/s). Bow hunter's syndrome, in which turning the head squeezes a vertebral artery and can cause dizziness or stroke, is described as rare; a review of 30 studies found it was often caused by a bone spur pressing on the artery. Carotid narrowing has other, well-studied causes: a 2020 global review estimated that 21.1% of people aged 30 to 79 have carotid plaque and 1.5% carotid stenosis of 50% or more, both rising with age and more common in men, with smoking, diabetes and high blood pressure as common risk factors. A review of tears in the neck arteries listed migraine, recent infection, minor trauma, high blood pressure and connective tissue disorders among the risk factors, with moderate certainty for migraine and low or very low certainty for most others. In older Californians, a stooped upper back was linked with more deaths from atherosclerosis, which is an association that does not show posture as the cause.",
+      "bottomLine": "No human study we found shows that everyday posture, including a forward head or text neck, causes blockages in the neck arteries. Small flow studies are inconsistent. Carotid narrowing is linked with age, smoking, diabetes and high blood pressure; rare artery compression on head turning has structural causes.",
+      "label": "Neck arteries",
+      "line": "No study shows everyday posture causes neck artery blockages",
+      "studies": [
+        {
+          "pmid": "26876295",
+          "doi": "10.12659/msm.897500",
+          "title": "Decreased Vertebral Artery Hemodynamics in Patients with Loss of Cervical Lordosis.",
+          "year": 2016,
+          "studyType": "observational",
+          "n": 60
+        },
+        {
+          "pmid": "12890438",
+          "doi": "10.1016/s1356-689x(02)00155-8",
+          "title": "The effect of cervical rotation on blood flow in the contralateral vertebral artery.",
+          "year": 2003,
+          "studyType": "observational",
+          "n": 20
+        },
+        {
+          "pmid": "8864968",
+          "title": "Doppler studies comparing the effects of cervical rotation and lateral flexion on vertebral artery blood flow.",
+          "year": 1996,
+          "studyType": "observational",
+          "n": 148
+        },
+        {
+          "pmid": "37717618",
+          "doi": "10.1016/j.jaapos.2023.07.010",
+          "title": "Carotid blood flow in abnormal head posture: a prospective observational study exploring facial asymmetry in strabismus.",
+          "year": 2023,
+          "studyType": "observational",
+          "n": 17
+        },
+        {
+          "pmid": "32644448",
+          "title": "Rotational Vertebral Artery Syndrome",
+          "year": 2024,
+          "studyType": "review"
+        },
+        {
+          "pmid": "38277863",
+          "doi": "10.1016/j.neuchi.2023.101525",
+          "title": "Vertebral artery stenosis from osteophyte: A systematic review and case series.",
+          "year": 2024,
+          "studyType": "review"
+        },
+        {
+          "pmid": "32353319",
+          "doi": "10.1016/s2214-109x(20)30117-0",
+          "title": "Global and regional prevalence, burden, and risk factors for carotid atherosclerosis: a systematic review, meta-analysis, and modelling study.",
+          "year": 2020,
+          "studyType": "meta-analysis"
+        },
+        {
+          "pmid": "40866078",
+          "doi": "10.1136/svn-2025-004186",
+          "title": "Risk factors for cervical artery dissection: a systematic review with meta-analysis.",
+          "year": 2026,
+          "studyType": "meta-analysis"
+        },
+        {
+          "pmid": "15450042",
+          "doi": "10.1111/j.1532-5415.2004.52458.x",
+          "title": "Hyperkyphotic posture predicts mortality in older community-dwelling men and women: a prospective study.",
+          "year": 2004,
+          "studyType": "observational",
+          "n": 1353
+        }
+      ]
+    },
+    {
+      "outcome": "Long unbroken sitting: leg artery function and blood clots",
+      "population": "Adults in crossover trials of uninterrupted sitting versus sitting with breaks (pooled in a meta-analysis, and 24 studies in a 2026 review), 12 young men sitting for 3 hours, and 394 adults in a New Zealand case-control study of clots",
+      "effect": "harms",
+      "grade": "low",
+      "whyThisGrade": [
+        "The artery results are from short laboratory trials lasting hours, measuring a stand-in marker (flow-mediated dilation), not heart disease",
+        "The 2026 review found that the size of the effect depended on which artery was measured",
+        "The clot evidence comes from one case-control study, which can be affected by how people remember their sitting",
+        "These studies are about sitting still for long periods, not about sitting up straight or slouching"
+      ],
+      "summary": "Flow-mediated dilation (FMD) measures how well an artery widens when blood flow increases, a sign of healthy artery lining. In 12 young men who sat for 3 hours without moving their legs, FMD in the main thigh artery fell from 4.72% to 2.2%; when they walked for 5 minutes at three points during the 3 hours, it did not fall (4.5% at the start, 6.9% at 3 hours). A 2022 meta-analysis of randomised crossover trials found that breaking up long sitting raised FMD by 1.74% (95% confidence interval 0.55 to 2.93) compared with uninterrupted sitting, and also raised blood flow. A 2026 review of 24 studies found that breaks generally improved blood flow in the legs, but FMD results varied with the artery measured. In a New Zealand case-control study of 197 people with a blood clot in a vein (venous thromboembolism) and 197 without, sitting at work and at the computer for at least 10 hours a day and at least 2 hours at a time was linked with higher odds of a clot (odds ratio 2.8, 1.2 to 6.1), and each extra hour seated with odds of 1.1 (1.0 to 1.2).",
+      "bottomLine": "In short laboratory trials, hours of unbroken sitting reduced how well leg arteries widened, and short walking breaks prevented this. One case-control study linked very long unbroken sitting at work with blood clots. This is about sitting still for long periods, not about slouching.",
+      "label": "Long sitting and leg vessels",
+      "line": "Leg arteries widen less after hours of sitting; breaks prevented it",
+      "studies": [
+        {
+          "pmid": "25137367",
+          "doi": "10.1249/mss.0000000000000479",
+          "title": "Effect of prolonged sitting and breaks in sitting time on endothelial function.",
+          "year": 2015,
+          "studyType": "rct",
+          "n": 12
+        },
+        {
+          "pmid": "35731706",
+          "doi": "10.1080/02640414.2022.2091347",
+          "title": "Impact of prolonged sitting interruption strategies on shear rate, flow-mediated dilation and blood flow in adults: A systematic review and meta-analysis of randomized cross-over trials.",
+          "year": 2022,
+          "studyType": "meta-analysis"
+        },
+        {
+          "pmid": "42761016",
+          "doi": "10.3389/fcvm.2026.1780316",
+          "title": "Effects of breaking up prolonged sitting on vascular endothelial function in adults: a systematic review.",
+          "year": 2026,
+          "studyType": "review"
+        },
+        {
+          "pmid": "21037335",
+          "doi": "10.1258/jrsm.2010.100155",
+          "title": "Prolonged work- and computer-related seated immobility and risk of venous thromboembolism.",
+          "year": 2010,
+          "studyType": "observational",
+          "n": 394
+        }
+      ]
+    },
+    {
+      "outcome": "Falls and death in older adults with a stooped upper back (hyperkyphosis)",
+      "population": "Older adults in US cohorts: 1,353 men and women in Rancho Bernardo, 610 women aged 67 to 93, older men aged 65 or over in the MrOS study, and 51 geriatric outpatients in the Netherlands",
+      "effect": "harms",
+      "grade": "low",
+      "whyThisGrade": [
+        "Observational cohorts: a stooped back may be a sign of other problems, such as spine fractures or poor health, rather than a cause",
+        "Results depended on how the stoop was measured: the blocks method predicted falls and death, the X-ray Cobb angle often did not",
+        "In older women, the link with death was found only in women with spine fractures",
+        "In favour: several large cohorts found links after adjusting for many other factors"
+      ],
+      "summary": "In 1,353 older men and women in Rancho Bernardo, California, those with a stooped upper back (needing one or more 1.7-cm blocks under the head to lie flat with the head level) had a higher death rate over an average of 4.2 years (relative hazard 1.40, 95% confidence interval 1.08 to 1.81, after adjusting), including more deaths from atherosclerosis. In 610 older women followed for 13.5 years, each standard deviation more stoop carried a relative hazard of 1.15 (1.01 to 1.30), but on closer analysis the increase was only in women who had spine fractures (1.58, 1.06 to 2.35). In 2,931 older men in the MrOS study, more blocks went with higher death rates (hazard ratios 1.26 to 1.53), while the X-ray Cobb angle was not linked with death in another group. In the same study, each standard deviation more stoop by the blocks method went with 12% more falls over 3 years (relative risk 1.12, 1.06 to 1.18), but the Cobb angle was not linked with falls. In 51 geriatric outpatients, a more curved upper back was linked with falls in the next year (odds ratio 2.13, 1.10 to 4.51).",
+      "bottomLine": "In older adults, a stooped upper back went with more falls and earlier death in several cohorts. These are links: a stoop can be a sign of spine fractures or poor health, and results depended on how it was measured. It is not known whether reducing a stoop prevents falls or death.",
+      "label": "Stooped back in older age",
+      "line": "Linked with more falls and earlier death in older adults (a link)",
+      "studies": [
+        {
+          "pmid": "15450042",
+          "doi": "10.1111/j.1532-5415.2004.52458.x",
+          "title": "Hyperkyphotic posture predicts mortality in older community-dwelling men and women: a prospective study.",
+          "year": 2004,
+          "studyType": "observational",
+          "n": 1353
+        },
+        {
+          "pmid": "19451575",
+          "doi": "10.7326/0003-4819-150-10-200905190-00005",
+          "title": "Hyperkyphosis predicts mortality independent of vertebral osteoporosis in older women.",
+          "year": 2009,
+          "studyType": "observational",
+          "n": 610
+        },
+        {
+          "pmid": "36307923",
+          "doi": "10.1111/jgs.18100",
+          "title": "Hyperkyphosis and mortality risk in older men: The osteoporotic fractures in men study.",
+          "year": 2023,
+          "studyType": "observational",
+          "n": 2931
+        },
+        {
+          "pmid": "32040599",
+          "doi": "10.1007/s00198-019-05155-8",
+          "title": "Kyphosis and 3-year fall risk in community-dwelling older men.",
+          "year": 2020,
+          "studyType": "observational"
+        },
+        {
+          "pmid": "25888399",
+          "doi": "10.1186/s12877-015-0018-z",
+          "title": "Associations between vertebral fractures, increased thoracic kyphosis, a flexed posture and falls in older adults: a prospective cohort study.",
+          "year": 2015,
+          "studyType": "observational",
+          "n": 51
+        }
+      ]
+    },
+    {
+      "outcome": "Breathing and lung function",
+      "population": "193 women and 82 men in the Framingham Study followed for 16 years, and 15 healthy young men tested in two head positions",
+      "effect": "harms",
+      "grade": "very low",
+      "whyThisGrade": [
+        "One small observational cohort, with a link in women but not in men",
+        "The forward head study was 15 men tested once in a posture held on purpose",
+        "No trial has shown that changing posture improves lung function in healthy people"
+      ],
+      "summary": "In the Framingham Study, older women with a more curved upper back on X-ray lost more lung function over 16 years: the average fall in FEV1 (the air breathed out in one second) was 162, 245 and 261 mL across increasing thirds of curve angle. In men there was no such trend (372, 297 and 257 mL), possibly because there were only 82 men. In 15 healthy young men, breathing with the head pushed forward gave lower forced vital capacity, FEV1 and peak flow than breathing with the head in a neutral position, and the lower chest moved less.",
+      "bottomLine": "In one small long-term study, older women with a more curved upper back lost more lung function; men did not. In a lab test of 15 men, pushing the head forward lowered breathing measures at that moment. Whether everyday posture affects long-term lung health is not known.",
+      "label": "Breathing and lungs",
+      "line": "Lower breathing measures with a forward head or curved back in small studies",
+      "studies": [
+        {
+          "pmid": "27341855",
+          "doi": "10.1093/gerona/glw124",
+          "title": "Severity of Kyphosis and Decline in Lung Function: The Framingham Study.",
+          "year": 2017,
+          "studyType": "observational"
+        },
+        {
+          "pmid": "30774207",
+          "doi": "10.1589/jpts.31.63",
+          "title": "Effect of forward head posture on thoracic shape and respiratory function.",
+          "year": 2019,
+          "studyType": "observational",
+          "n": 15
+        }
+      ]
+    },
+    {
+      "outcome": "Mood, confidence and hormones (power posing)",
+      "population": "Adults in 73 experiments that asked people to take expansive (open, upright) or contractive (slumped, closed) postures, and 92 young adults in a 2024 replication trial",
+      "effect": "mixed",
+      "grade": "low",
+      "whyThisGrade": [
+        "Many short laboratory experiments; feelings were mostly self-reported right after a pose held for a short time",
+        "The meta-analysis found almost no effect of open poses compared with a neutral posture",
+        "The original hormone results (testosterone and feelings of power) were not repeated in a randomised replication"
+      ],
+      "summary": "A 2022 meta-analysis of 73 experiments found clear differences in feelings and behaviour between open (expansive) and slumped (contractive) postures. But the difference came from slumping: compared with a neutral posture, slumped postures changed responses (Hedges' g 0.45), while open postures made almost no difference (0.06). The authors concluded that it is the absence of a slumped posture, rather than a power pose, that changes how people feel and act. In a 2024 randomised trial of 92 young adults, power posing did not repeat the original findings on testosterone or feelings of power; results on cortisol and risk-taking were partly in line with the original study.",
+      "bottomLine": "Slumped postures in the lab went with slightly worse mood and behaviour than neutral posture, but standing in a power pose added almost nothing over neutral, and a replication found no effect on testosterone or feelings of power.",
+      "label": "Mood and power poses",
+      "line": "Slumping worsened mood a little in the lab; power poses added little",
+      "studies": [
+        {
+          "pmid": "32569503",
+          "doi": "10.1177/1745691620919358",
+          "title": "Expansive and Contractive Postures and Movement: A Systematic Review and Meta-Analysis of the Effect of Motor Displays on Affective and Behavioral Responses.",
+          "year": 2022,
+          "studyType": "meta-analysis"
+        },
+        {
+          "pmid": "39633430",
+          "doi": "10.1186/s40359-024-02194-7",
+          "title": "The effects of power posing on neuroendocrine levels and risk-taking.",
+          "year": 2024,
+          "studyType": "rct",
+          "n": 92
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "bars",
+      "title": "What predicted neck pain a year later",
+      "caption": "Odds ratios with 95% confidence intervals from a 12-month study of 457 Brazilian adults without neck pain at the start. Above 1 means higher odds of neck pain. For neck bending while texting, the ratio is per degree of bending; an interval that crosses 1 could be chance. Bending the neck while texting did not predict neck pain; poor sleep and too little physical activity did.",
+      "scale": "ratio",
+      "reference": {
+        "value": 1,
+        "label": "No difference"
+      },
+      "items": [
+        {
+          "label": "Neck bent while texting, standing (per degree)",
+          "value": 1,
+          "low": 0.97,
+          "high": 1.04
+        },
+        {
+          "label": "Neck bent while texting, sitting (per degree)",
+          "value": 1.01,
+          "low": 0.98,
+          "high": 1.04
+        },
+        {
+          "label": "Low sleep quality",
+          "value": 1.76,
+          "low": 1.17,
+          "high": 2.63
+        },
+        {
+          "label": "Too little physical activity",
+          "value": 2.41,
+          "low": 1.03,
+          "high": 5.65
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "40845624",
+          "doi": "10.1016/j.bjpt.2025.101258",
+          "title": "Cervical flexion posture during smartphone use was not a risk factor for neck pain, but low sleep quality and insufficient levels of physical activity were. A longitudinal investigation.",
+          "year": 2025,
+          "studyType": "observational",
+          "n": 457
+        }
+      ]
+    },
+    {
+      "kind": "bars",
+      "title": "A stooped upper back, falls and death in older adults",
+      "caption": "Ratios with 95% confidence intervals from four cohorts of older adults. Above 1 means more deaths or falls in people with more stoop. These are links from observational studies: a stoop can be a sign of spine fractures or poor health. In two of the studies, the X-ray Cobb angle was not linked with death or falls, so the result depends on how stoop is measured.",
+      "scale": "ratio",
+      "reference": {
+        "value": 1,
+        "label": "No difference"
+      },
+      "items": [
+        {
+          "label": "Death, stooped versus not (men and women)",
+          "value": 1.4,
+          "low": 1.08,
+          "high": 1.81,
+          "note": "1,353 adults, Rancho Bernardo, average 4.2 years (2004)"
+        },
+        {
+          "label": "Death, per standard deviation more stoop (women)",
+          "value": 1.15,
+          "low": 1.01,
+          "high": 1.3,
+          "note": "610 women aged 67 to 93, 13.5 years (2009)"
+        },
+        {
+          "label": "Death, per standard deviation more stoop (women with spine fractures)",
+          "value": 1.58,
+          "low": 1.06,
+          "high": 2.35,
+          "note": "Same study; no link in women without fractures (2009)"
+        },
+        {
+          "label": "Falls, per standard deviation more stoop (men)",
+          "value": 1.12,
+          "low": 1.06,
+          "high": 1.18,
+          "note": "MrOS men, blocks method, 3 years (2020)"
+        },
+        {
+          "label": "Falls within a year, more curved upper back",
+          "value": 2.13,
+          "low": 1.1,
+          "high": 4.51,
+          "note": "51 geriatric outpatients, Netherlands (2015)"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "15450042",
+          "doi": "10.1111/j.1532-5415.2004.52458.x",
+          "title": "Hyperkyphotic posture predicts mortality in older community-dwelling men and women: a prospective study.",
+          "year": 2004,
+          "studyType": "observational",
+          "n": 1353
+        },
+        {
+          "pmid": "19451575",
+          "doi": "10.7326/0003-4819-150-10-200905190-00005",
+          "title": "Hyperkyphosis predicts mortality independent of vertebral osteoporosis in older women.",
+          "year": 2009,
+          "studyType": "observational",
+          "n": 610
+        },
+        {
+          "pmid": "32040599",
+          "doi": "10.1007/s00198-019-05155-8",
+          "title": "Kyphosis and 3-year fall risk in community-dwelling older men.",
+          "year": 2020,
+          "studyType": "observational"
+        },
+        {
+          "pmid": "25888399",
+          "doi": "10.1186/s12877-015-0018-z",
+          "title": "Associations between vertebral fractures, increased thoracic kyphosis, a flexed posture and falls in older adults: a prospective cohort study.",
+          "year": 2015,
+          "studyType": "observational",
+          "n": 51
+        }
+      ]
+    },
+    {
+      "kind": "bars",
+      "title": "Thigh artery widening during 3 hours of sitting",
+      "caption": "Flow-mediated dilation (how much the main thigh artery widened when blood flow increased) in 12 young men, at the start and after 3 hours of sitting, on two separate days. Higher means healthier artery lining. On one day they sat without moving their legs; on the other they walked for 5 minutes three times. One small laboratory trial measuring a stand-in marker, not heart disease.",
+      "scale": "linear",
+      "unit": "% widening",
+      "items": [
+        {
+          "label": "Unbroken sitting: at the start",
+          "value": 4.72
+        },
+        {
+          "label": "Unbroken sitting: after 3 hours",
+          "value": 2.2
+        },
+        {
+          "label": "Sitting with walking breaks: at the start",
+          "value": 4.5
+        },
+        {
+          "label": "Sitting with walking breaks: after 3 hours",
+          "value": 6.9
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "25137367",
+          "doi": "10.1249/mss.0000000000000479",
+          "title": "Effect of prolonged sitting and breaks in sitting time on endothelial function.",
+          "year": 2015,
+          "studyType": "rct",
+          "n": 12
+        }
+      ]
+    }
+  ],
+  "whoShouldBeCareful": [
+    {
+      "with": "Sudden signs of a stroke",
+      "note": "Sudden loss of balance, sudden trouble seeing, a drooping face, weakness in an arm or leg, or slurred or confused speech can be signs of a stroke (the BE-FAST signs: balance, eyes, face, arm, speech, time). Call emergency services straight away; don't wait to see if it passes, and don't put it down to posture."
+    },
+    {
+      "with": "New neck pain or headache with other warning signs, especially after a neck injury, sudden twist or neck manipulation",
+      "note": "A tear in a neck artery (cervical artery dissection) is rare but can cause stroke. In a study of 126 people with one, neck pain and a drooping eyelid with a small pupil on one side were common first signs. Pain like this, especially together with dizziness, vision changes or any stroke sign, needs emergency help, not posture exercises or neck manipulation."
+    },
+    {
+      "with": "Dizziness, blurred or double vision or fainting when turning the head",
+      "note": "Rarely, turning the head can squeeze a vertebral artery, usually because of a bone spur or another structural change. Symptoms that come with turning the head are a reason to talk to a doctor before trying neck exercises or stretches."
+    },
+    {
+      "with": "Older adults with a stoop that appears or worsens quickly, or with sudden back pain",
+      "note": "A stooped upper back can come from spine fractures caused by osteoporosis (thin bones), which raise the risk of further fractures. Talk to a doctor about the cause before starting a new exercise programme."
+    },
+    {
+      "with": "Pain, swelling or warmth in one leg, or sudden breathlessness or chest pain, after long periods of sitting",
+      "note": "These can be signs of a blood clot in a leg vein or the lungs and need urgent medical help. People who have had a clot before, or who take blood thinners, can talk to their doctor about long sitting at work and when travelling.",
+      "safetyId": "anticoagulant"
+    },
+    {
+      "with": "Neck or back pain with numbness, weakness, loss of bladder or bowel control, fever or unexplained weight loss",
+      "note": "Pain with these signs is not explained by posture and needs a doctor's assessment soon."
+    }
+  ],
+  "cautions": [
+    "Studies of posture and pain mostly measure both at one moment, so they can't show that posture caused the pain. Pain can also change how people sit and stand.",
+    "A 2025 review of 10 studies of orthotic devices (braces and similar) for forward head posture found better posture measurements, but noted problems with comfort and usability and called for studies of long-term effects. Whether braces ease pain was not shown.",
+    "Neck manipulation has been linked with neck artery tears in some studies: in one study of 126 people with a tear, tears in both vertebral arteries were linked with recent chiropractic manipulation. This is a retrospective study and cannot show the size of the risk.",
+    "Sit-stand desks reduced sitting time, but most trials lasted under a year, and standing for long periods has its own reported links with discomfort.",
+    "Exercise trials for posture were small and short, used many different programmes and mostly did not follow people for long."
+  ],
+  "unknowns": [
+    "Whether there is a best posture at all. Studies have not agreed on one, and some found upright sitting was not better than slumped sitting for later neck pain.",
+    "Whether changing posture prevents neck or back pain in people who don't have pain now. Trials mostly treated people who already had pain.",
+    "Whether everyday head and neck posture affects the neck arteries over years. The flow studies are small and measured one moment, and no study has followed people to see if posture is linked with carotid narrowing or stroke.",
+    "Whether reducing a stooped upper back in older age prevents falls or adds years. Trials changed the curve by a few degrees but did not measure falls or deaths.",
+    "Whether head posture is linked with jaw problems (temporomandibular disorders). Reviews found the link controversial and unclear, with few good studies.",
+    "Whether posture affects reflux, digestion, pelvic floor problems or how attractive people look to others. We found few or no good human studies on these everyday claims.",
+    "Whether posture wearables and apps that remind people to sit up change pain or health. We found no trials that measured health outcomes."
+  ],
+  "sources": [
+    {
+      "pmid": "31451200",
+      "doi": "10.1016/j.jbiomech.2019.08.006",
+      "title": "No consensus on causality of spine postures or physical exposure and low back pain: A systematic review of systematic reviews.",
+      "year": 2020,
+      "studyType": "review"
+    },
+    {
+      "pmid": "31773477",
+      "doi": "10.1007/s12178-019-09594-y",
+      "title": "The Relationship Between Forward Head Posture and Neck Pain: a Systematic Review and Meta-Analysis.",
+      "year": 2019,
+      "studyType": "meta-analysis"
+    },
+    {
+      "pmid": "36825268",
+      "doi": "10.1007/s43465-023-00820-x",
+      "title": "Is Neck Pain Related to Sagittal Head and Neck Posture?: A Systematic Review and Meta-analysis.",
+      "year": 2023,
+      "studyType": "meta-analysis"
+    },
+    {
+      "pmid": "40845624",
+      "doi": "10.1016/j.bjpt.2025.101258",
+      "title": "Cervical flexion posture during smartphone use was not a risk factor for neck pain, but low sleep quality and insufficient levels of physical activity were. A longitudinal investigation.",
+      "year": 2025,
+      "studyType": "observational",
+      "n": 457
+    },
+    {
+      "pmid": "33444448",
+      "doi": "10.1093/ptj/pzab007",
+      "title": "Is Neck Posture Subgroup in Late Adolescence a Risk Factor for Persistent Neck Pain in Young Adults? A Prospective Study.",
+      "year": 2021,
+      "studyType": "observational",
+      "n": 686
+    },
+    {
+      "pmid": "42445930",
+      "doi": "10.2147/jpr.s614524",
+      "title": "Therapeutic Exercise for Forward Head Posture in Neck Pain Patients: A Systematic Review and Meta-Analysis.",
+      "year": 2026,
+      "studyType": "meta-analysis",
+      "n": 550
+    },
+    {
+      "pmid": "28689306",
+      "doi": "10.1007/s00198-017-4109-x",
+      "title": "Targeted spine strengthening exercise and posture training program to reduce hyperkyphosis in older adults: results from the study of hyperkyphosis, exercise, and function (SHEAF) randomized controlled trial.",
+      "year": 2017,
+      "studyType": "rct",
+      "n": 99
+    },
+    {
+      "pmid": "30556590",
+      "doi": "10.1002/14651858.cd010912.pub5",
+      "title": "Workplace interventions for reducing sitting at work.",
+      "year": 2018,
+      "studyType": "meta-analysis",
+      "n": 3397
+    },
+    {
+      "pmid": "40364066",
+      "doi": "10.3390/jcm14093034",
+      "title": "Efficacy of Ergonomic Interventions on Work-Related Musculoskeletal Pain: A Systematic Review and Meta-Analysis.",
+      "year": 2025,
+      "studyType": "meta-analysis",
+      "n": 4086
+    },
+    {
+      "pmid": "26876295",
+      "doi": "10.12659/msm.897500",
+      "title": "Decreased Vertebral Artery Hemodynamics in Patients with Loss of Cervical Lordosis.",
+      "year": 2016,
+      "studyType": "observational",
+      "n": 60
+    },
+    {
+      "pmid": "32353319",
+      "doi": "10.1016/s2214-109x(20)30117-0",
+      "title": "Global and regional prevalence, burden, and risk factors for carotid atherosclerosis: a systematic review, meta-analysis, and modelling study.",
+      "year": 2020,
+      "studyType": "meta-analysis"
+    },
+    {
+      "pmid": "40866078",
+      "doi": "10.1136/svn-2025-004186",
+      "title": "Risk factors for cervical artery dissection: a systematic review with meta-analysis.",
+      "year": 2026,
+      "studyType": "meta-analysis"
+    },
+    {
+      "pmid": "35731706",
+      "doi": "10.1080/02640414.2022.2091347",
+      "title": "Impact of prolonged sitting interruption strategies on shear rate, flow-mediated dilation and blood flow in adults: A systematic review and meta-analysis of randomized cross-over trials.",
+      "year": 2022,
+      "studyType": "meta-analysis"
+    },
+    {
+      "pmid": "21037335",
+      "doi": "10.1258/jrsm.2010.100155",
+      "title": "Prolonged work- and computer-related seated immobility and risk of venous thromboembolism.",
+      "year": 2010,
+      "studyType": "observational",
+      "n": 394
+    },
+    {
+      "pmid": "15450042",
+      "doi": "10.1111/j.1532-5415.2004.52458.x",
+      "title": "Hyperkyphotic posture predicts mortality in older community-dwelling men and women: a prospective study.",
+      "year": 2004,
+      "studyType": "observational",
+      "n": 1353
+    },
+    {
+      "pmid": "36307923",
+      "doi": "10.1111/jgs.18100",
+      "title": "Hyperkyphosis and mortality risk in older men: The osteoporotic fractures in men study.",
+      "year": 2023,
+      "studyType": "observational",
+      "n": 2931
+    },
+    {
+      "pmid": "32569503",
+      "doi": "10.1177/1745691620919358",
+      "title": "Expansive and Contractive Postures and Movement: A Systematic Review and Meta-Analysis of the Effect of Motor Displays on Affective and Behavioral Responses.",
+      "year": 2022,
+      "studyType": "meta-analysis"
+    },
+    {
+      "pmid": "40757005",
+      "doi": "10.1177/20556683251362878",
+      "title": "Effectiveness of orthotic devices in the treatment of forward head posture: A systematic review.",
+      "year": 2025,
+      "studyType": "review",
+      "n": 450
+    },
+    {
+      "pmid": "14586598",
+      "doi": "10.1007/s00415-003-0174-5",
+      "title": "Cervical artery dissection--clinical features, risk factors, therapy and outcome in 126 patients.",
+      "year": 2003,
+      "studyType": "observational",
+      "n": 126
+    },
+    {
+      "pmid": "35153975",
+      "doi": "10.3389/fneur.2021.765069",
+      "title": "A Systematic Review and Meta-Analysis Comparing FAST and BEFAST in Acute Stroke Patients.",
+      "year": 2021,
+      "studyType": "meta-analysis",
+      "n": 6151
+    },
+    {
+      "pmid": "24118029",
+      "doi": "10.1111/joor.12104",
+      "title": "Is there relationship between temporomandibular disorders and head and cervical posture? A systematic review.",
+      "year": 2013,
+      "studyType": "review"
+    },
+    {
+      "pmid": "37048735",
+      "doi": "10.3390/jcm12072652",
+      "title": "Correlation between Temporomandibular Disorders (TMD) and Posture Evaluated trough the Diagnostic Criteria for Temporomandibular Disorders (DC/TMD): A Systematic Review with Meta-Analysis.",
+      "year": 2023,
+      "studyType": "meta-analysis"
+    }
+  ]
+}
