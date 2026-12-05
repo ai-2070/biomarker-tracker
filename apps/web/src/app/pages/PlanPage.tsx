@@ -3,9 +3,10 @@ import { addDays, todayIso } from "@bt/shared/core/dates";
 import { dailyReference, mealNote } from "@bt/shared/core/meals";
 import { interactionsFor } from "@bt/shared/core/nutrients";
 import { ageAt } from "@bt/shared/core/phenoageDraws";
-import { itemsByTime, MAX_ITEMS, nutrientFor, type Plan, type PlanItem, type PlanTime, pairWarnings, planToFile } from "@bt/shared/core/plans";
+import { itemsByTime, linkedResults, MAX_ITEMS, nutrientFor, type Plan, type PlanItem, type PlanTime, pairWarnings, planToFile } from "@bt/shared/core/plans";
 import { type ProtocolCategory, safetyLabels, safetyNotes, validateProtocol } from "@bt/shared/core/protocols";
-import type { SafetyId } from "@bt/shared/core/types";
+import { flagMeasurement, isOutOfRange } from "@bt/shared/core/trends";
+import type { Measurement, SafetyId } from "@bt/shared/core/types";
 import { formatValue } from "@bt/shared/core/units";
 import { wholeFoodFor } from "@bt/shared/core/wholeFoods";
 import { type FormEvent, useState } from "react";
@@ -17,9 +18,9 @@ import { TIME_LABEL, WhenFields, type WhenValue, whenExtras, whenFields, whenOf 
 import { SafetyNotices } from "../components/SafetyNotices";
 import { SimpleSelect } from "../components/UnitSelect";
 import { Button, Card, cx, errorStyles, eyebrowStyles, helpStyles, inputStyles, labelStyles, Notice } from "../components/ui";
-import { CATEGORY_LABEL, formatDate } from "../format";
-import { useMeals, usePlans, useProfile, useProtocols } from "../hooks";
-import { NUTRIENTS, WHOLE_FOODS } from "../knowledge";
+import { CATEGORY_LABEL, displayUnitFor, formatDate, showMeasurement, valueUnit } from "../format";
+import { useDisplayUnits, useMeals, usePlans, useProfile, useProtocols, useResults } from "../hooks";
+import { BIOMARKER_MAP, NUTRIENTS, shortName, WHOLE_FOODS } from "../knowledge";
 import { href } from "../router";
 import { NotFound } from "./NotFound";
 
@@ -169,6 +170,7 @@ export function PlanPage({ id }: { id: string }) {
         </Card>
 
         <div className="flex flex-col gap-5 lg:col-start-2 lg:row-start-2">
+          <LinkedResults plan={plan} />
           <Share plan={plan} />
 
           <p className="text-sm text-ink-2">
@@ -557,5 +559,61 @@ function Share({ plan }: { plan: Plan }) {
       />
       <span className="text-sm text-ink-2">The file has the items and amounts only, none of your results or details.</span>
     </div>
+  );
+}
+
+/**
+ * Each vitamin or mineral item linked to its own blood test, with the person's latest result and, while
+ * the protocol runs, the last result before it started and the latest since. Never a verdict: one result
+ * on each side can't show a change, so it points to Habits, which compares them with normal variation.
+ */
+function LinkedResults({ plan }: { plan: Plan }) {
+  const all = useResults();
+  const profile = useProfile();
+  const units = useDisplayUnits();
+  if (!all) return null;
+  const rows = linkedResults(plan, NUTRIENTS, all);
+  if (rows.length === 0) return null;
+  const value = (id: string, m: Measurement) => {
+    const def = BIOMARKER_MAP.get(id)!;
+    const unit = displayUnitFor(def, units[id]);
+    const flag = flagMeasurement(def, m, profile);
+    return `${showMeasurement(def, m, unit)} ${valueUnit(def, unit)}${isOutOfRange(flag) ? ` (${flag.replace("critical-", "very ")})` : ""}, ${formatDate(m.date)}`;
+  };
+  return (
+    <Card className="flex flex-col gap-3">
+      <h2 className="font-serif text-2xl font-normal">Linked to your results</h2>
+      <ul className="flex flex-col divide-y divide-line">
+        {rows.map((r) => {
+          const def = BIOMARKER_MAP.get(r.markerId)!;
+          return (
+            <li key={r.markerId} className="flex flex-col gap-0.5 py-2 text-sm">
+              <span>
+                <span className="font-medium">{r.item.label}</span> →{" "}
+                <a href={href({ name: "marker", id: r.markerId })} className="text-ink underline underline-offset-2">
+                  {shortName(def)}
+                </a>
+              </span>
+              {!r.latest ? (
+                <span className="text-ink-2">No results yet.</span>
+              ) : plan.active ? (
+                <span className="text-ink-2 tabular-nums">
+                  {r.before ? `Before the start: ${value(r.markerId, r.before)}` : "No result from before the start"}
+                  {" · "}
+                  {r.since ? `Since: ${value(r.markerId, r.since)}` : "none since yet"}
+                </span>
+              ) : (
+                <span className="text-ink-2 tabular-nums">Latest: {value(r.markerId, r.latest)}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="text-xs text-ink-2">
+        {plan.active
+          ? "One result on each side can't show a change, and the whole routine changed at once. Watch the result in Habits to compare it with the test's normal variation."
+          : "Taking a result before you start gives you something to compare with later."}
+      </p>
+    </Card>
   );
 }

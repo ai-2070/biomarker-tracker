@@ -1,3 +1,11 @@
+import modulesFiles from "virtual:knowledge/biomarkers";
+import evidenceModulesFiles from "virtual:knowledge/evidence";
+import fitnessModulesFiles from "virtual:knowledge/fitness";
+import comparisonModulesFiles from "virtual:knowledge/food-comparison";
+import groupModulesFiles from "virtual:knowledge/groups";
+import lifestyleModulesFiles from "virtual:knowledge/lifestyle";
+import nutrientModulesFiles from "virtual:knowledge/nutrients";
+import wholeFoodModulesFiles from "virtual:knowledge/wholefoods";
 import { type ClockFile, validateClockFile } from "@bt/shared/core/clocks";
 import { validateEvidenceClaim } from "@bt/shared/core/evidence";
 import { type FitnessTestDef, validateFitnessTest } from "@bt/shared/core/fitnessTests";
@@ -14,8 +22,9 @@ import foodTable from "../../../../knowledge/foods/cofid-foods.json";
 import pretestFile from "../../../../knowledge/pretest/notes.json";
 import { lowerFirst } from "./format";
 
-// Bundled at build time; nothing is fetched at runtime.
-const modules = import.meta.glob<unknown>("../../../../knowledge/biomarkers/*.json", { eager: true, import: "default" });
+// Bundled at build time; nothing is fetched at runtime. One module per folder (apps/web/knowledgeFolders.ts):
+// in dev, an address per file let tracker blockers block files by name.
+const modules: Record<string, unknown> = modulesFiles;
 
 function load(): BiomarkerDef[] {
   const out: BiomarkerDef[] = [];
@@ -51,7 +60,7 @@ const GROUP_ORDER = [
   "sex_hormones",
   "bone_minerals",
 ];
-const groupModules = import.meta.glob<unknown>("../../../../knowledge/groups/*.json", { eager: true, import: "default" });
+const groupModules: Record<string, unknown> = groupModulesFiles;
 const MARKER_IDS = new Set(BIOMARKERS.map((d) => d.id));
 export const MARKER_GROUPS: readonly MarkerGroupDef[] = Object.entries(groupModules)
   .filter(([path, json]) => {
@@ -91,7 +100,7 @@ export function shortName(def: BiomarkerDef): string {
 
 // Evidence claims and food composition data (bundled, nothing fetched)
 
-const evidenceModules = import.meta.glob<unknown>("../../../../knowledge/evidence/*.json", { eager: true, import: "default" });
+const evidenceModules: Record<string, unknown> = evidenceModulesFiles;
 
 function loadEvidence(): EvidenceClaim[] {
   const out: EvidenceClaim[] = [];
@@ -110,7 +119,7 @@ export const EVIDENCE: readonly EvidenceClaim[] = loadEvidence();
 export const FOODS: FoodTable = foodTable as FoodTable;
 
 // Vitamins and minerals (Supplementation): research-based, bundled like the markers.
-const nutrientModules = import.meta.glob<unknown>("../../../../knowledge/nutrients/*.json", { eager: true, import: "default" });
+const nutrientModules: Record<string, unknown> = nutrientModulesFiles;
 
 function loadNutrients(): NutrientDef[] {
   const out: NutrientDef[] = [];
@@ -128,7 +137,7 @@ function loadNutrients(): NutrientDef[] {
 export const NUTRIENTS: readonly NutrientDef[] = loadNutrients();
 
 // Lifestyle (walking, sauna, red light, sleep, cold water…): research-based, with visuals from the studies.
-const lifestyleModules = import.meta.glob<unknown>("../../../../knowledge/lifestyle/*.json", { eager: true, import: "default" });
+const lifestyleModules: Record<string, unknown> = lifestyleModulesFiles;
 export const LIFESTYLE: readonly LifestyleDef[] = Object.entries(lifestyleModules)
   .filter(([path, json]) => {
     const errors = validateLifestyleDef(json);
@@ -140,7 +149,7 @@ export const LIFESTYLE: readonly LifestyleDef[] = Object.entries(lifestyleModule
 export const LIFESTYLE_MAP: ReadonlyMap<string, LifestyleDef> = new Map(LIFESTYLE.map((l) => [l.id, l]));
 
 // Whole foods (olive oil, blueberries, ginger…): research on eating the food itself.
-const wholeFoodModules = import.meta.glob<unknown>("../../../../knowledge/wholefoods/*.json", { eager: true, import: "default" });
+const wholeFoodModules: Record<string, unknown> = wholeFoodModulesFiles;
 export const WHOLE_FOODS: readonly WholeFoodDef[] = Object.entries(wholeFoodModules)
   .filter(([path, json]) => {
     const errors = validateWholeFoodDef(json);
@@ -153,7 +162,7 @@ export const WHOLE_FOOD_MAP: ReadonlyMap<string, WholeFoodDef> = new Map(WHOLE_F
 export const NUTRIENT_MAP: ReadonlyMap<string, NutrientDef> = new Map(NUTRIENTS.map((n) => [n.id, n]));
 
 // Fitness tests with norms for age and sex (Body page, Biological age page), one file per test.
-const fitnessModules = import.meta.glob<unknown>("../../../../knowledge/fitness/*.json", { eager: true, import: "default" });
+const fitnessModules: Record<string, unknown> = fitnessModulesFiles;
 export const FITNESS: readonly FitnessTestDef[] = Object.entries(fitnessModules).flatMap(([path, json]) => {
   const errors = validateFitnessTest(json);
   if (errors.length) {
@@ -165,7 +174,7 @@ export const FITNESS: readonly FitnessTestDef[] = Object.entries(fitnessModules)
 export const FITNESS_MAP: ReadonlyMap<string, FitnessTestDef> = new Map(FITNESS.map((t) => [t.id, t]));
 
 // Animal foods, fruit and plants compared (Meals page), one file per topic.
-const comparisonModules = import.meta.glob<unknown>("../../../../knowledge/food-comparison/*.json", { eager: true, import: "default" });
+const comparisonModules: Record<string, unknown> = comparisonModulesFiles;
 
 export const FOOD_COMPARISON: readonly ComparisonTopicFile[] = Object.entries(comparisonModules)
   .flatMap(([path, json]) => {

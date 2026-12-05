@@ -3,6 +3,7 @@ import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
+import { knowledgeFolders } from "./knowledgeFolders";
 
 // The app version lives in the repository's root package.json (shared with the desktop app).
 const pkg = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "../../package.json"), "utf8")) as { version: string };
@@ -47,7 +48,7 @@ function contentSecurityPolicy(): Plugin {
 export default defineConfig({
   // Relative base so the static build works from any GitHub Pages path.
   base: "./",
-  plugins: [react(), tailwindcss(), contentSecurityPolicy()],
+  plugins: [react(), tailwindcss(), contentSecurityPolicy(), knowledgeFolders(path.resolve(import.meta.dirname, "../.."))],
   // Shown on Settings → About.
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   // In dev, the page talks to the local server (apps/server, started with it by `bun dev`) through Vite.

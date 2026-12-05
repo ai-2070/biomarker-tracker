@@ -1,12 +1,13 @@
 import fs from "node:fs";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
+import { knowledgeFolders } from "./apps/web/knowledgeFolders";
 
 // Tests stay in tests/ at the repository root and cover every workspace package.
 const pkg = JSON.parse(fs.readFileSync("package.json", "utf8")) as { version: string };
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), knowledgeFolders(import.meta.dirname)],
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   test: {
     projects: [

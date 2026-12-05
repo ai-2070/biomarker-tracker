@@ -5,6 +5,7 @@ import { phenoAgePace } from "@bt/shared/core/agePace";
 import { phenoAgeChange } from "@bt/shared/core/ageParts";
 import { proposalIssue } from "@bt/shared/core/assistantProposal";
 import { parseBackup } from "@bt/shared/core/backup";
+import { betweenTests, testTogether } from "@bt/shared/core/betweenTests";
 import { bodySummary } from "@bt/shared/core/bodySummary";
 import { applyChanges, BRAIN_PROFILE_FIELDS, parseChangeRequest } from "@bt/shared/core/brainChanges";
 import { activeOn, adherence, type CheckIn, checkInsError, dayPlan, recentDays, watchAdherence } from "@bt/shared/core/checkIns";
@@ -722,10 +723,39 @@ export function testSummaryFor(s: HealthSnapshot, date?: string) {
         ? { sources: c.sources.map((x) => ({ id: x.pmid ? `PMID:${x.pmid}` : `DOI:${x.doi}`, title: x.title, year: x.year, type: x.studyType })) }
         : {}),
     })),
+    sinceTheTestBefore: sinceBefore(s, t.dates, t.date),
+    readTogetherNextTime: testTogether({ date: t.date, measurements: withCalculated(s), groups: knowledge().groups, defs, profile: s.profile }).map((x) => ({
+      outsideRange: x.markers.map((id) => defs.get(id)?.name ?? id),
+      group: x.group.name,
+      notInThisTest: x.missing.map((id) => defs.get(id)?.name ?? id),
+      doctorsAlsoUse: x.otherTests,
+    })),
     questionsForTheDoctor: t.questions,
     limits: t.limits,
     howToUse:
-      "Explain these facts in plain language. You may say which results are usually read together and what they measure, but never say what the person has, what is causing their results, or what to take; never change the app's flags or numbers. End with the questions for the doctor.",
+      "sinceTheTestBefore lists what else changed in the same period (habits, sleep, activity, body, lab, fasting): say they changed at the same time, never that they caused a result. readTogetherNextTime names markers usually read with an out-of-range result that this test didn't include: mention them as something a doctor may add, never as an instruction to test. Explain these facts in plain language. You may say which results are usually read together and what they measure, but never say what the person has, what is causing their results, or what to take; never change the app's flags or numbers. End with the questions for the doctor.",
+  };
+}
+
+/** What else changed between the test before and this one, for Brain (the same as the test summary page). */
+function sinceBefore(s: HealthSnapshot, dates: readonly string[], date: string) {
+  const from = dates[dates.indexOf(date) + 1];
+  if (!from) return null;
+  const { defs } = knowledge();
+  const b = betweenTests({ from, to: date, measurements: s.measurements, protocols: s.protocols, isBlood: (id) => defs.get(id)?.category !== "Body" });
+  const unit = (id: string) => defs.get(id)?.canonicalUnit ?? "";
+  return {
+    from,
+    ...(b.labs ? { differentLab: { before: b.labs[0], thisTest: b.labs[1] } } : {}),
+    fastingRecordedDifferently: b.fasting.map((x) => ({ marker: defs.get(x.id)?.name ?? x.id, before: x.before ?? null, thisTest: x.after ?? null })),
+    habitsStarted: b.started.map((p) => ({ habit: p.label, on: p.start })),
+    habitsStopped: b.stopped.map((p) => ({ habit: p.label, on: p.end })),
+    bodyIn30DaysBeforeEachTest: b.body.map((x) => ({
+      measurement: defs.get(x.id)?.name ?? x.id,
+      kind: x.kind,
+      before: `${r(x.before)} ${unit(x.id)}`,
+      thisTest: `${r(x.after)} ${unit(x.id)}`,
+    })),
   };
 }
 

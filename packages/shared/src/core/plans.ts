@@ -1,7 +1,8 @@
 import { isIsoDate } from "./dates";
-import type { NutrientDef } from "./nutrients";
+import { directStatusMarker, type NutrientDef } from "./nutrients";
 import { MAX_LABEL } from "./protocols";
-import type { ProtocolEntry } from "./types";
+import { sortByDate } from "./trends";
+import type { Measurement, ProtocolEntry } from "./types";
 
 /**
  * Protocols: a named set of things a person does together (a supplement stack, a diet, exercise,
@@ -304,4 +305,44 @@ export function planFromProposal(input: unknown, newId: () => string, now: strin
   };
   const errs = validatePlan(plan);
   return errs.length ? { ok: false, error: `The protocol isn't valid: ${errs[0]}.` } : { ok: true, plan: plan as Plan };
+}
+
+export interface LinkedResult {
+  item: PlanItem;
+  nutrient: NutrientDef;
+  /** The nutrient's own test (ferritin for iron, serum vitamin D). */
+  markerId: string;
+  latest?: Measurement;
+  /** When the protocol is running: the last result before it started, and the latest since. */
+  before?: Measurement;
+  since?: Measurement;
+}
+
+/**
+ * A protocol's items linked to the person's results (the user's request, 2026-12-05): each vitamin or
+ * mineral item to its own blood test ("Vitamin D3" → vitamin D), with the latest result and, while the
+ * protocol runs, the last result before it started and the latest since. One result on each side can't
+ * show a change; Habits compares them with the test's normal variation.
+ */
+export function linkedResults(plan: Pick<Plan, "items" | "active">, nutrients: readonly NutrientDef[], measurements: readonly Measurement[]): LinkedResult[] {
+  const out: LinkedResult[] = [];
+  const seen = new Set<string>();
+  for (const item of plan.items) {
+    const nutrient = nutrientFor(item, nutrients);
+    const markerId = nutrient ? directStatusMarker(nutrient) : undefined;
+    if (!nutrient || !markerId || seen.has(markerId)) continue;
+    seen.add(markerId);
+    const ms = sortByDate(measurements.filter((m) => m.biomarkerId === markerId));
+    const since = plan.active ? ms.filter((m) => m.date >= plan.active!.since).at(-1) : undefined;
+    const before = plan.active ? ms.filter((m) => m.date < plan.active!.since).at(-1) : undefined;
+    out.push({
+      item,
+      nutrient,
+      markerId,
+      ...(ms.at(-1) ? { latest: ms.at(-1)! } : {}),
+      ...(before ? { before } : {}),
+      ...(since ? { since } : {}),
+    });
+  }
+  return out;
 }

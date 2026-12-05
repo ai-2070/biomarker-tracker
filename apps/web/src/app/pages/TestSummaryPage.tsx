@@ -1,4 +1,6 @@
+import { betweenTests, type TestTogether, testTogether } from "@bt/shared/core/betweenTests";
 import { buildTestSummary, type SummaryCaution, type SummaryResult } from "@bt/shared/core/testSummary";
+import type { Measurement, ProtocolEntry } from "@bt/shared/core/types";
 import { type ReactNode, useMemo, useState } from "react";
 import { askBrain } from "../brain/store";
 import { CriticalBanner } from "../components/CriticalBanner";
@@ -10,7 +12,7 @@ import { SimpleSelect } from "../components/UnitSelect";
 import { Button, cx, FlagBadge, LinkButton } from "../components/ui";
 import { displayUnitFor, formatDate, showMeasurement, showRange, showValue, valueUnit } from "../format";
 import { useCheckIns, useDisplayUnits, useProfile, useProtocols, useResults } from "../hooks";
-import { BIOMARKER_MAP, CATEGORY_ORDER, fullName, NUTRIENTS, PRETEST } from "../knowledge";
+import { BIOMARKER_MAP, CATEGORY_ORDER, fullName, MARKER_GROUPS, NUTRIENTS, nameInSentence, PRETEST } from "../knowledge";
 import { href, navigate } from "../router";
 
 const CATEGORY_TITLE: Record<string, string> = { Urine: "Urine tests", Aging: "Aging (DunedinPACE)" };
@@ -60,6 +62,8 @@ export function TestSummaryPage({ date }: { date?: string }) {
   const unitOf = (id: string) => displayUnitFor(BIOMARKER_MAP.get(id)!, units[id]);
   const flaggedCount = s.critical.length + s.outOfRange.reduce((n, g) => n + g.items.length, 0);
   const isLatest = s.date === s.dates[0];
+  const prev = s.dates[s.dates.indexOf(s.date) + 1];
+  const together = testTogether({ date: s.date, measurements: all, groups: MARKER_GROUPS, defs: BIOMARKER_MAP, profile });
 
   return (
     <div className="flex flex-col gap-6">
@@ -146,6 +150,10 @@ export function TestSummaryPage({ date }: { date?: string }) {
               </ul>
             </Section>
           )}
+
+          {prev && <SinceBefore from={prev} to={s.date} all={all} protocols={protocols} />}
+
+          {together.length > 0 && <TestTogetherSection items={together} />}
 
           {s.notAssessed.length > 0 && (
             <Section title="Without a range">
@@ -345,3 +353,122 @@ function Questions({ questions }: { questions: string[] }) {
     </div>
   );
 }
+
+const BODY_LABEL: Record<string, string> = {
+  sleep_duration: "Sleep a night",
+  steps: "Steps a day",
+  active_minutes: "Active minutes a day",
+  resting_hr: "Resting heart rate",
+  hrv_resting: "Resting HRV",
+  bp_systolic: "Systolic blood pressure",
+  bp_diastolic: "Diastolic blood pressure",
+};
+
+/**
+ * What else changed between the test before and this one: habits, sleep, activity, body measurements,
+ * the lab and the fasting state. Side by side, never as a cause.
+ */
+function SinceBefore({ from, to, all, protocols }: { from: string; to: string; all: Measurement[]; protocols: ProtocolEntry[] }) {
+  const units = useDisplayUnits();
+  const b = betweenTests({ from, to, measurements: all, protocols, isBlood: (id) => BIOMARKER_MAP.get(id)?.category !== "Body" });
+  const nothing = !b.labs && b.fasting.length === 0 && b.started.length === 0 && b.stopped.length === 0 && b.body.length === 0;
+  const show = (id: string, v: number) => {
+    const def = BIOMARKER_MAP.get(id)!;
+    const unit = displayUnitFor(def, units[id]);
+    return `${showValue(def, v, unit)} ${valueUnit(def, unit)}`.trim();
+  };
+  return (
+    <Section title={`Since the test before, ${formatDate(from)}`}>
+      {nothing ? (
+        <p className="text-ink-2">Nothing else the app has recorded changed between the two tests.</p>
+      ) : (
+        <>
+          <p className="text-ink-2">
+            What else changed in the same period. None of it shows what changed your results: a result can also move with the lab, the time of day or ordinary
+            variation.
+          </p>
+          <ul className="flex flex-col gap-2">
+            {b.labs && (
+              <li>
+                <span className="font-medium">A different lab:</span> {b.labs[0]} before, {b.labs[1]} this time. Labs use different methods and ranges, so part
+                of a change can come from that alone.
+              </li>
+            )}
+            {b.fasting.length > 0 && (
+              <li>
+                <span className="font-medium">Fasting recorded differently:</span>{" "}
+                {b.fasting.map((x) => `${BIOMARKER_MAP.get(x.id)!.name} (${fastWord(x.before)} before, ${fastWord(x.after)} this time)`).join("; ")}.
+              </li>
+            )}
+            {b.started.map((p) => (
+              <li key={`s-${p.id}`}>
+                <span className="font-medium">Started:</span> {p.label}, {formatDate(p.start)}
+              </li>
+            ))}
+            {b.stopped.map((p) => (
+              <li key={`e-${p.id}`}>
+                <span className="font-medium">Stopped:</span> {p.label}, {formatDate(p.end!)}
+              </li>
+            ))}
+          </ul>
+          {b.body.length > 0 && (
+            <table className="w-full text-sm">
+              <caption className="sr-only">Body and device measurements before each test</caption>
+              <thead>
+                <tr className="text-left text-ink-2">
+                  <th className="py-1 font-normal">In the 30 days before each test</th>
+                  <th className="py-1 text-right font-normal">{formatDate(from)}</th>
+                  <th className="py-1 text-right font-normal">{formatDate(to)}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {b.body.map((x) => (
+                  <tr key={x.id}>
+                    <th scope="row" className="py-1.5 text-left font-normal">
+                      <a href={href({ name: "marker", id: x.id })}>
+                        {x.kind === "average" ? `${BODY_LABEL[x.id]}, average` : `${BIOMARKER_MAP.get(x.id)!.name}, latest`}
+                      </a>
+                    </th>
+                    <td className="py-1.5 text-right tabular-nums">{show(x.id, x.before)}</td>
+                    <td className="py-1.5 text-right tabular-nums">{show(x.id, x.after)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </>
+      )}
+    </Section>
+  );
+}
+
+const fastWord = (f: boolean | undefined) => (f === true ? "fasting" : f === false ? "not fasting" : "not recorded");
+
+/** The other markers of a group to read with a result outside its range, missing from this test. */
+function TestTogetherSection({ items }: { items: TestTogether[] }) {
+  const name = (id: string) => BIOMARKER_MAP.get(id)!.name;
+  return (
+    <Section title="Read together next time">
+      <p className="text-ink-2">
+        Results outside the range are easier to read with the ones they move with. These weren't in this test; a doctor may add them to the next one.
+      </p>
+      <ul className="flex flex-col gap-2">
+        {items.map((t) => (
+          <li key={t.group.id}>
+            <span className="font-medium">{t.markers.map(name).join(", ")}</span>: from{" "}
+            <a href={href({ name: "groups", id: t.group.id })}>{t.group.name.charAt(0).toLowerCase() + t.group.name.slice(1)}</a>, this test had no{" "}
+            {listWords(t.missing.map((id) => nameInSentence(BIOMARKER_MAP.get(id)!)))}.
+            {t.otherTests.length > 0 && (
+              <span className="text-ink-2"> Doctors also use {listWords(t.otherTests.map(lowerFirst))}, which the app doesn't track.</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/** "Remnant cholesterol" → "remnant cholesterol", but "LDL" and "TIBC" keep their capitals. */
+const lowerFirst = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+
+const listWords = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} or ${xs.at(-1)}`);

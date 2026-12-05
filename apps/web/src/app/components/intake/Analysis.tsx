@@ -18,15 +18,16 @@ import {
   upperLimitRoom,
 } from "@bt/shared/core/intake";
 import { type FoodDb, saltFromSodium, type Total } from "@bt/shared/core/meals";
+import { directStatusMarker } from "@bt/shared/core/nutrients";
 import { ageAt } from "@bt/shared/core/phenoageDraws";
-import { computeTrend, flagLatest, groupByBiomarker, isCritical, sortByDate } from "@bt/shared/core/trends";
+import { computeTrend, flagLatest, groupByBiomarker, isCritical, isOutOfRange, sortByDate } from "@bt/shared/core/trends";
 import type { Measurement, Profile, SafetyId } from "@bt/shared/core/types";
 import { formatValue } from "@bt/shared/core/units";
 import { useState } from "react";
 import { EXAMPLE_MEALS } from "../../foodDb";
-import { displayUnitFor, formatDate, showMeasurement } from "../../format";
+import { displayUnitFor, formatDate, showMeasurement, valueUnit } from "../../format";
 import { useDisplayUnits, useMeals } from "../../hooks";
-import { BIOMARKER_MAP, FOODS, NUTRIENTS } from "../../knowledge";
+import { BIOMARKER_MAP, FOODS, NUTRIENTS, nameInSentence } from "../../knowledge";
 import { href } from "../../router";
 import { DarkMatterNote } from "../DarkMatter";
 import { StudyLink } from "../evidence";
@@ -95,7 +96,7 @@ export function Analysis({ items, db, profile, all, safety }: { items: IntakeIte
       )}
       <EnergyCard kcal={kcal} resting={resting} />
       <MacroCard rows={macros} totals={totals} weightKnown={!!weight} />
-      <NutrientCard rows={vitamins} />
+      <NutrientCard rows={vitamins} all={all} profile={profile} />
       {adult && !critical && <Gaps vitamins={vitamins} macros={macros} db={db} safety={safety} all={all} profile={profile} />}
       <Card className="flex flex-col gap-2">
         <DarkMatterNote />
@@ -202,7 +203,23 @@ function MacroCard({ rows, totals, weightKnown }: { rows: MacroRow[]; totals: Re
   );
 }
 
-function NutrientCard({ rows }: { rows: NutrientRow[] }) {
+function NutrientCard({ rows, all, profile }: { rows: NutrientRow[]; all: Measurement[]; profile: Profile }) {
+  const displayUnits = useDisplayUnits();
+  // The person's latest result for each nutrient's own test, beside what the list contains. Never compared:
+  // a blood level isn't a day's intake.
+  const status = (n: NutrientRow["nutrient"]) => {
+    const id = directStatusMarker(n);
+    const def = id ? BIOMARKER_MAP.get(id) : undefined;
+    const ms = def ? all.filter((m) => m.biomarkerId === def.id) : [];
+    const t = ms.length ? computeTrend(ms) : undefined;
+    if (!def || !t) return undefined;
+    const unit = displayUnitFor(def, displayUnits[def.id]);
+    const flag = flagLatest(def, ms, profile);
+    return {
+      def,
+      text: `${showMeasurement(def, t.latest, unit)} ${valueUnit(def, unit)}${isOutOfRange(flag) ? ` (${flag.replace("critical-", "very ")})` : ""}, ${formatDate(t.latest.date)}`,
+    };
+  };
   const units = (r: NutrientRow) => `${formatValue(r.amount < 10 ? Math.round(r.amount * 10) / 10 : Math.round(r.amount))} ${r.unit}`;
   return (
     <Card className="flex flex-col gap-3">
@@ -213,9 +230,21 @@ function NutrientCard({ rows }: { rows: NutrientRow[] }) {
             key={r.key}
             className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-2 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_7rem_auto]"
           >
-            <a href={href({ name: "nutrient", id: r.nutrient.id })} className="font-medium text-ink no-underline hover:underline">
-              {r.nutrient.name}
-            </a>
+            <span className="col-start-1 row-start-1 flex min-w-0 flex-col sm:col-start-auto sm:row-start-auto">
+              <a href={href({ name: "nutrient", id: r.nutrient.id })} className="font-medium text-ink no-underline hover:underline">
+                {r.nutrient.name}
+              </a>
+              {(() => {
+                const st = status(r.nutrient);
+                return (
+                  st && (
+                    <a href={href({ name: "marker", id: st.def.id })} className="text-xs text-ink-2 no-underline hover:underline">
+                      Your {nameInSentence(st.def)}: {st.text}
+                    </a>
+                  )
+                );
+              })()}
+            </span>
             <span className="col-span-2 row-start-2 flex items-center gap-2 sm:col-span-1 sm:row-start-auto">
               <span className="h-2 flex-1 overflow-hidden rounded-full bg-sunken" aria-hidden="true">
                 <span
@@ -244,15 +273,16 @@ function NutrientCard({ rows }: { rows: NutrientRow[] }) {
                 </span>
               )}
             </span>
-            <span className="row-start-1 justify-self-end sm:row-start-auto">
+            <span className="col-start-2 row-start-1 justify-self-end sm:col-start-auto sm:row-start-auto">
               <Chip status={r.status} />
             </span>
           </li>
         ))}
       </ul>
       <p className="text-sm text-ink-2">
-        Share of the adult EU reference intake for a whole day where the reference applies to your known sex and age. Unmeasured values never count as zero:
-        partial totals show their coverage here and are not treated as a precise shortfall.{" "}
+        Share of the adult EU reference intake for a whole day where the reference applies to your known sex and age. Under a name, your latest result for that
+        nutrient's own blood test, when you have one: a blood level reflects weeks or months, not one day's list, so the two aren't compared. Unmeasured values
+        never count as zero: partial totals show their coverage here and are not treated as a precise shortfall.{" "}
         {rows.some((r) => r.status === "above-upper-limit") &&
           "Above the upper limit means more than the highest daily intake considered safe over a long time. Magnesium's and folic acid's limits count supplements only; the others count food and supplements together. Worth discussing with a doctor or pharmacist if it's usual."}
       </p>
