@@ -60,6 +60,12 @@ export interface RangeDef {
   ageFrom?: number;
   /** Only below this age (years, exclusive). */
   ageTo?: number;
+  /**
+   * Only for values the app worked out itself (`source: "calculated"`), whose method is known: free
+   * testosterone calculated with the Vermeulen equation. Lab results never use it (a direct test reads
+   * much lower), and a calculated value uses only these when the marker has any.
+   */
+  calculatedOnly?: boolean;
 }
 
 export type BiomarkerCategory =
@@ -199,7 +205,8 @@ export interface Measurement {
   fasted?: boolean;
   /** "photo": read from a photo or a scanned PDF (by text recognition before 2026-11-05, by Brain since). */
   /** "device": read from a watch or phone app's export file. */
-  source: "manual" | "pdf" | "csv" | "photo" | "device";
+  /** "calculated": worked out by the app from other results (`markerCalcs.ts`), never stored. */
+  source: "manual" | "pdf" | "csv" | "photo" | "device" | "calculated";
   note?: string;
   /** Imported sleep windows on the waking date; only on sleep_duration. Never inferred from hours. */
   sleepSessions?: SleepSession[];

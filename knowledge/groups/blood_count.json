@@ -1,0 +1,251 @@
+{
+  "id": "blood_count",
+  "name": "Red cells and platelets in the blood count",
+  "label": "Red cell blood count",
+  "markers": [
+    "hemoglobin",
+    "hematocrit",
+    "rbc",
+    "mcv",
+    "mch",
+    "mchc",
+    "rdw",
+    "platelets"
+  ],
+  "summary": "A full blood count measures how many red cells there are, how much of the blood they fill and how much haemoglobin they carry, and also their size, filling and spread of sizes. Doctors read these together because their combination, more than any single number, hints at why red cells are low or high. Platelets come from the same bone marrow and often react to the same causes.",
+  "howTheyWork": [
+    {
+      "label": "Bone marrow",
+      "text": "Red cells and platelets are made in the bone marrow, which needs iron, vitamin B12 and folate. When oxygen delivery is low, a hormone called erythropoietin (EPO) drives the marrow to make more red cells."
+    },
+    {
+      "label": "Amount",
+      "text": "Haemoglobin is the oxygen-carrying protein in a set volume of blood, the red cell count is the number of cells, and haematocrit is the share of blood volume that red cells fill. They usually rise and fall together."
+    },
+    {
+      "label": "Size and filling",
+      "text": "MCV is the average cell size, MCH the haemoglobin in one cell and MCHC how concentrated it is. A shortage of iron tends to give small, pale cells; a shortage of B12 or folate gives large cells."
+    },
+    {
+      "label": "Spread of sizes",
+      "text": "RDW shows how much cell sizes vary. It rises when new cells of a different size join the older ones, which often happens before the average size (MCV) has moved much."
+    },
+    {
+      "label": "Blood fluid",
+      "text": "Haemoglobin and haematocrit are concentrations, so they also depend on the amount of plasma, the fluid part of blood. Less plasma makes them look high; more plasma, as in pregnancy, makes them lower."
+    }
+  ],
+  "patterns": [
+    {
+      "markers": [
+        "mcv",
+        "mch",
+        "rdw",
+        "hemoglobin"
+      ],
+      "pattern": "MCV and MCH low, RDW high",
+      "meaning": "Iron deficiency usually first shows as a falling MCV with a rising RDW, as more small cells enter the blood, and a low MCH (less haemoglobin per cell) may be an even more reliable sign. A high RDW on its own is not specific, so doctors check iron stores (ferritin) before reading it as iron deficiency.",
+      "sources": [
+        {
+          "pmid": "20108038",
+          "doi": "10.1007/s10620-009-1108-6",
+          "title": "Evaluation and treatment of iron deficiency anemia: a gastroenterological perspective",
+          "year": 2010,
+          "studyType": "review"
+        },
+        {
+          "pmid": "34497146",
+          "doi": "10.1136/gutjnl-2021-325210",
+          "title": "British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults",
+          "year": 2021,
+          "studyType": "guideline"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "mcv",
+        "mch",
+        "hemoglobin"
+      ],
+      "pattern": "MCV very low, haemoglobin normal or only slightly low",
+      "meaning": "In thalassaemia trait, an inherited difference in the haemoglobin molecule, the MCV is typically much lower than the haemoglobin level would suggest. When red cells are small but iron tests are normal, doctors may test the haemoglobin itself (electrophoresis). In a large German study, none of more than 40 published formulas built from blood count numbers separated it reliably from iron deficiency.",
+      "sources": [
+        {
+          "pmid": "34497146",
+          "doi": "10.1136/gutjnl-2021-325210",
+          "title": "British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults",
+          "year": 2021,
+          "studyType": "guideline"
+        },
+        {
+          "pmid": "42775929",
+          "doi": "10.1111/ijlh.70252",
+          "title": "Differentiating β-Thalassaemia From Iron Deficiency: Performance and Cut-Off Dependency of More Than 40 Red Cell Discrimination Indices in a Large German Cohort",
+          "year": 2026,
+          "studyType": "observational"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "mcv",
+        "rdw",
+        "hemoglobin"
+      ],
+      "pattern": "MCV high (large red cells)",
+      "meaning": "Large red cells, usually an MCV above 100 fL, are a common finding. The most common causes are alcohol, low vitamin B12 or folate, and some medicines; an underactive thyroid, liver disease and bone marrow conditions are others. With B12 shortage the RDW often rises first. Doctors usually check B12 and folate and may look at a reticulocyte count and a blood film.",
+      "sources": [
+        {
+          "pmid": "19202968",
+          "title": "Evaluation of macrocytosis",
+          "year": 2009,
+          "studyType": "review"
+        },
+        {
+          "pmid": "42657046",
+          "doi": "10.3389/fnut.2026.1898533",
+          "title": "Revisiting the hematological manifestations of vitamin B12 deficiency",
+          "year": 2026,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "hemoglobin",
+        "hematocrit",
+        "rbc"
+      ],
+      "pattern": "Haemoglobin, haematocrit and red cell count all high",
+      "meaning": "Doctors first check that it lasts and is not just less plasma (for example after fluid loss) or a high-normal value. Lasting rises, such as a haematocrit above 52 % in men or 48 % in women, often come from smoking, testosterone or other androgens, lung or heart disease, sleep apnoea or living at high altitude, all of which drive more red cell making. A bone marrow cause is less common.",
+      "sources": [
+        {
+          "pmid": "25837692",
+          "doi": "10.1016/j.ejim.2015.03.007",
+          "title": "The clinical and laboratory evaluation of the patient with erythrocytosis",
+          "year": 2015,
+          "studyType": "review"
+        },
+        {
+          "pmid": "34021251",
+          "doi": "10.1038/s41375-021-01290-6",
+          "title": "JAK2 unmutated erythrocytosis: current diagnostic approach and therapeutic views",
+          "year": 2021,
+          "studyType": "review"
+        },
+        {
+          "pmid": "39556352",
+          "doi": "10.1001/jama.2024.20377",
+          "title": "Diagnosis and Treatment of Polycythemia Vera: A Review",
+          "year": 2025,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "platelets",
+        "mcv",
+        "hemoglobin"
+      ],
+      "pattern": "Platelets high, MCV low",
+      "meaning": "A raised platelet count is often a reaction to something else (secondary thrombocytosis). Causes include iron deficiency anaemia, infection, long-term inflammation, smoking, recent surgery, removal of the spleen and some cancers. In a study of people referred for high platelets, iron deficiency anaemia was linked with this reactive kind rather than a bone marrow cause.",
+      "sources": [
+        {
+          "pmid": "38375212",
+          "doi": "10.1155/2024/3056216",
+          "title": "An Approach to the Investigation of Thrombocytosis: Differentiating between Essential Thrombocythemia and Secondary Thrombocytosis",
+          "year": 2024,
+          "studyType": "observational"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "hemoglobin",
+        "hematocrit",
+        "platelets"
+      ],
+      "pattern": "Haemoglobin and haematocrit high with high platelets",
+      "meaning": "When red cells stay high and platelets are high too, and no common cause such as smoking or sleep apnoea explains it, doctors may look for polycythaemia vera, a rare bone marrow condition (0.5 to 4 new cases per 100,000 people a year). About half of people with it have high platelets. A blood test for a JAK2 gene change, found in more than 95 % of them, helps tell it apart.",
+      "sources": [
+        {
+          "pmid": "39556352",
+          "doi": "10.1001/jama.2024.20377",
+          "title": "Diagnosis and Treatment of Polycythemia Vera: A Review",
+          "year": 2025,
+          "studyType": "review"
+        }
+      ]
+    }
+  ],
+  "calculations": [],
+  "otherTests": [
+    {
+      "name": "Reticulocyte count",
+      "why": "Counts the youngest red cells, showing whether the bone marrow is keeping up. With large red cells it helps separate blood loss or red cell breakdown from causes such as alcohol or medicines."
+    },
+    {
+      "name": "Blood film",
+      "why": "A look at the cells under a microscope. Oval large cells and neutrophils with many lobes, for example, point towards low B12 or folate."
+    },
+    {
+      "name": "Haemoglobin electrophoresis",
+      "why": "Looks for inherited haemoglobin conditions such as thalassaemia trait when red cells are small but iron tests are normal."
+    },
+    {
+      "name": "JAK2 and erythropoietin",
+      "why": "Used when red cells stay high without a clear reason: the JAK2 gene test looks for polycythaemia vera, and the erythropoietin (EPO) level helps sort other causes."
+    }
+  ],
+  "cautions": [
+    "Results for some red cell measures still differ between lab machines, so small changes between labs may not be real.",
+    "Normal values depend on sex, ethnic background and altitude, and haematocrit is lower in pregnancy, so the lab's own range and the person's situation matter.",
+    "Two causes can hide each other: iron deficiency can pull large cells (from low B12) or a raised haemoglobin back into the normal range.",
+    "These patterns describe what is commonly seen. They are not a diagnosis, and one blood count is a snapshot."
+  ],
+  "sources": [
+    {
+      "pmid": "34497146",
+      "doi": "10.1136/gutjnl-2021-325210",
+      "title": "British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults",
+      "year": 2021,
+      "studyType": "guideline"
+    },
+    {
+      "pmid": "19202968",
+      "title": "Evaluation of macrocytosis",
+      "year": 2009,
+      "studyType": "review"
+    },
+    {
+      "pmid": "34021251",
+      "doi": "10.1038/s41375-021-01290-6",
+      "title": "JAK2 unmutated erythrocytosis: current diagnostic approach and therapeutic views",
+      "year": 2021,
+      "studyType": "review"
+    },
+    {
+      "pmid": "27195903",
+      "doi": "10.1111/ijlh.12500",
+      "title": "Laboratory diagnosis of anemia: are the old and new red cell parameters useful in classification and treatment, how?",
+      "year": 2016,
+      "studyType": "review"
+    },
+    {
+      "pmid": "30426472",
+      "doi": "10.1111/bjh.15647",
+      "title": "A guideline for the management of specific situations in polycythaemia vera and secondary erythrocytosis: A British Society for Haematology Guideline",
+      "year": 2019,
+      "studyType": "guideline"
+    },
+    {
+      "pmid": "42657046",
+      "doi": "10.3389/fnut.2026.1898533",
+      "title": "Revisiting the hematological manifestations of vitamin B12 deficiency",
+      "year": 2026,
+      "studyType": "review"
+    }
+  ]
+}

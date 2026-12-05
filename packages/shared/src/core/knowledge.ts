@@ -77,6 +77,7 @@ export function validateBiomarkerDef(v: unknown): string[] {
         else if (isObj(r) && ((r.ageFrom !== undefined && !isNum(r.ageFrom)) || (r.ageTo !== undefined && !isNum(r.ageTo))))
           errs.push("range ages must be numbers");
         else if (isObj(r) && isNum(r.ageFrom) && isNum(r.ageTo) && r.ageFrom >= r.ageTo) errs.push("range ageFrom must be below ageTo");
+        else if (isObj(r) && r.calculatedOnly !== undefined && r.calculatedOnly !== true) errs.push("range calculatedOnly must be true when given");
       }
     }
   }

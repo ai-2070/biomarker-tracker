@@ -1,0 +1,226 @@
+{
+  "id": "b12_folate",
+  "name": "Vitamin B12, folate and homocysteine",
+  "label": "B12, folate and homocysteine",
+  "markers": [
+    "b12",
+    "folate",
+    "homocysteine",
+    "mcv",
+    "rdw",
+    "hemoglobin"
+  ],
+  "summary": "Vitamin B12 and folate work together in the same chemical steps: both are needed to make DNA for new red cells and to clear homocysteine. That is why doctors read them with homocysteine and with red cell size (MCV), size variation (RDW) and haemoglobin. No single one of these tests settles B12 status on its own.",
+  "howTheyWork": [
+    {
+      "label": "Supply",
+      "text": "B12 comes mainly from animal foods and needs a healthy stomach and gut to be absorbed. Folate comes from leafy greens, legumes and fortified foods."
+    },
+    {
+      "label": "Clearing homocysteine",
+      "text": "B12 and folate are both needed for the step that turns homocysteine back into methionine, a protein building block. When either runs short, homocysteine builds up in the blood."
+    },
+    {
+      "label": "A B12-only step",
+      "text": "B12 also runs a second step that folate is not part of. When B12 is short, methylmalonic acid (MMA) builds up, so a raised MMA points to B12 more specifically than homocysteine does."
+    },
+    {
+      "label": "Making red cells",
+      "text": "Folate is needed to make DNA, and without B12 folate gets trapped in a form the body cannot use. Dividing cells in the bone marrow then grow large without dividing properly: MCV rises, cell sizes vary more (RDW), and later haemoglobin falls."
+    },
+    {
+      "label": "Nerves",
+      "text": "B12 is also needed for the coating of nerves. Nerve problems can appear even when the blood count is still normal."
+    }
+  ],
+  "patterns": [
+    {
+      "markers": [
+        "b12",
+        "homocysteine"
+      ],
+      "pattern": "B12 low, homocysteine high",
+      "meaning": "The two point the same way: when B12 is short inside cells, homocysteine is not cleared and builds up. A raised homocysteine therefore supports a real shortage, but it is less specific than MMA, because low folate, vitamin B6 or vitamin B2 and reduced kidney function also raise it. Doctors may add MMA, which folate does not affect.",
+      "sources": [
+        {
+          "pmid": "39367523",
+          "doi": "10.1177/00045632241292432",
+          "title": "The application and interpretation of laboratory biomarkers for the evaluation of vitamin B12 status",
+          "year": 2025,
+          "studyType": "review"
+        },
+        {
+          "pmid": "24942828",
+          "doi": "10.1111/bjh.12959",
+          "title": "Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
+          "year": 2014,
+          "studyType": "guideline"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "folate",
+        "homocysteine",
+        "b12"
+      ],
+      "pattern": "Folate low, homocysteine high, B12 normal",
+      "meaning": "Folate is needed for the same step that clears homocysteine, so a shortage of folate alone also raises it. Reviews note that a raised homocysteine with a normal MMA makes folate deficiency more likely than B12 deficiency. Measuring folate helps tell a B12 problem from a folate problem or a mix of both.",
+      "sources": [
+        {
+          "pmid": "42657046",
+          "doi": "10.3389/fnut.2026.1898533",
+          "title": "Revisiting the hematological manifestations of vitamin B12 deficiency",
+          "year": 2026,
+          "studyType": "review"
+        },
+        {
+          "pmid": "39367523",
+          "doi": "10.1177/00045632241292432",
+          "title": "The application and interpretation of laboratory biomarkers for the evaluation of vitamin B12 status",
+          "year": 2025,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "homocysteine",
+        "b12",
+        "folate"
+      ],
+      "pattern": "Homocysteine high, B12 and folate normal",
+      "meaning": "Homocysteine also depends on vitamins B6 and B2, on kidney function, and on age and sex (older adults and men run higher). How the sample is handled matters too: left unseparated at room temperature it rises by about 1 µmol/L in 3 hours, and it varies after meals. A normal B12 result can also miss a shortage, for example after nitrous oxide use, where homocysteine rises first.",
+      "sources": [
+        {
+          "pmid": "39367523",
+          "doi": "10.1177/00045632241292432",
+          "title": "The application and interpretation of laboratory biomarkers for the evaluation of vitamin B12 status",
+          "year": 2025,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "mcv",
+        "rdw",
+        "hemoglobin",
+        "b12",
+        "folate"
+      ],
+      "pattern": "MCV and RDW high, B12 or folate low",
+      "meaning": "This is the picture of megaloblastic anaemia, where red cells grow large because their DNA cannot be made fast enough. Early on, a rise in RDW is often the first change, as new large cells mix with older normal ones; the MCV and then haemoglobin follow. Large red cells are a late and non-specific sign, and some people with B12 deficiency have no blood count changes at all.",
+      "sources": [
+        {
+          "pmid": "42657046",
+          "doi": "10.3389/fnut.2026.1898533",
+          "title": "Revisiting the hematological manifestations of vitamin B12 deficiency",
+          "year": 2026,
+          "studyType": "review"
+        },
+        {
+          "pmid": "39367523",
+          "doi": "10.1177/00045632241292432",
+          "title": "The application and interpretation of laboratory biomarkers for the evaluation of vitamin B12 status",
+          "year": 2025,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "b12",
+        "folate",
+        "mcv"
+      ],
+      "pattern": "B12 or folate low, MCV normal",
+      "meaning": "A normal cell size does not rule out a B12 or folate shortage. If iron is also low, or a thalassaemia trait (an inherited condition with small red cells) is present, small and large cells can cancel out: in about a quarter of people with B12 deficiency the large cells are hidden this way. A normal MCV at diagnosis is common.",
+      "sources": [
+        {
+          "pmid": "42657046",
+          "doi": "10.3389/fnut.2026.1898533",
+          "title": "Revisiting the hematological manifestations of vitamin B12 deficiency",
+          "year": 2026,
+          "studyType": "review"
+        },
+        {
+          "pmid": "34981651",
+          "doi": "10.1111/ijlh.13789",
+          "title": "How I investigate acquired megaloblastic anemia",
+          "year": 2022,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "folate",
+        "b12",
+        "hemoglobin"
+      ],
+      "pattern": "Folate high, B12 low",
+      "meaning": "Folate is often normal or high in B12 deficiency, because folate gets trapped in an unused form. Plenty of folate, especially folic acid, can correct the anaemia of B12 deficiency while nerve damage goes on, so the blood count can look fine. Studies also link low B12 with high folate to higher homocysteine and MMA, though that evidence is mostly observational.",
+      "sources": [
+        {
+          "pmid": "42657046",
+          "doi": "10.3389/fnut.2026.1898533",
+          "title": "Revisiting the hematological manifestations of vitamin B12 deficiency",
+          "year": 2026,
+          "studyType": "review"
+        },
+        {
+          "pmid": "38987872",
+          "doi": "10.1177/03795721241229503",
+          "title": "Excess Folic Acid and Vitamin B12 Deficiency: Clinical Implications?",
+          "year": 2024,
+          "studyType": "review"
+        }
+      ]
+    }
+  ],
+  "calculations": [],
+  "otherTests": [
+    {
+      "name": "Methylmalonic acid (MMA)",
+      "why": "Builds up when B12 is short and is not affected by folate, so it helps when B12 is borderline. It can also be raised by reduced kidney function and in older people."
+    },
+    {
+      "name": "Holotranscobalamin (active B12)",
+      "why": "The part of B12 that is ready to be taken into cells. It falls quickly when intake stops. Results of 25 to 70 pmol/L are treated as a grey area that may need a second test."
+    },
+    {
+      "name": "Intrinsic factor antibodies",
+      "why": "Used to look for pernicious anaemia, an autoimmune cause of poor B12 absorption. A positive result is very specific, but many people with the condition test negative."
+    }
+  ],
+  "cautions": [
+    "There is no gold standard test for B12 deficiency. Guidelines say the clinical picture matters most, and a result in the normal range does not always rule a shortage out.",
+    "B12 results differ between lab machines and methods, so results from different labs are hard to compare. Serum B12 falls by about half in pregnancy, partly because the blood is more diluted, which makes it harder to read then.",
+    "Homocysteine is sensitive to sample handling and meals: the sample needs to be separated quickly, and is ideally taken after an overnight fast.",
+    "These patterns describe what is commonly seen. They are not a diagnosis, and one test is a snapshot."
+  ],
+  "sources": [
+    {
+      "pmid": "24942828",
+      "doi": "10.1111/bjh.12959",
+      "title": "Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
+      "year": 2014,
+      "studyType": "guideline"
+    },
+    {
+      "pmid": "39367523",
+      "doi": "10.1177/00045632241292432",
+      "title": "The application and interpretation of laboratory biomarkers for the evaluation of vitamin B12 status",
+      "year": 2025,
+      "studyType": "review"
+    },
+    {
+      "pmid": "42657046",
+      "doi": "10.3389/fnut.2026.1898533",
+      "title": "Revisiting the hematological manifestations of vitamin B12 deficiency",
+      "year": 2026,
+      "studyType": "review"
+    }
+  ]
+}

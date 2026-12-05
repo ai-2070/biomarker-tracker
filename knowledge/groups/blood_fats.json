@@ -1,0 +1,229 @@
+{
+  "id": "blood_fats",
+  "name": "Blood fats (cholesterol and triglycerides)",
+  "label": "Blood fats",
+  "markers": [
+    "total_cholesterol",
+    "ldl",
+    "hdl",
+    "triglycerides",
+    "non_hdl_cholesterol",
+    "apo_b",
+    "apo_a1",
+    "lp_a"
+  ],
+  "summary": "Cholesterol and triglycerides travel in the blood inside particles. LDL, HDL and non-HDL cholesterol measure how much cholesterol the particles carry, apoB counts the particles that can build up in artery walls, and Lp(a) is one mostly inherited kind of particle. Read together they give a fuller picture than any one number.",
+  "howTheyWork": [
+    {
+      "label": "Gut and liver",
+      "text": "After a meal the gut packs fat into large particles (chylomicrons); between meals the liver sends out VLDL (very low-density lipoprotein) particles. Both carry mostly triglycerides."
+    },
+    {
+      "label": "Particles shrink",
+      "text": "Muscle and fat tissue take triglycerides out of these particles for energy or storage. What is left are smaller particles, richer in cholesterol, that the liver later clears."
+    },
+    {
+      "label": "One apoB per particle",
+      "text": "Every VLDL, LDL (low-density lipoprotein), remnant and Lp(a) particle carries one apoB (apolipoprotein B) protein. ApoB counts these particles; LDL and non-HDL cholesterol measure the cholesterol inside them."
+    },
+    {
+      "label": "HDL and apoA-I",
+      "text": "HDL (high-density lipoprotein) particles carry cholesterol away from tissues. ApoA-I (apolipoprotein A-I) is their main protein, so HDL cholesterol and apoA-I usually move together."
+    },
+    {
+      "label": "Lp(a)",
+      "text": "Lp(a), lipoprotein(a), is an LDL-like particle with an extra protein attached. More than 90% of the differences in Lp(a) between people come from their genes."
+    },
+    {
+      "label": "Measured and calculated",
+      "text": "Labs measure total cholesterol, HDL and triglycerides. LDL is often calculated from them, and non-HDL cholesterol is simply total cholesterol minus HDL."
+    }
+  ],
+  "patterns": [
+    {
+      "markers": [
+        "total_cholesterol",
+        "hdl",
+        "non_hdl_cholesterol",
+        "ldl"
+      ],
+      "pattern": "Non-HDL: total cholesterol minus HDL",
+      "meaning": "Non-HDL cholesterol is all the cholesterol in particles that can build up in artery walls: LDL, triglyceride-rich particles and their remnants, and Lp(a). It needs no extra test and does not depend on fasting. It predicts heart risk well in people with diabetes, obesity or other metabolic problems, and most international guidelines use it as a second target beside LDL.",
+      "sources": [
+        {
+          "pmid": "37826864",
+          "doi": "10.1016/j.atherosclerosis.2023.117312",
+          "title": "Non-HDL-cholesterol in dyslipidemia: Review of the state-of-the-art literature and outlook",
+          "year": 2023,
+          "studyType": "review"
+        },
+        {
+          "pmid": "30595507",
+          "doi": "10.1016/j.pathol.2018.11.006",
+          "title": "Non-HDL-cholesterol and apolipoprotein B compared with LDL-cholesterol in atherosclerotic cardiovascular disease risk assessment",
+          "year": 2019,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "triglycerides",
+        "ldl",
+        "non_hdl_cholesterol",
+        "apo_b"
+      ],
+      "pattern": "Triglycerides high, LDL calculated",
+      "meaning": "Many labs calculate LDL with the Friedewald equation, which assumes a fixed link between triglycerides and the cholesterol in VLDL. That link changes with the triglyceride level, so calculated LDL is less accurate when triglycerides are very high (400 mg/dL or more in one study) and when LDL is very low. Non-HDL cholesterol and apoB are more accurate in these situations and in non-fasting samples.",
+      "sources": [
+        {
+          "pmid": "24240933",
+          "doi": "10.1001/jama.2013.280532",
+          "title": "Comparison of a novel method vs the Friedewald equation for estimating low-density lipoprotein cholesterol levels from the standard lipid profile",
+          "year": 2013,
+          "studyType": "observational",
+          "n": 1350908
+        },
+        {
+          "pmid": "32101259",
+          "doi": "10.1001/jamacardio.2020.0013",
+          "title": "A New Equation for Calculation of Low-Density Lipoprotein Cholesterol in Patients With Normolipidemia and/or Hypertriglyceridemia",
+          "year": 2020,
+          "studyType": "observational",
+          "n": 8656
+        },
+        {
+          "pmid": "30595507",
+          "doi": "10.1016/j.pathol.2018.11.006",
+          "title": "Non-HDL-cholesterol and apolipoprotein B compared with LDL-cholesterol in atherosclerotic cardiovascular disease risk assessment",
+          "year": 2019,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "apo_b",
+        "ldl",
+        "non_hdl_cholesterol"
+      ],
+      "pattern": "ApoB and LDL cholesterol disagree",
+      "meaning": "Across a population they move together, but in one person they can differ, because the amount of cholesterol in each particle varies. Many small particles carrying little cholesterol can give a normal LDL cholesterol with a high apoB. When the two disagree, heart and artery risk generally follows apoB or non-HDL cholesterol more closely than LDL cholesterol.",
+      "sources": [
+        {
+          "pmid": "39256087",
+          "doi": "10.1016/j.jacl.2024.08.013",
+          "title": "Role of apolipoprotein B in the clinical management of cardiovascular risk in adults: An Expert Clinical Consensus from the National Lipid Association",
+          "year": 2024,
+          "studyType": "guideline"
+        },
+        {
+          "pmid": "31642874",
+          "doi": "10.1001/jamacardio.2019.3780",
+          "title": "Apolipoprotein B Particles and Cardiovascular Disease: A Narrative Review",
+          "year": 2019,
+          "studyType": "review"
+        },
+        {
+          "pmid": "30595507",
+          "doi": "10.1016/j.pathol.2018.11.006",
+          "title": "Non-HDL-cholesterol and apolipoprotein B compared with LDL-cholesterol in atherosclerotic cardiovascular disease risk assessment",
+          "year": 2019,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "lp_a",
+        "ldl",
+        "apo_b"
+      ],
+      "pattern": "Lp(a) high, LDL cholesterol normal",
+      "meaning": "Lp(a) is set mostly by genes and raises the risk of heart attack, stroke and narrowing of the aortic valve even when LDL is very low; risk rises steadily with the level. Its cholesterol is counted inside the reported LDL. Because it changes little in adults, European guidelines and the European Atherosclerosis Society say it should be measured at least once in adulthood. It can rise in pregnancy, kidney disease and, in women, at menopause.",
+      "sources": [
+        {
+          "pmid": "36036785",
+          "doi": "10.1093/eurheartj/ehac361",
+          "title": "Lipoprotein(a) in atherosclerotic cardiovascular disease and aortic stenosis: a European Atherosclerosis Society consensus statement",
+          "year": 2022,
+          "studyType": "guideline"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "hdl",
+        "triglycerides",
+        "apo_a1"
+      ],
+      "pattern": "HDL low, triglycerides high",
+      "meaning": "This pair often comes together (atherogenic dyslipidaemia). When triglyceride-rich particles build up, a transfer protein swaps their triglycerides for cholesterol from HDL, and the changed HDL and its apoA-I are cleared faster. The pattern is common with insulin resistance and the metabolic syndrome, and is linked with higher heart risk even when LDL is at goal. Triglycerides are also higher after a meal.",
+      "sources": [
+        {
+          "pmid": "21531743",
+          "doi": "10.1093/eurheartj/ehr112",
+          "title": "Triglyceride-rich lipoproteins and high-density lipoprotein cholesterol in patients at high risk of cardiovascular disease: evidence and guidance for management",
+          "year": 2011,
+          "studyType": "review"
+        }
+      ]
+    }
+  ],
+  "calculations": [
+    "non_hdl_calc"
+  ],
+  "otherTests": [
+    {
+      "name": "Remnant cholesterol",
+      "why": "Total cholesterol minus HDL minus LDL: the cholesterol carried in triglyceride-rich particles and their remnants, which is linked with heart risk."
+    },
+    {
+      "name": "Directly measured LDL cholesterol",
+      "why": "Some labs measure LDL instead of calculating it, but direct methods are not standardised between manufacturers."
+    }
+  ],
+  "cautions": [
+    "One lipid test is a snapshot. Results vary from test to test, and triglycerides are higher after eating.",
+    "Whether a result matters depends on overall heart risk (age, blood pressure, smoking, diabetes, family history), which these numbers alone do not capture.",
+    "Lp(a) is reported in nmol/L or mg/dL, and experts advise against a standard factor to convert between them because methods vary, so results from different methods are hard to compare.",
+    "LDL cholesterol on a report is often calculated, not measured, and is less reliable when triglycerides are high or LDL is very low."
+  ],
+  "sources": [
+    {
+      "pmid": "36036785",
+      "doi": "10.1093/eurheartj/ehac361",
+      "title": "Lipoprotein(a) in atherosclerotic cardiovascular disease and aortic stenosis: a European Atherosclerosis Society consensus statement",
+      "year": 2022,
+      "studyType": "guideline"
+    },
+    {
+      "pmid": "39256087",
+      "doi": "10.1016/j.jacl.2024.08.013",
+      "title": "Role of apolipoprotein B in the clinical management of cardiovascular risk in adults: An Expert Clinical Consensus from the National Lipid Association",
+      "year": 2024,
+      "studyType": "guideline"
+    },
+    {
+      "pmid": "21531743",
+      "doi": "10.1093/eurheartj/ehr112",
+      "title": "Triglyceride-rich lipoproteins and high-density lipoprotein cholesterol in patients at high risk of cardiovascular disease: evidence and guidance for management",
+      "year": 2011,
+      "studyType": "review"
+    },
+    {
+      "pmid": "37826864",
+      "doi": "10.1016/j.atherosclerosis.2023.117312",
+      "title": "Non-HDL-cholesterol in dyslipidemia: Review of the state-of-the-art literature and outlook",
+      "year": 2023,
+      "studyType": "review"
+    },
+    {
+      "pmid": "30595507",
+      "doi": "10.1016/j.pathol.2018.11.006",
+      "title": "Non-HDL-cholesterol and apolipoprotein B compared with LDL-cholesterol in atherosclerotic cardiovascular disease risk assessment",
+      "year": 2019,
+      "studyType": "review"
+    }
+  ]
+}

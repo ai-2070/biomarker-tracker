@@ -15,7 +15,7 @@ import { ArrowRightIcon } from "../components/icons";
 import { SafetyNotices } from "../components/SafetyNotices";
 import { cx, eyebrowStyles } from "../components/ui";
 import { displayUnitFor, formatDate, showMeasurement, valueUnit } from "../format";
-import { useAllMeasurements, useCheckIns, useDisplayUnits, useExperiments, useProfile, useProtocols } from "../hooks";
+import { useCheckIns, useDisplayUnits, useExperiments, useProfile, useProtocols, useResults } from "../hooks";
 import { BIOMARKER_MAP, bloodOnly, bodyOnly, shortName } from "../knowledge";
 import { useProfiles } from "../profiles";
 import { href } from "../router";
@@ -34,7 +34,7 @@ function greeting(hour: number): string {
 
 /** The main dashboard: today's plan first (protocols and habits to tick off, what's coming up), then health at a glance. */
 export function HomePage() {
-  const all = useAllMeasurements();
+  const all = useResults();
   const protocols = useProtocols();
   const experiments = useExperiments();
   const checkIns = useCheckIns();

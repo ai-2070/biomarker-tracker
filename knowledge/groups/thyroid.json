@@ -1,0 +1,259 @@
+{
+  "id": "thyroid",
+  "name": "Thyroid hormones and their control",
+  "label": "Thyroid tests together",
+  "markers": [
+    "tsh",
+    "ft4",
+    "ft3",
+    "tpo_antibodies"
+  ],
+  "summary": "TSH from the pituitary gland tells the thyroid how hard to work, and free T4 and free T3 are the hormones the thyroid answers with. Because each one moves the others, doctors read them together: the same TSH can mean different things next to a low, normal or high free T4. TPO antibodies show whether the immune system has been targeting the thyroid.",
+  "howTheyWork": [
+    {
+      "label": "Pituitary",
+      "text": "The pituitary gland at the base of the brain releases TSH (thyroid-stimulating hormone), which tells the thyroid to make hormone."
+    },
+    {
+      "label": "Thyroid",
+      "text": "The thyroid makes mostly T4 (thyroxine) and a little T3 (triiodothyronine). Most of each is carried by proteins in the blood; the small free part is what the tests called free T4 and free T3 measure."
+    },
+    {
+      "label": "Body tissues",
+      "text": "Tissues such as the liver turn T4 into T3, the active form. During illness or fasting they make less T3, without any thyroid disease."
+    },
+    {
+      "label": "Feedback",
+      "text": "When free T4 and T3 are high, the pituitary makes less TSH; when they are low, it makes more. Small changes in the hormones cause large changes in TSH, which is why TSH is often the first test."
+    },
+    {
+      "label": "Immune system",
+      "text": "In autoimmune thyroid disease the immune system makes antibodies against thyroid peroxidase (TPO), an enzyme the thyroid uses to make hormone. Over years this can wear the thyroid down."
+    }
+  ],
+  "patterns": [
+    {
+      "markers": [
+        "tsh",
+        "ft4",
+        "tpo_antibodies"
+      ],
+      "pattern": "TSH high, free T4 low",
+      "meaning": "This is the usual pattern of an underactive thyroid (primary hypothyroidism): the thyroid makes too little hormone, so the pituitary pushes harder with more TSH. Positive TPO antibodies with it support an autoimmune cause such as Hashimoto's thyroiditis, but do not prove it.",
+      "sources": [
+        {
+          "pmid": "24275187",
+          "doi": "10.1016/j.beem.2013.10.003",
+          "title": "Pitfalls in the measurement and interpretation of thyroid function tests.",
+          "year": 2013,
+          "studyType": "review"
+        },
+        {
+          "pmid": "33320308",
+          "doi": "10.1007/s40618-020-01482-4",
+          "title": "An update on non-thyroidal illness syndrome.",
+          "year": 2021,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "tsh",
+        "ft4",
+        "tpo_antibodies"
+      ],
+      "pattern": "TSH high, free T4 within the range",
+      "meaning": "This is called subclinical (mild) hypothyroidism and is found in up to 10% of adults, most often from Hashimoto's thyroiditis. TSH also rises with age, so in older people a value a little above the usual 4 to 5 mU/L limit can be normal. A European guideline advises measuring TSH and free T4 again, with TPO antibodies, preferably after 2 to 3 months. TSH can also rise for a short time while recovering from an illness.",
+      "sources": [
+        {
+          "pmid": "31287527",
+          "doi": "10.1001/jama.2019.9052",
+          "title": "Subclinical Hypothyroidism: A Review.",
+          "year": 2019,
+          "studyType": "review"
+        },
+        {
+          "pmid": "24783053",
+          "doi": "10.1159/000356507",
+          "title": "2013 ETA Guideline: Management of Subclinical Hypothyroidism.",
+          "year": 2013,
+          "studyType": "guideline"
+        },
+        {
+          "pmid": "24275187",
+          "doi": "10.1016/j.beem.2013.10.003",
+          "title": "Pitfalls in the measurement and interpretation of thyroid function tests.",
+          "year": 2013,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "tsh",
+        "ft4",
+        "ft3"
+      ],
+      "pattern": "TSH low, free T4 or free T3 high",
+      "meaning": "This is the usual pattern of too much thyroid hormone (thyrotoxicosis): the pituitary goes quiet because hormone levels are already high. Common causes are Graves' disease, toxic nodular goitre, inflammation of the thyroid (thyroiditis) and too much thyroid hormone medicine. A low TSH with normal free T4 and T3 is called subclinical. Early in pregnancy, the hormone hCG can lower TSH and briefly raise free T4.",
+      "sources": [
+        {
+          "pmid": "24275187",
+          "doi": "10.1016/j.beem.2013.10.003",
+          "title": "Pitfalls in the measurement and interpretation of thyroid function tests.",
+          "year": 2013,
+          "studyType": "review"
+        },
+        {
+          "pmid": "27038492",
+          "doi": "10.1016/s0140-6736(16)00278-6",
+          "title": "Hyperthyroidism.",
+          "year": 2016,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "tpo_antibodies",
+        "tsh",
+        "ft4"
+      ],
+      "pattern": "TPO antibodies positive, with normal or raised TSH",
+      "meaning": "In a large US survey about 11% of people without known thyroid disease had TPO antibodies, more often women and older people, and many had normal hormone levels. In a 20-year British study, people with thyroid antibodies were more likely to develop an underactive thyroid, and the risk was highest when antibodies came with a raised TSH. Antibodies alone show risk, not thyroid failure.",
+      "sources": [
+        {
+          "pmid": "11836274",
+          "doi": "10.1210/jcem.87.2.8182",
+          "title": "Serum TSH, T(4), and thyroid antibodies in the United States population (1988 to 1994): National Health and Nutrition Examination Survey (NHANES III).",
+          "year": 2002,
+          "studyType": "observational",
+          "n": 17353
+        },
+        {
+          "pmid": "7641412",
+          "doi": "10.1111/j.1365-2265.1995.tb01894.x",
+          "title": "The incidence of thyroid disorders in the community: a twenty-year follow-up of the Whickham Survey.",
+          "year": 1995,
+          "studyType": "observational"
+        },
+        {
+          "pmid": "31287527",
+          "doi": "10.1001/jama.2019.9052",
+          "title": "Subclinical Hypothyroidism: A Review.",
+          "year": 2019,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "ft3",
+        "ft4",
+        "tsh"
+      ],
+      "pattern": "Free T3 low, TSH normal or low, during or after illness",
+      "meaning": "In illness, after surgery and with fasting, the body turns less T4 into T3, so free T3 (and in severe illness free T4) can be low while TSH stays normal or low. This is called non-thyroidal illness and is not thyroid disease. During recovery TSH can rise above the range for a short time before the hormones return to normal, so results from around an illness can mislead.",
+      "sources": [
+        {
+          "pmid": "24275187",
+          "doi": "10.1016/j.beem.2013.10.003",
+          "title": "Pitfalls in the measurement and interpretation of thyroid function tests.",
+          "year": 2013,
+          "studyType": "review"
+        },
+        {
+          "pmid": "33320308",
+          "doi": "10.1007/s40618-020-01482-4",
+          "title": "An update on non-thyroidal illness syndrome.",
+          "year": 2021,
+          "studyType": "review"
+        },
+        {
+          "pmid": "31745528",
+          "doi": "10.1210/js.2019-00325",
+          "title": "Nonthyroidal Illness Syndrome Across the Ages.",
+          "year": 2019,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "tsh",
+        "ft4",
+        "ft3"
+      ],
+      "pattern": "TSH low, free T4 and T3 high, with high-dose biotin in the blood",
+      "meaning": "Many thyroid tests use biotin in their chemistry. High-dose biotin, widely used for hair and nails, can make TSH read falsely low and free T4 and T3 falsely high on such tests, which looks like an overactive thyroid. The effect depends on the lab's test platform, and results have returned to normal far faster than real thyroid disease could explain once biotin was no longer in the blood.",
+      "sources": [
+        {
+          "pmid": "35953126",
+          "doi": "10.1016/bs.acc.2022.03.005",
+          "title": "Immunoassay design and biotin interference.",
+          "year": 2022,
+          "studyType": "review"
+        },
+        {
+          "pmid": "27362288",
+          "doi": "10.1210/jc.2016-1971",
+          "title": "Factitious Graves' Disease Due to Biotin Immunoassay Interference-A Case and Review of the Literature.",
+          "year": 2016,
+          "studyType": "review"
+        },
+        {
+          "pmid": "34042535",
+          "doi": "10.1089/thy.2020.0866",
+          "title": "Biotin Interference in Assays for Thyroid Hormones, Thyrotropin and Thyroglobulin.",
+          "year": 2021,
+          "studyType": "observational",
+          "n": 13
+        }
+      ]
+    }
+  ],
+  "calculations": [],
+  "otherTests": [
+    {
+      "name": "TSH receptor antibodies (TRAb)",
+      "why": "Antibodies that switch the thyroid on in Graves' disease. Doctors use them to tell Graves' disease apart from other causes of a low TSH and high hormones."
+    }
+  ],
+  "cautions": [
+    "One set of results is a snapshot. Illness, recovery from illness, pregnancy and some medicines change thyroid tests without thyroid disease, and a first abnormal TSH is often measured again.",
+    "Ranges depend on the lab and the test method. TPO antibody limits apply only to the assay that printed them, and free T4 on the same sample can differ markedly between test platforms, especially during illness.",
+    "TSH rises with age in people without thyroid disease, so a range made from younger adults can make healthy older people look underactive.",
+    "High-dose biotin can distort many thyroid immunoassays in either direction, depending on how the test is built."
+  ],
+  "sources": [
+    {
+      "pmid": "24275187",
+      "doi": "10.1016/j.beem.2013.10.003",
+      "title": "Pitfalls in the measurement and interpretation of thyroid function tests.",
+      "year": 2013,
+      "studyType": "review"
+    },
+    {
+      "pmid": "31287527",
+      "doi": "10.1001/jama.2019.9052",
+      "title": "Subclinical Hypothyroidism: A Review.",
+      "year": 2019,
+      "studyType": "review"
+    },
+    {
+      "pmid": "24783053",
+      "doi": "10.1159/000356507",
+      "title": "2013 ETA Guideline: Management of Subclinical Hypothyroidism.",
+      "year": 2013,
+      "studyType": "guideline"
+    },
+    {
+      "pmid": "30283735",
+      "doi": "10.1159/000490384",
+      "title": "2018 European Thyroid Association Guideline for the Management of Graves' Hyperthyroidism.",
+      "year": 2018,
+      "studyType": "guideline"
+    }
+  ]
+}

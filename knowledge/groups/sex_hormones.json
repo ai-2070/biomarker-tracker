@@ -1,0 +1,305 @@
+{
+  "id": "sex_hormones",
+  "name": "Sex hormones, their carriers and their control",
+  "label": "Sex hormones together",
+  "markers": [
+    "testosterone",
+    "free_testosterone",
+    "shbg",
+    "albumin",
+    "lh",
+    "fsh",
+    "estradiol",
+    "prolactin"
+  ],
+  "summary": "Testosterone and oestradiol (estradiol) are made in the testes and ovaries on orders from the pituitary gland, through LH and FSH. Most testosterone travels bound to SHBG and albumin, so a total testosterone result is read with SHBG, and a low testosterone is read with LH and FSH to see whether the testes or the brain's signal is involved. Prolactin can turn the whole system down.",
+  "howTheyWork": [
+    {
+      "label": "Brain",
+      "text": "The hypothalamus releases GnRH (gonadotrophin-releasing hormone), which tells the pituitary gland to release LH (luteinising hormone) and FSH (follicle-stimulating hormone)."
+    },
+    {
+      "label": "Testes and ovaries",
+      "text": "In men, LH tells the testes to make testosterone and FSH supports sperm production. In women, the same two hormones drive the menstrual cycle and the ovaries' production of oestradiol."
+    },
+    {
+      "label": "Carriers in the blood",
+      "text": "Most testosterone is held tightly by SHBG (sex hormone-binding globulin) or loosely by albumin. Only a small free part is not bound, so total testosterone depends on how much SHBG there is."
+    },
+    {
+      "label": "Conversion",
+      "text": "The enzyme aromatase, found in the testes, liver, brain and fat, turns some testosterone into oestradiol. In men most oestradiol comes from testosterone, and levels are higher with more body fat."
+    },
+    {
+      "label": "Feedback",
+      "text": "Testosterone and oestradiol signal the brain to release less GnRH, LH and FSH. Hormones taken from outside the body send the same signal. A high prolactin also dampens GnRH."
+    }
+  ],
+  "patterns": [
+    {
+      "markers": [
+        "testosterone",
+        "shbg",
+        "free_testosterone"
+      ],
+      "pattern": "Total testosterone low, SHBG low",
+      "meaning": "A low SHBG lowers total testosterone while the free part can be closer to normal. Low SHBG is common with obesity, diabetes, fatty liver and an underactive thyroid. Guidelines suggest a free testosterone, measured or calculated from total testosterone and SHBG, when total is near the lower limit or SHBG is likely changed. In women, assessment for PCOS (polycystic ovary syndrome) uses free as well as total testosterone.",
+      "sources": [
+        {
+          "pmid": "29562364",
+          "doi": "10.1210/jc.2018-00229",
+          "title": "Testosterone Therapy in Men With Hypogonadism: An Endocrine Society Clinical Practice Guideline.",
+          "year": 2018,
+          "studyType": "guideline"
+        },
+        {
+          "pmid": "42207626",
+          "doi": "10.1001/jama.2026.8526",
+          "title": "Adult Male Hypogonadism: A Review.",
+          "year": 2026,
+          "studyType": "review"
+        },
+        {
+          "pmid": "40427034",
+          "doi": "10.3390/biomedicines13051207",
+          "title": "New Insights in the Diagnostic Potential of Sex Hormone-Binding Globulin (SHBG)-Clinical Approach.",
+          "year": 2025,
+          "studyType": "review"
+        },
+        {
+          "pmid": "37580037",
+          "doi": "10.1093/humrep/dead156",
+          "title": "Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome†.",
+          "year": 2023,
+          "studyType": "guideline"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "testosterone",
+        "shbg",
+        "free_testosterone"
+      ],
+      "pattern": "Total testosterone normal or high, SHBG high",
+      "meaning": "A high SHBG holds more testosterone bound, so the total can look normal while the free part is lower. SHBG is raised by an overactive thyroid, by contraceptive pills and with weight loss or fasting. Calculated free testosterone agrees well with the reference method across low and very high SHBG, but not in pregnancy, when oestradiol takes up part of SHBG.",
+      "sources": [
+        {
+          "pmid": "10523012",
+          "doi": "10.1210/jcem.84.10.6079",
+          "title": "A critical evaluation of simple methods for the estimation of free testosterone in serum.",
+          "year": 1999,
+          "studyType": "observational"
+        },
+        {
+          "pmid": "40427034",
+          "doi": "10.3390/biomedicines13051207",
+          "title": "New Insights in the Diagnostic Potential of Sex Hormone-Binding Globulin (SHBG)-Clinical Approach.",
+          "year": 2025,
+          "studyType": "review"
+        },
+        {
+          "pmid": "29562364",
+          "doi": "10.1210/jc.2018-00229",
+          "title": "Testosterone Therapy in Men With Hypogonadism: An Endocrine Society Clinical Practice Guideline.",
+          "year": 2018,
+          "studyType": "guideline"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "testosterone",
+        "lh",
+        "fsh"
+      ],
+      "pattern": "Testosterone low, LH and FSH high",
+      "meaning": "This points to the testes themselves (primary hypogonadism): the pituitary sends a strong signal, but the testes make too little testosterone. The most common cause is Klinefelter syndrome (an extra X chromosome), which often goes unnoticed. Doctors measure LH and FSH once a low testosterone is confirmed, to tell this type apart from a weak signal from the brain.",
+      "sources": [
+        {
+          "pmid": "42207626",
+          "doi": "10.1001/jama.2026.8526",
+          "title": "Adult Male Hypogonadism: A Review.",
+          "year": 2026,
+          "studyType": "review"
+        },
+        {
+          "pmid": "29562364",
+          "doi": "10.1210/jc.2018-00229",
+          "title": "Testosterone Therapy in Men With Hypogonadism: An Endocrine Society Clinical Practice Guideline.",
+          "year": 2018,
+          "studyType": "guideline"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "testosterone",
+        "lh",
+        "fsh",
+        "prolactin"
+      ],
+      "pattern": "Testosterone low, LH and FSH low or normal",
+      "meaning": "This points to the hypothalamus or pituitary (secondary hypogonadism): the signal to the testes is weak. The most common reversible causes are obesity, severe illness and medicines such as opioids, corticosteroids and those that raise prolactin. A high prolactin is among the most common causes of this pattern in both sexes, so prolactin is often read with it.",
+      "sources": [
+        {
+          "pmid": "42207626",
+          "doi": "10.1001/jama.2026.8526",
+          "title": "Adult Male Hypogonadism: A Review.",
+          "year": 2026,
+          "studyType": "review"
+        },
+        {
+          "pmid": "36974474",
+          "doi": "10.1210/clinem/dgad174",
+          "title": "Approach to the Patient With Prolactinoma.",
+          "year": 2023,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "lh",
+        "fsh",
+        "testosterone",
+        "shbg"
+      ],
+      "pattern": "LH and FSH very low during testosterone treatment or anabolic steroid use",
+      "meaning": "Testosterone and anabolic steroids from outside the body strengthen the feedback signal, so the pituitary releases little LH and FSH and the testes make less of their own testosterone and sperm. Very low SHBG and HDL cholesterol are other clues doctors note. After use ends, LH, FSH and testosterone can stay low for weeks to months; most men who used steroids for under a year recovered within a year.",
+      "sources": [
+        {
+          "pmid": "35783920",
+          "doi": "10.1177/17562872221105017",
+          "title": "Understanding and managing the suppression of spermatogenesis caused by testosterone replacement therapy (TRT) and anabolic-androgenic steroids (AAS).",
+          "year": 2022,
+          "studyType": "review"
+        },
+        {
+          "pmid": "30753550",
+          "doi": "10.1210/jc.2018-01882",
+          "title": "Diagnosis and Management of Anabolic Androgenic Steroid Use.",
+          "year": 2019,
+          "studyType": "review"
+        },
+        {
+          "pmid": "28258581",
+          "doi": "10.1007/s40279-017-0709-z",
+          "title": "Effects of Anabolic Androgenic Steroids on the Reproductive System of Athletes and Recreational Users: A Systematic Review and Meta-Analysis.",
+          "year": 2017,
+          "studyType": "meta-analysis"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "prolactin",
+        "lh",
+        "testosterone",
+        "estradiol"
+      ],
+      "pattern": "Prolactin high, with low LH and low testosterone or oestradiol",
+      "meaning": "A high prolactin dampens GnRH, so LH pulses fall and the testes or ovaries make less hormone. This can cause irregular or missed periods, infertility and low sex drive. Prolactin also rises with sleep, stress, ovulation, pregnancy and many medicines, and part of a high result can be macroprolactin, a large inactive form. A mildly raised result is often measured again.",
+      "sources": [
+        {
+          "pmid": "31847209",
+          "doi": "10.3390/jcm8122203",
+          "title": "Hyperprolactinaemia.",
+          "year": 2019,
+          "studyType": "review"
+        },
+        {
+          "pmid": "36974474",
+          "doi": "10.1210/clinem/dgad174",
+          "title": "Approach to the Patient With Prolactinoma.",
+          "year": 2023,
+          "studyType": "review"
+        },
+        {
+          "pmid": "26642103",
+          "doi": "10.4158/ep15938.dsc",
+          "title": "AMERICAN ASSOCIATION OF CLINICAL ENDOCRINOLOGISTS, AMERICAN COLLEGE OF ENDOCRINOLOGY DISEASE STATE CLINICAL REVIEW: CLINICAL RELEVANCE OF MACROPROLACTIN IN THE ABSENCE OR PRESENCE OF TRUE HYPERPROLACTINEMIA.",
+          "year": 2015,
+          "studyType": "review"
+        }
+      ]
+    }
+  ],
+  "calculations": [
+    "free_testosterone_calc"
+  ],
+  "otherTests": [
+    {
+      "name": "Macroprolactin check",
+      "why": "When prolactin is high, labs can test how much is macroprolactin, an inactive form that standard tests also count, to avoid needless scans and treatment."
+    },
+    {
+      "name": "Semen analysis",
+      "why": "Testosterone treatment and anabolic steroids suppress sperm production through low FSH, which blood hormone results alone do not show."
+    }
+  ],
+  "cautions": [
+    "Guidelines base a diagnosis of low testosterone on at least two fasting samples taken in the morning (7 to 10 am), together with symptoms, never on one result.",
+    "Ranges depend on sex, age, the test method and, in women, the day of the cycle, pregnancy and menopause. Direct immunoassays are less accurate at the low testosterone levels found in women, and very low oestradiol levels are hard to measure accurately.",
+    "Calculated free testosterone depends on the SHBG test, does not hold in pregnancy, and labs use different methods, so free testosterone results are best compared within one lab.",
+    "Stress, sleep, exercise and even the stress of the blood draw can raise prolactin briefly, so the conditions of the sample matter."
+  ],
+  "sources": [
+    {
+      "pmid": "29562364",
+      "doi": "10.1210/jc.2018-00229",
+      "title": "Testosterone Therapy in Men With Hypogonadism: An Endocrine Society Clinical Practice Guideline.",
+      "year": 2018,
+      "studyType": "guideline"
+    },
+    {
+      "pmid": "42207626",
+      "doi": "10.1001/jama.2026.8526",
+      "title": "Adult Male Hypogonadism: A Review.",
+      "year": 2026,
+      "studyType": "review"
+    },
+    {
+      "pmid": "10523012",
+      "doi": "10.1210/jcem.84.10.6079",
+      "title": "A critical evaluation of simple methods for the estimation of free testosterone in serum.",
+      "year": 1999,
+      "studyType": "observational"
+    },
+    {
+      "pmid": "35783920",
+      "doi": "10.1177/17562872221105017",
+      "title": "Understanding and managing the suppression of spermatogenesis caused by testosterone replacement therapy (TRT) and anabolic-androgenic steroids (AAS).",
+      "year": 2022,
+      "studyType": "review"
+    },
+    {
+      "pmid": "12198740",
+      "doi": "10.1080/tam.5.2.98.102",
+      "title": "Estradiol in elderly men.",
+      "year": 2002,
+      "studyType": "review"
+    },
+    {
+      "pmid": "31847209",
+      "doi": "10.3390/jcm8122203",
+      "title": "Hyperprolactinaemia.",
+      "year": 2019,
+      "studyType": "review"
+    },
+    {
+      "pmid": "37580037",
+      "doi": "10.1093/humrep/dead156",
+      "title": "Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome†.",
+      "year": 2023,
+      "studyType": "guideline"
+    },
+    {
+      "pmid": "23463657",
+      "doi": "10.1210/jc.2012-3780",
+      "title": "Challenges to the measurement of estradiol: an endocrine society position statement.",
+      "year": 2013,
+      "studyType": "guideline"
+    }
+  ]
+}

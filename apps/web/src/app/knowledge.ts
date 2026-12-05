@@ -4,11 +4,14 @@ import { type FitnessTestDef, validateFitnessTest } from "@bt/shared/core/fitnes
 import { type ComparisonTopicFile, TOPICS, validateComparisonTopic } from "@bt/shared/core/foodComparison";
 import { CATEGORY_ORDER, validateBiomarkerDef } from "@bt/shared/core/knowledge";
 import { type LifestyleDef, validateLifestyleDef } from "@bt/shared/core/lifestyle";
+import { type MarkerGroupDef, validateMarkerGroup } from "@bt/shared/core/markerGroups";
 import { type NutrientDef, validateNutrientDef } from "@bt/shared/core/nutrients";
 import { PHENOAGE_GAP_DEF, PHENOAGE_GAP_ID } from "@bt/shared/core/phenoageWatch";
+import { type PretestKnowledge, validatePretest } from "@bt/shared/core/pretest";
 import type { BiomarkerDef, EvidenceClaim, FoodTable } from "@bt/shared/core/types";
 import { validateWholeFoodDef, type WholeFoodDef } from "@bt/shared/core/wholeFoods";
 import foodTable from "../../../../knowledge/foods/cofid-foods.json";
+import pretestFile from "../../../../knowledge/pretest/notes.json";
 import { lowerFirst } from "./format";
 
 // Bundled at build time; nothing is fetched at runtime.
@@ -32,6 +35,33 @@ export const BIOMARKERS: readonly BiomarkerDef[] = load();
 export const BIOMARKER_MAP: ReadonlyMap<string, BiomarkerDef> = new Map(BIOMARKERS.map((d) => [d.id, d]));
 
 export { CATEGORY_ORDER };
+
+// Markers read together (iron with CRP, thyroid hormones…), in a fixed order for lists.
+const GROUP_ORDER = [
+  "blood_count",
+  "iron",
+  "b12_folate",
+  "inflammation",
+  "kidneys",
+  "liver",
+  "blood_sugar",
+  "blood_fats",
+  "waist_and_metabolism",
+  "thyroid",
+  "sex_hormones",
+  "bone_minerals",
+];
+const groupModules = import.meta.glob<unknown>("../../../../knowledge/groups/*.json", { eager: true, import: "default" });
+const MARKER_IDS = new Set(BIOMARKERS.map((d) => d.id));
+export const MARKER_GROUPS: readonly MarkerGroupDef[] = Object.entries(groupModules)
+  .filter(([path, json]) => {
+    const errors = validateMarkerGroup(json, MARKER_IDS);
+    if (errors.length > 0) console.error(`Invalid knowledge file ${path}:`, errors);
+    return errors.length === 0;
+  })
+  .map(([, json]) => json as MarkerGroupDef)
+  .sort((a, b) => (GROUP_ORDER.indexOf(a.id) + 1 || 99) - (GROUP_ORDER.indexOf(b.id) + 1 || 99) || a.name.localeCompare(b.name));
+export const MARKER_GROUP_MAP: ReadonlyMap<string, MarkerGroupDef> = new Map(MARKER_GROUPS.map((g) => [g.id, g]));
 
 /** Body measurements (weight, waist, blood pressure…) are markers too, but not blood tests. */
 export const isBodyMarker = (def: BiomarkerDef): boolean => def.category === "Body";
@@ -160,3 +190,10 @@ export const CLOCK_FILE: ClockFile | undefined = Object.values(clockModules).fla
   if (errors.length > 0) console.error("Invalid knowledge file clocks/interventions.json:", errors);
   return errors.length === 0 ? [json as ClockFile] : [];
 })[0];
+
+/** What in the days before a test shifts some results (/knowledge/pretest/notes.json), validated. */
+export const PRETEST: PretestKnowledge | undefined = (() => {
+  const ok = validatePretest(pretestFile, new Set(BIOMARKER_MAP.keys())).length === 0;
+  if (!ok && import.meta.env.DEV) console.warn("knowledge/pretest/notes.json is invalid");
+  return ok ? (pretestFile as unknown as PretestKnowledge) : undefined;
+})();

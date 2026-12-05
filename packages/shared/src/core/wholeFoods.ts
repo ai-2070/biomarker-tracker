@@ -237,9 +237,10 @@ export const wholeFoodPrescribes = (f: WholeFoodDef): string[] => wholeFoodText(
 
 /**
  * The whole-food page a protocol item is about, by name or other name ("Extra virgin olive oil",
- * "EVOO 2 tbsp" → olive oil; "Blueberries"). Every word of the food's name must appear in the item.
+ * "EVOO 2 tbsp" → olive oil; "Blueberries"). Every word of the food's name must appear in the item. Works
+ * for any page with a name and other names (lifestyle topics too: "Sauna 3 times a week" → Sauna).
  */
-export function wholeFoodFor(label: string, foods: readonly WholeFoodDef[]): WholeFoodDef | undefined {
+export function wholeFoodFor<T extends Pick<WholeFoodDef, "name" | "otherNames">>(label: string, foods: readonly T[]): T | undefined {
   const words = (s: string) =>
     ` ${s
       .toLowerCase()

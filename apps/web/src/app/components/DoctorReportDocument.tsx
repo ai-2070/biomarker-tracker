@@ -17,6 +17,7 @@ const SOURCE_LABEL: Record<Measurement["source"], string> = {
   csv: "CSV import",
   photo: "Photo or scan (machine-read)",
   device: "Device export",
+  calculated: "Calculated by the app",
 };
 
 function readingText(series: Pick<DoctorReportSeries, "def">, reading: Measurement, unit: string) {

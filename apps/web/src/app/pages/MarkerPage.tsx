@@ -1,4 +1,5 @@
 import { todayIso } from "@bt/shared/core/dates";
+import { isCalculated } from "@bt/shared/core/markerCalcs";
 import { personalRange } from "@bt/shared/core/personalRange";
 import { computeTrend, flagLatest, isCritical, isOutOfRange, recentAverage, recentTotal, resolveRange } from "@bt/shared/core/trends";
 import type { BiomarkerDef, Citation, Profile } from "@bt/shared/core/types";
@@ -6,13 +7,17 @@ import { formatValue, listUnits } from "@bt/shared/core/units";
 import { markerTerms } from "@bt/shared/research/papers";
 import { Fragment, useMemo, useState } from "react";
 import { BodyFatComparison, BodyFatMass, BodyFatReferenceBadge } from "../components/BodyFatComparison";
+import { ChartWithCompare } from "../components/CompareChart";
+import { ConnectionsMap } from "../components/ConnectionsMap";
 import { CriticalBanner } from "../components/CriticalBanner";
 import { DunedinScores } from "../components/dashboard/agePace";
 import { FitnessPanel } from "../components/dashboard/fitness";
 import { WaistToHeightPanel } from "../components/dashboard/waistToHeight";
 import { Fold, FoldGroup } from "../components/disclosure";
 import { LeversPanel, leversHeading } from "../components/LeversPanel";
+import { MealsForMarker } from "../components/MealsForMarker";
 import { PaperLink } from "../components/PaperLink";
+import { ReadTogether } from "../components/ReadTogether";
 import { ResearchPanel } from "../components/ResearchPanel";
 import { SavedResults } from "../components/SavedResults";
 import { SleepTimingSection } from "../components/SleepTimingPanel";
@@ -21,7 +26,7 @@ import type { SharedTimeView } from "../components/timeControls";
 import { UnitSelect } from "../components/UnitSelect";
 import { Card, FlagBadge, LinkButton, Notice } from "../components/ui";
 import { displayUnitFor, formatDate, showChange, showMeasurement, showRange, showValue, valueUnit } from "../format";
-import { setDisplayUnit, useDisplayUnits, useMeasurementsFor, useMediaQuery, useProfile, useProtocols } from "../hooks";
+import { setDisplayUnit, useDisplayUnits, useMarkerResults, useMeasurementsFor, useMediaQuery, useProfile, useProtocols } from "../hooks";
 import { BIOMARKER_MAP, FITNESS_MAP, fullName, LIFESTYLE, nameInSentence, WHOLE_FOODS } from "../knowledge";
 import { href } from "../router";
 import { NotFound } from "./NotFound";
@@ -32,7 +37,7 @@ export function MarkerPage({ id, section }: { id: string; section?: string }) {
 
 function SingleMarkerPage({ id, section }: { id: string; section?: string }) {
   const def = BIOMARKER_MAP.get(id);
-  const measurements = useMeasurementsFor(id);
+  const measurements = useMarkerResults(id);
   const profile = useProfile();
   const units = useDisplayUnits();
   const protocols = useProtocols() ?? [];
@@ -98,6 +103,20 @@ function SingleMarkerPage({ id, section }: { id: string; section?: string }) {
                     {showMeasurement(def, trend.latest, unit)} <span className="text-lg font-normal text-ink-2">{valueUnit(def, unit)}</span>
                   </p>
                   {def.id === "body_fat" && <BodyFatMass measurement={trend.latest} />}
+                  {trend.latest.source === "calculated" && (
+                    <p className="mt-1 max-w-xl text-sm text-ink-2">
+                      {trend.latest.note}{" "}
+                      <a
+                        href={href({
+                          name: "groups",
+                          id: def.id === "non_hdl_cholesterol" ? "blood_fats" : def.id === "free_testosterone" ? "sex_hormones" : "kidneys",
+                        })}
+                        className="text-accent underline-offset-2 hover:underline"
+                      >
+                        How it's worked out
+                      </a>
+                    </p>
+                  )}
                 </div>
                 {def.id === "body_fat" && def.comparisonOnly && range?.source !== "lab" && !isCritical(latestFlag) ? (
                   <BodyFatReferenceBadge measurement={trend.latest} profile={profile} />
@@ -148,7 +167,7 @@ function SingleMarkerPage({ id, section }: { id: string; section?: string }) {
                   </Notice>
                 )}
               </div>
-              <TrendChart
+              <ChartWithCompare
                 key={def.id}
                 def={def}
                 measurements={measurements}
@@ -161,7 +180,9 @@ function SingleMarkerPage({ id, section }: { id: string; section?: string }) {
             </Card>
             {def.id === "waist" && <WaistToHeightPanel ms={measurements} profile={profile} scrollTo={section === "waist-to-height"} />}
             {def.id === "dunedinpace" && <DunedinScores results={measurements} />}
-            {def.id !== "sleep_duration" && <LifestyleLinks markerId={def.id} />}
+            <ConnectionsMap def={def} levers={!isCritical(latestFlag) && levers.count > 0} />
+            <ReadTogether markerId={def.id} />
+            <MealsForMarker markerId={def.id} />
           </>
         )}
         {measurements !== undefined && def.id === "body_fat" && <BodyFatComparison measurements={measurements} profile={profile} today={todayIso()} />}
@@ -179,7 +200,7 @@ function SingleMarkerPage({ id, section }: { id: string; section?: string }) {
                 key={wide ? "wide" : "narrow"}
                 defaultOpen={wide}
                 title="All results"
-                summary={`${measurements.length} ${measurements.length === 1 ? "result" : "results"}, newest first. Edit a reading or select several to delete.`}
+                summary={`${measurements.length} ${measurements.length === 1 ? "result" : "results"}, newest first. Edit a reading or select several to delete.${measurements.some(isCalculated) ? " Results calculated by the app aren't listed here: they follow from the results they come from." : ""}`}
               >
                 <SavedResults key={def.id} measurements={measurements} filterable={false} />
               </Fold>
@@ -196,6 +217,7 @@ function SingleMarkerPage({ id, section }: { id: string; section?: string }) {
                 summary={`${levers.count} ${levers.count === 1 ? "option" : "options"} from research, each graded${levers.focus ? `, for a ${levers.focus} result` : ""}`}
                 defaultOpen={!!levers.focus}
               >
+                <span id="levers" tabIndex={-1} className="block scroll-mt-6" />
                 <LeversPanel def={def} flag={latestFlag} protocols={protocols} />
               </Fold>
             )}
@@ -524,6 +546,8 @@ function SourceLink({ source: s }: { source: Citation }) {
 }
 
 /** Lifestyle research that mentions this marker (Sleep for sleep, Walking and Sauna for blood pressure…). */
+
+/** Blood pressure page: foods and habits whose research mentions the marker (single markers have the connections map). */
 function LifestyleLinks({ markerId }: { markerId: string }) {
   const topics = [
     ...WHOLE_FOODS.filter((f) => f.markers.includes(markerId)).map((f) => ({ id: f.id, name: f.name, to: href({ name: "wholefood", id: f.id }) })),

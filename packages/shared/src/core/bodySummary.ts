@@ -1,3 +1,4 @@
+import { heartAgeSplit } from "./ageParts";
 import { bmi, bmrMifflin, latestBloodPressure, latestBody, recentAverage, waistToHeight, waistToHeightBand } from "./body";
 import { fitnessAge, vo2maxForAge } from "./fitnessAge";
 import { type FitnessTestDef, fitnessSummary } from "./fitnessTests";
@@ -217,6 +218,9 @@ export function bodySummary(
               bloodPressureMedicine: h.input.treatedBp,
               diabetes: h.input.diabetes,
             },
+            whatAddsToIt: heartAgeSplit(h.input).parts.map((p) => ({ factor: p.factor, years: r1(p.years) })),
+            whatAddsToItAbout:
+              "Computed by the app: each factor against the equation's normal value (systolic 125, BMI 22.5, non-smoker, no diabetes); the parts add up exactly to heart age minus age. Arithmetic of the equation, not a promise of what changing one would do.",
             method:
               "Framingham office-based model with BMI (D'Agostino 2008). An estimate for ages 30-74 without heart disease; built on clinic blood pressure.",
           }

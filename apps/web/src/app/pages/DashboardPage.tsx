@@ -10,14 +10,14 @@ import { PlusIcon } from "../components/icons";
 import { SafetyNotices } from "../components/SafetyNotices";
 import { cx, LinkButton } from "../components/ui";
 import { formatDate } from "../format";
-import { useAllMeasurements, useExperiments, useProfile, useProtocols } from "../hooks";
+import { useExperiments, useProfile, useProtocols, useResults } from "../hooks";
 import { BIOMARKER_MAP, bloodOnly } from "../knowledge";
 import { useProfiles } from "../profiles";
 import { href } from "../router";
 
 /** The blood tests dashboard: biological age, what's in range, the timeline and saved-marker highlights. */
 export function BloodDashboardPage() {
-  const all = useAllMeasurements();
+  const all = useResults();
   const protocols = useProtocols();
   const experiments = useExperiments();
   const profile = useProfile();
@@ -50,6 +50,9 @@ export function BloodDashboardPage() {
           <LinkButton href={href({ name: "test-summary" })}>Summary of the latest test</LinkButton>
           <LinkButton variant="secondary" href={href({ name: "overview" })}>
             All results
+          </LinkButton>
+          <LinkButton variant="secondary" href={href({ name: "groups" })}>
+            Read together
           </LinkButton>
           <LinkButton href={href({ name: "add" })} className="max-sm:hidden lg:hidden">
             <PlusIcon />

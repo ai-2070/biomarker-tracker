@@ -18,6 +18,7 @@ import { LifestyleFigure } from "../components/LifestyleVisuals";
 import { ResearchPanel } from "../components/ResearchPanel";
 import { SafetyNotices } from "../components/SafetyNotices";
 import { Button, Card, cx, eyebrowStyles, FlagBadge, inputStyles, LinkButton, linkCardStyles, PageTitle } from "../components/ui";
+import { YourData } from "../components/YourData";
 import { displayUnitFor, formatDate, showMeasurement, valueUnit } from "../format";
 import { useAllMeasurements, useDisplayUnits, useProfile, useProtocols } from "../hooks";
 import { BIOMARKER_MAP, LIFESTYLE, LIFESTYLE_MAP } from "../knowledge";
@@ -197,6 +198,7 @@ export function LifestyleItemPage({ id }: { id: string }) {
             liveChecks
           />
           <ClaimEvidencePanel id={l.id} name={l.name} claims={l.claims} critical={false} title="Common claims to check" />
+          <YourData topic={l} markerIds={l.markers} what="habit" />
           {(l.whoShouldBeCareful.length > 0 || l.cautions.length > 0) && (
             <Card id="careful" className="flex scroll-mt-6 flex-col gap-3">
               <H2>Who should be careful</H2>

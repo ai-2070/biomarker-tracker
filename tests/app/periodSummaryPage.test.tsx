@@ -6,7 +6,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({ all: [] as Measurement[] }));
-vi.mock("../../apps/web/src/app/hooks", () => ({ useAllMeasurements: () => state.all, useProfile: () => ({ sex: "f" }), useDisplayUnits: () => ({}) }));
+vi.mock("../../apps/web/src/app/hooks", () => ({
+  useAllMeasurements: () => state.all,
+  useResults: () => state.all,
+  useProfile: () => ({ sex: "f" }),
+  useDisplayUnits: () => ({}),
+}));
 vi.mock("../../apps/web/src/app/brain/store", () => ({ askBrain: vi.fn() }));
 
 import { PeriodSummaryPage } from "../../apps/web/src/app/pages/PeriodSummaryPage";

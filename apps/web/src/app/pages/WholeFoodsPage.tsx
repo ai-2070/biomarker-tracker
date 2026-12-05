@@ -1,9 +1,11 @@
 import { todayIso } from "@bt/shared/core/dates";
 import { searchKnowledgeNames } from "@bt/shared/core/knowledgeNames";
 import { adultReference, type FoodDb, mealTotals, NUTRIENT_OF_KEY, shareOfReference } from "@bt/shared/core/meals";
+import { directStatusMarker, type NutrientDef } from "@bt/shared/core/nutrients";
 import { ageAt } from "@bt/shared/core/phenoageDraws";
 import { safetyLabels, safetyNotes } from "@bt/shared/core/protocols";
-import type { Citation, SafetyId } from "@bt/shared/core/types";
+import { computeTrend, flagLatest, isOutOfRange } from "@bt/shared/core/trends";
+import type { Citation, Measurement, SafetyId } from "@bt/shared/core/types";
 import { formatValue } from "@bt/shared/core/units";
 import { FOOD_GROUPS, type FoodGroup, type LoreSource, type WholeFoodDef } from "@bt/shared/core/wholeFoods";
 import { useState } from "react";
@@ -23,9 +25,11 @@ import { PaperLink } from "../components/PaperLink";
 import { ResearchPanel } from "../components/ResearchPanel";
 import { SafetyNotices } from "../components/SafetyNotices";
 import { Button, Card, cx, eyebrowStyles, inputStyles, LinkButton, linkCardStyles, PageTitle } from "../components/ui";
+import { YourData } from "../components/YourData";
 import { useFoodDb } from "../foodDb";
-import { useProfile, useProtocols } from "../hooks";
-import { BIOMARKER_MAP, fullName, NUTRIENT_MAP, WHOLE_FOOD_MAP, WHOLE_FOODS } from "../knowledge";
+import { displayUnitFor, formatDate, showMeasurement, valueUnit } from "../format";
+import { useDisplayUnits, useProfile, useProtocols, useResults } from "../hooks";
+import { BIOMARKER_MAP, fullName, NUTRIENT_MAP, shortName, WHOLE_FOOD_MAP, WHOLE_FOODS } from "../knowledge";
 import { href } from "../router";
 import { NotFound } from "./NotFound";
 
@@ -205,6 +209,8 @@ export function WholeFoodPage({ id }: { id: string }) {
           )}
 
           <ClaimEvidencePanel id={f.id} name={f.name} claims={f.claims} critical={false} title="Common claims to check" />
+
+          <YourData topic={f} markerIds={f.markers} what="food" />
 
           {(f.history || f.lore) && <History f={f} />}
 
@@ -410,6 +416,7 @@ function History({ f }: { f: WholeFoodDef }) {
  */
 function Measured({ f, db }: { f: WholeFoodDef; db: FoodDb | undefined }) {
   const profile = useProfile();
+  const results = useResults();
   const age = profile.birthMonth ? ageAt(profile.birthMonth, todayIso()) : undefined;
   if (!db) return <p className="text-sm text-ink-2">Loading the food table…</p>;
   return (
@@ -454,6 +461,7 @@ function Measured({ f, db }: { f: WholeFoodDef; db: FoodDb | undefined }) {
                 ))}
               </p>
             )}
+            <NutrientStatus nutrients={top.map((x) => x.n)} results={results} />
           </div>
         );
       })}
@@ -465,6 +473,43 @@ function Measured({ f, db }: { f: WholeFoodDef; db: FoodDb | undefined }) {
         </a>
       </p>
     </div>
+  );
+}
+
+/**
+ * The person's latest result for each nutrient's status marker ("Your vitamin B12: 380 pmol/L"), so a
+ * food rich in it links to what was measured in them. Food amounts are never compared with it.
+ */
+function NutrientStatus({ nutrients, results }: { nutrients: NutrientDef[]; results: Measurement[] | undefined }) {
+  const profile = useProfile();
+  const units = useDisplayUnits();
+  if (!results) return null;
+  const rows = nutrients.flatMap((n) =>
+    [directStatusMarker(n)].flatMap((id) => {
+      const def = id ? BIOMARKER_MAP.get(id) : undefined;
+      const ms = results.filter((m) => m.biomarkerId === id);
+      const t = ms.length ? computeTrend(ms) : undefined;
+      return def && t ? [{ def, latest: t.latest, flag: flagLatest(def, ms, profile) }] : [];
+    }),
+  );
+  if (!rows.length) return null;
+  return (
+    <p className="text-ink-2 tabular-nums">
+      Your latest:{" "}
+      {rows.map((r, i) => {
+        const unit = displayUnitFor(r.def, units[r.def.id]);
+        return (
+          <span key={r.def.id}>
+            {i > 0 && " · "}
+            <a href={href({ name: "marker", id: r.def.id })} className="text-ink underline underline-offset-2">
+              {shortName(r.def)}
+            </a>{" "}
+            {showMeasurement(r.def, r.latest, unit)} {valueUnit(r.def, unit)} ({formatDate(r.latest.date)}
+            {isOutOfRange(r.flag) ? `, ${r.flag.replace("critical-", "very ")}` : ""})
+          </span>
+        );
+      })}
+    </p>
   );
 }
 

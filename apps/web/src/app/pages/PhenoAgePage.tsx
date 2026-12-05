@@ -9,6 +9,7 @@ import { ExpirationDate } from "../components/dashboard/ExpirationDate";
 import { FitnessForYourAge } from "../components/dashboard/fitness";
 import { FitnessAgeSection } from "../components/dashboard/fitnessAge";
 import { HeartAgeSection } from "../components/dashboard/heartAge";
+import { PhenoAgeChange } from "../components/dashboard/phenoAgeChange";
 import { More } from "../components/disclosure";
 import { InlineBirthMonth } from "../components/InlineBirthMonth";
 import { PaperLink } from "../components/PaperLink";
@@ -61,6 +62,7 @@ export function PhenoAgePage() {
         ) : (
           <>
             <Result draw={latest} />
+            <PhenoAgeChange draws={summary.draws} />
             {summary.latestPartial && <NeedsMarkers partial={summary.latestPartial} newer />}
             {summary.draws.length > 1 && <History draws={summary.draws} />}
           </>

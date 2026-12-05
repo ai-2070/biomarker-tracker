@@ -49,6 +49,7 @@ const BLOOD: NavItem = {
   active: (r) =>
     r.name === "blood" ||
     r.name === "test-summary" ||
+    r.name === "groups" ||
     r.name === "period-summary" ||
     r.name === "overview" ||
     (r.name === "marker" && !isBodyRoute(r)) ||

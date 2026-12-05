@@ -1,0 +1,242 @@
+{
+  "id": "bone_minerals",
+  "name": "Calcium, vitamin D and bone minerals",
+  "label": "Bone minerals",
+  "markers": [
+    "vitamin_d",
+    "calcium",
+    "calcium_ionized",
+    "calcium_corrected",
+    "phosphate",
+    "magnesium",
+    "albumin",
+    "alp"
+  ],
+  "summary": "Calcium in the blood is kept in a narrow range by vitamin D, parathyroid hormone (PTH) and the bones, with help from magnesium. Albumin carries much of the calcium, and alkaline phosphatase (ALP) rises when bone turnover is high. Doctors read these together because a normal calcium can hide a problem elsewhere in the chain.",
+  "howTheyWork": [
+    {
+      "label": "Vitamin D",
+      "text": "The liver turns vitamin D into 25-hydroxyvitamin D, the form the test measures. The kidneys then make the active hormone, which the gut needs to absorb calcium and phosphate from food."
+    },
+    {
+      "label": "Parathyroid glands",
+      "text": "When blood calcium starts to fall, the parathyroid glands in the neck release PTH. PTH makes the kidneys produce more active vitamin D and keep calcium, and it pulls calcium out of bone."
+    },
+    {
+      "label": "Phosphate",
+      "text": "PTH also makes the kidneys pass more phosphate into the urine. So when PTH stays high for long, phosphate in the blood can fall."
+    },
+    {
+      "label": "Calcium in the blood",
+      "text": "About 40% of blood calcium is bound to proteins, mainly albumin, and about half is free (ionised). The free part is the active one that nerves and muscles use."
+    },
+    {
+      "label": "Magnesium",
+      "text": "The parathyroid glands need magnesium. A mildly low magnesium makes them release more PTH, but a very low magnesium blocks PTH release, and calcium falls."
+    },
+    {
+      "label": "Bone and ALP",
+      "text": "ALP comes mainly from the liver and bone. It is needed to mineralise bone, and the bone part rises when bone is being rebuilt or poorly mineralised."
+    }
+  ],
+  "patterns": [
+    {
+      "markers": [
+        "calcium",
+        "albumin",
+        "calcium_ionized"
+      ],
+      "pattern": "Total calcium low, albumin low",
+      "meaning": "About 40% of blood calcium travels on proteins, mainly albumin. When albumin is low, total calcium falls with it even if the free, active part is normal. Ionised calcium is measured directly, so it answers whether the active calcium is really low.",
+      "sources": [
+        {
+          "pmid": "27790378",
+          "doi": "10.1038/boneres.2016.41",
+          "title": "Vitamin D, calcium homeostasis and aging.",
+          "year": 2016,
+          "studyType": "review"
+        },
+        {
+          "pmid": "38610061",
+          "doi": "10.1093/ageing/afae072",
+          "title": "Discrepancies in corrected calcium versus ionised calcium in a geriatric population: an observational study.",
+          "year": 2024,
+          "studyType": "observational",
+          "n": 876
+        }
+      ]
+    },
+    {
+      "markers": [
+        "calcium_corrected",
+        "calcium_ionized",
+        "albumin"
+      ],
+      "pattern": "Corrected calcium normal, ionised calcium low",
+      "meaning": "Corrected calcium is a formula that adjusts total calcium for albumin, and it can be wrong. In older hospital patients it disagreed with ionised calcium in a third of tests and missed 28% of low calcium. In intensive care, a common formula found only 15.2% of truly low calcium. When it matters, doctors measure ionised calcium.",
+      "sources": [
+        {
+          "pmid": "38610061",
+          "doi": "10.1093/ageing/afae072",
+          "title": "Discrepancies in corrected calcium versus ionised calcium in a geriatric population: an observational study.",
+          "year": 2024,
+          "studyType": "observational",
+          "n": 876
+        },
+        {
+          "pmid": "42479742",
+          "doi": "10.1371/journal.pone.0354233",
+          "title": "Limited diagnostic utility of albumin-corrected calcium in the intensive care unit: A prospective comparison with ionised calcium.",
+          "year": 2026,
+          "studyType": "observational",
+          "n": 250
+        }
+      ]
+    },
+    {
+      "markers": [
+        "vitamin_d",
+        "calcium",
+        "phosphate"
+      ],
+      "pattern": "Vitamin D low, calcium normal",
+      "meaning": "Calcium can stay normal when vitamin D is low, because PTH rises and takes calcium from bone to hold the blood level. This is called secondary hyperparathyroidism. The cost is to bone, and the extra PTH passes phosphate into the urine, so phosphate can be low. A normal calcium therefore doesn't rule out an effect of low vitamin D on bone.",
+      "sources": [
+        {
+          "pmid": "33380700",
+          "doi": "10.4103/ijmr.ijmr_1961_19",
+          "title": "Nutritional rickets & osteomalacia: A practical approach to management.",
+          "year": 2020,
+          "studyType": "review"
+        },
+        {
+          "pmid": "36235800",
+          "doi": "10.3390/nu14194148",
+          "title": "Definition, Assessment, and Management of Vitamin D Inadequacy: Suggestions, Recommendations, and Warnings from the Italian Society for Osteoporosis, Mineral Metabolism and Bone Diseases (SIOMMMS).",
+          "year": 2022,
+          "studyType": "guideline"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "vitamin_d",
+        "alp",
+        "phosphate",
+        "calcium"
+      ],
+      "pattern": "Vitamin D low, ALP high",
+      "meaning": "High ALP with low vitamin D, often with low phosphate or calcium, is typical of osteomalacia: soft bones that don't mineralise properly. An Italian bone society says that in someone with symptoms, vitamin D staying below 25 to 30 nmol/L generally supports this, especially with a high ALP. A UK guideline names low vitamin D as the likely commonest cause of a raised ALP on its own.",
+      "sources": [
+        {
+          "pmid": "33380700",
+          "doi": "10.4103/ijmr.ijmr_1961_19",
+          "title": "Nutritional rickets & osteomalacia: A practical approach to management.",
+          "year": 2020,
+          "studyType": "review"
+        },
+        {
+          "pmid": "36235800",
+          "doi": "10.3390/nu14194148",
+          "title": "Definition, Assessment, and Management of Vitamin D Inadequacy: Suggestions, Recommendations, and Warnings from the Italian Society for Osteoporosis, Mineral Metabolism and Bone Diseases (SIOMMMS).",
+          "year": 2022,
+          "studyType": "guideline"
+        },
+        {
+          "pmid": "29122851",
+          "doi": "10.1136/gutjnl-2017-314924",
+          "title": "Guidelines on the management of abnormal liver blood tests.",
+          "year": 2018,
+          "studyType": "guideline"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "alp"
+      ],
+      "pattern": "ALP high: bone or liver?",
+      "meaning": "ALP comes mainly from the liver (bile ducts) and bone. It is normally higher in children who are growing and in pregnancy, when the placenta makes it. Raised ALP from bone is seen with fractures and bone disease; from the liver, with blocked or slowed bile flow. Doctors often add GGT, a liver enzyme not found in bone, to tell which.",
+      "sources": [
+        {
+          "pmid": "29122851",
+          "doi": "10.1136/gutjnl-2017-314924",
+          "title": "Guidelines on the management of abnormal liver blood tests.",
+          "year": 2018,
+          "studyType": "guideline"
+        },
+        {
+          "pmid": "40019430",
+          "doi": "10.1016/j.mayocp.2024.11.019",
+          "title": "Diagnostic Approach to Abnormal Alkaline Phosphatase Value.",
+          "year": 2025,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "magnesium",
+        "calcium",
+        "calcium_ionized"
+      ],
+      "pattern": "Magnesium low, calcium low",
+      "meaning": "A very low magnesium blocks the release of PTH, so calcium falls even though the parathyroid glands are healthy. Low calcium of this kind tends not to correct with calcium or vitamin D alone until magnesium is back to normal, which is why doctors usually check magnesium when calcium is low.",
+      "sources": [
+        {
+          "pmid": "40740723",
+          "doi": "10.1016/j.xkme.2025.101046",
+          "title": "Paradoxical Inadequate Parathyroid Hormone Secretion Secondary to Severe Hypomagnesemia: A Review of the Literature.",
+          "year": 2025,
+          "studyType": "review"
+        },
+        {
+          "pmid": "12105390",
+          "doi": "10.1097/00041552-200207000-00006",
+          "title": "Magnesium and the parathyroid.",
+          "year": 2002,
+          "studyType": "review"
+        }
+      ]
+    }
+  ],
+  "calculations": [],
+  "otherTests": [
+    {
+      "name": "Parathyroid hormone (PTH)",
+      "why": "The main controller of blood calcium. It shows whether a high or low calcium comes from the parathyroid glands or whether they are reacting to low vitamin D, and it isn't tracked here."
+    },
+    {
+      "name": "Gamma-glutamyl transferase (GGT)",
+      "why": "A liver enzyme that isn't found in bone. Read with a raised ALP, it helps show whether the ALP comes from the liver or from bone."
+    }
+  ],
+  "cautions": [
+    "One result is a snapshot. Vitamin D changes with the seasons and with sunlight, and cut-offs carry a margin of about 10% because labs measure it with some variation.",
+    "Labs use different formulas for corrected calcium, and most studies of how well they work were done in hospital patients, so results from different labs may not compare.",
+    "PTH, the hormone that ties these together, isn't tracked here, so the chain can only be read in part."
+  ],
+  "sources": [
+    {
+      "pmid": "33380700",
+      "doi": "10.4103/ijmr.ijmr_1961_19",
+      "title": "Nutritional rickets & osteomalacia: A practical approach to management.",
+      "year": 2020,
+      "studyType": "review"
+    },
+    {
+      "pmid": "27790378",
+      "doi": "10.1038/boneres.2016.41",
+      "title": "Vitamin D, calcium homeostasis and aging.",
+      "year": 2016,
+      "studyType": "review"
+    },
+    {
+      "pmid": "29122851",
+      "doi": "10.1136/gutjnl-2017-314924",
+      "title": "Guidelines on the management of abnormal liver blood tests.",
+      "year": 2018,
+      "studyType": "guideline"
+    }
+  ]
+}

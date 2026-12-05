@@ -1,0 +1,223 @@
+{
+  "id": "waist_and_metabolism",
+  "name": "Waist, blood fats, blood sugar and blood pressure",
+  "label": "Waist and metabolism",
+  "markers": [
+    "waist",
+    "weight",
+    "bp_systolic",
+    "bp_diastolic",
+    "triglycerides",
+    "hdl",
+    "glucose",
+    "hba1c"
+  ],
+  "summary": "Fat stored deep inside the belly tends to come with higher triglycerides, lower HDL cholesterol, higher blood sugar and higher blood pressure. These risk factors occur together more often than by chance, so doctors read body measurements and blood results side by side. The app shows them together but never decides whether they add up to a condition.",
+  "howTheyWork": [
+    {
+      "label": "Belly fat",
+      "text": "Some fat sits deep in the belly around the organs (visceral fat). It is linked more closely to heart and metabolic disease than fat under the skin, and a waist measurement gives a rough idea of it."
+    },
+    {
+      "label": "Fat spills over",
+      "text": "Fat under the skin can soak up fatty acids and triglycerides from the blood. When more fat sits in the belly, less of it is buffered this way, and the body's cells respond less well to insulin (insulin resistance)."
+    },
+    {
+      "label": "Blood fats",
+      "text": "Raised triglycerides and lowered HDL cholesterol are the blood fat changes counted in this cluster of risk factors that tends to come with belly fat."
+    },
+    {
+      "label": "Blood sugar",
+      "text": "With insulin resistance, blood glucose can drift up. Fasting glucose shows one moment; HbA1c reflects glucose stuck to red blood cells over their lifespan of weeks to months."
+    },
+    {
+      "label": "Blood pressure",
+      "text": "Visceral fat is also linked to high blood pressure. The reasons are thought to be several, and they aren't fully worked out."
+    }
+  ],
+  "patterns": [
+    {
+      "markers": [
+        "waist",
+        "triglycerides",
+        "hdl"
+      ],
+      "pattern": "Large waist, high triglycerides, low HDL",
+      "meaning": "These often occur together. A large waist with high fasting triglycerides (sometimes called the hypertriglyceridaemic waist) has been proposed as a simple first sign of visceral fat and the changes that come with it. Not fasting raises triglycerides slightly after normal meals, while HDL is largely unaffected, so one non-fasting result needs care.",
+      "sources": [
+        {
+          "pmid": "19805654",
+          "doi": "10.1161/circulationaha.109.192644",
+          "title": "Harmonizing the metabolic syndrome: a joint interim statement of the International Diabetes Federation Task Force on Epidemiology and Prevention; National Heart, Lung, and Blood Institute; American Heart Association; World Heart Federation; International Atherosclerosis Society; and International Association for the Study of Obesity.",
+          "year": 2009,
+          "studyType": "guideline"
+        },
+        {
+          "pmid": "17932584",
+          "doi": "10.1016/s0828-282x(07)71007-3",
+          "title": "Hypertriglyceridemic waist: a useful screening phenotype in preventive cardiology?",
+          "year": 2007,
+          "studyType": "review"
+        },
+        {
+          "pmid": "28935041",
+          "doi": "10.1016/j.jacc.2017.08.006",
+          "title": "A Test in Context: Lipid Profile, Fasting Versus Nonfasting.",
+          "year": 2017,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "waist",
+        "triglycerides",
+        "hdl",
+        "glucose",
+        "bp_systolic",
+        "bp_diastolic"
+      ],
+      "pattern": "Several of these raised at the same time",
+      "meaning": "A large waist, raised triglycerides, low HDL, raised fasting glucose and raised blood pressure are grouped as the metabolic syndrome. A 2009 statement by six international bodies counts 3 of these 5, with no single one required, and leaves waist cut-offs to each country or region. The app doesn't apply these definitions: that is a doctor's assessment.",
+      "sources": [
+        {
+          "pmid": "19805654",
+          "doi": "10.1161/circulationaha.109.192644",
+          "title": "Harmonizing the metabolic syndrome: a joint interim statement of the International Diabetes Federation Task Force on Epidemiology and Prevention; National Heart, Lung, and Blood Institute; American Heart Association; World Heart Federation; International Atherosclerosis Society; and International Association for the Study of Obesity.",
+          "year": 2009,
+          "studyType": "guideline"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "waist",
+        "weight"
+      ],
+      "pattern": "Weight steady, waist growing",
+      "meaning": "Weight and body mass index (BMI) can't tell where fat sits. Waist adds information beyond BMI for predicting illness and death, and in some countries people now have larger waists for the same BMI than decades ago. Trials found that exercise or diet changes can shrink the waist with or without weight loss, so the two numbers can move apart.",
+      "sources": [
+        {
+          "pmid": "32020062",
+          "doi": "10.1038/s41574-019-0310-7",
+          "title": "Waist circumference as a vital sign in clinical practice: a Consensus Statement from the IAS and ICCR Working Group on Visceral Obesity.",
+          "year": 2020,
+          "studyType": "guideline"
+        },
+        {
+          "pmid": "33882682",
+          "doi": "10.1161/cir.0000000000000973",
+          "title": "Obesity and Cardiovascular Disease: A Scientific Statement From the American Heart Association.",
+          "year": 2021,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "weight",
+        "waist",
+        "triglycerides",
+        "hdl",
+        "glucose",
+        "hba1c",
+        "bp_systolic",
+        "bp_diastolic"
+      ],
+      "pattern": "Weight falling, several results changing with it",
+      "meaning": "In a large study of people with type 2 diabetes and overweight, more weight lost over a year went with better HbA1c and glucose, blood pressure, triglycerides and HDL, but not LDL cholesterol. The American Heart Association notes that trials of medical weight loss have not shown lower rates of coronary artery disease.",
+      "sources": [
+        {
+          "pmid": "21593294",
+          "doi": "10.2337/dc10-2415",
+          "title": "Benefits of modest weight loss in improving cardiovascular risk factors in overweight and obese individuals with type 2 diabetes.",
+          "year": 2011,
+          "studyType": "observational",
+          "n": 5145
+        },
+        {
+          "pmid": "33882682",
+          "doi": "10.1161/cir.0000000000000973",
+          "title": "Obesity and Cardiovascular Disease: A Scientific Statement From the American Heart Association.",
+          "year": 2021,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "glucose",
+        "hba1c"
+      ],
+      "pattern": "Glucose and HbA1c don't agree",
+      "meaning": "Glucose is one moment; HbA1c depends on how long red blood cells live. Iron deficiency can make HbA1c high for the glucose, and it may fall after iron is restored without glucose changing. Bleeding, red cell breakdown or a transfusion can make it falsely low. Advanced kidney disease and inherited haemoglobin variants also affect it. For most people HbA1c is reliable.",
+      "sources": [
+        {
+          "pmid": "42745822",
+          "doi": "10.3389/fendo.2026.1898713",
+          "title": "Glycemic assessment when hemoglobin A1c is unreliable: a clinical-laboratory framework for kidney disease, anemia, and hemoglobinopathies.",
+          "year": 2026,
+          "studyType": "review"
+        },
+        {
+          "pmid": "41856328",
+          "doi": "10.1016/j.diabres.2026.113216",
+          "title": "Navigating the discordance: a comprehensive review of HbA1c-glycemia mismatch in clinical practice.",
+          "year": 2026,
+          "studyType": "review"
+        },
+        {
+          "pmid": "30361394",
+          "doi": "10.1136/jclinpath-2017-204755",
+          "title": "HbA1c: a review of non-glycaemic variables.",
+          "year": 2019,
+          "studyType": "review"
+        }
+      ]
+    }
+  ],
+  "calculations": [],
+  "otherTests": [
+    {
+      "name": "CT or MRI of belly fat",
+      "why": "Scans measure visceral fat accurately, which a tape measure can only estimate. Simple tools for routine care are still being developed."
+    }
+  ],
+  "cautions": [
+    "Waist is measured in different places (at the top of the hip bone, or midway between the lowest rib and the hip bone), and the difference is larger in women. Compare measurements taken the same way.",
+    "Waist cut-offs differ by country and ethnic group, so one number doesn't fit everyone.",
+    "Results that move together aren't proof that one causes another. One blood pressure reading or one blood test is a snapshot.",
+    "Weight loss that wasn't intended is worth discussing with a doctor, whatever the other results show.",
+    "The app never adds these up into a diagnosis such as the metabolic syndrome."
+  ],
+  "sources": [
+    {
+      "pmid": "19805654",
+      "doi": "10.1161/circulationaha.109.192644",
+      "title": "Harmonizing the metabolic syndrome: a joint interim statement of the International Diabetes Federation Task Force on Epidemiology and Prevention; National Heart, Lung, and Blood Institute; American Heart Association; World Heart Federation; International Atherosclerosis Society; and International Association for the Study of Obesity.",
+      "year": 2009,
+      "studyType": "guideline"
+    },
+    {
+      "pmid": "32020062",
+      "doi": "10.1038/s41574-019-0310-7",
+      "title": "Waist circumference as a vital sign in clinical practice: a Consensus Statement from the IAS and ICCR Working Group on Visceral Obesity.",
+      "year": 2020,
+      "studyType": "guideline"
+    },
+    {
+      "pmid": "31301983",
+      "doi": "10.1016/s2213-8587(19)30084-1",
+      "title": "Visceral and ectopic fat, atherosclerosis, and cardiometabolic disease: a position statement.",
+      "year": 2019,
+      "studyType": "guideline"
+    },
+    {
+      "pmid": "39235730",
+      "doi": "10.1007/s11886-024-02127-1",
+      "title": "Impact of Visceral and Hepatic Fat on Cardiometabolic Health.",
+      "year": 2024,
+      "studyType": "review"
+    }
+  ]
+}

@@ -11,6 +11,7 @@ const SOURCE: Record<Measurement["source"], string> = {
   csv: "CSV file",
   photo: "Photo or scanned report",
   device: "Device export",
+  calculated: "Calculated by the app",
 };
 
 /** Static, paper-first SVG: no animation, reference-band assumptions or interactive chart state. */

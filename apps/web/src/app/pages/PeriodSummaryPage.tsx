@@ -9,7 +9,7 @@ import { SummaryTabs } from "../components/SummaryTabs";
 import { SimpleSelect } from "../components/UnitSelect";
 import { Button, cx, FlagBadge, LinkButton } from "../components/ui";
 import { displayUnitFor, formatDate, showMeasurement, showValue, valueUnit } from "../format";
-import { useAllMeasurements, useDisplayUnits, useProfile } from "../hooks";
+import { useDisplayUnits, useProfile, useResults } from "../hooks";
 import { BIOMARKER_MAP, CATEGORY_ORDER, fullName } from "../knowledge";
 import { href, navigate } from "../router";
 
@@ -21,7 +21,7 @@ const pct = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(Math.r
  * how they compare with the period before, a trend only when there are enough tests, and what wasn't measured.
  */
 export function PeriodSummaryPage({ year }: { year?: number }) {
-  const all = useAllMeasurements();
+  const all = useResults();
   const profile = useProfile();
   const units = useDisplayUnits();
   const today = todayIso();

@@ -1,8 +1,10 @@
+import { type HeartFactor, heartAgeSplit } from "@bt/shared/core/ageParts";
 import { todayIso } from "@bt/shared/core/dates";
 import { AGE_RANGE, framinghamRisk, type HeartAgeData, heartAge, heartAgeData } from "@bt/shared/core/heartAge";
 import type { Measurement, Profile, ProtocolEntry } from "@bt/shared/core/types";
 import { formatDate, formatYears } from "../../format";
 import { href } from "../../router";
+import { YearParts } from "../AgeParts";
 import { InlineBirthMonth } from "../InlineBirthMonth";
 import { PaperLink } from "../PaperLink";
 import { Card, LinkButton, Notice } from "../ui";
@@ -143,6 +145,7 @@ function HeartAgeBody({ d, profile }: { d: HeartAgeData; profile: Profile }) {
           A predicted risk this high is usually discussed with a doctor, who can measure it properly (including cholesterol) and talk through the options.
         </Notice>
       )}
+      <HeartAgeParts i={i} />
       <dl className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-[auto_1fr]">
         {rows.map(([k, v]) => (
           <div key={k} className="contents">
@@ -155,5 +158,37 @@ function HeartAgeBody({ d, profile }: { d: HeartAgeData; profile: Profile }) {
         Something wrong? Smoking and conditions are in Settings → Your data; medicines in Habits; blood pressure and weight on the Body page.
       </p>
     </>
+  );
+}
+
+const FACTOR_LABEL: Record<HeartFactor, string> = {
+  "blood pressure": "Blood pressure",
+  BMI: "BMI",
+  smoking: "Smoking",
+  diabetes: "Diabetes",
+};
+
+/** What adds to heart age or takes years off, split exactly (`heartAgeSplit`). */
+function HeartAgeParts({ i }: { i: NonNullable<HeartAgeData["input"]> }) {
+  const split = heartAgeSplit(i);
+  if (split.parts.length === 0) return null;
+  const detail: Record<HeartFactor, string> = {
+    "blood pressure": `${Math.round(i.systolic)} against 125 mmHg${i.treatedBp ? ", treated" : ""}`,
+    BMI: `${i.bmi.toFixed(1)} against 22.5`,
+    smoking: "Smokes now",
+    diabetes: "Diabetes",
+  };
+  return (
+    <div className="flex flex-col gap-2">
+      <h3 className="font-medium">What adds to it</h3>
+      <YearParts
+        label="What each factor adds to heart age"
+        parts={split.parts.map((p) => ({ key: p.factor, label: FACTOR_LABEL[p.factor], detail: detail[p.factor], years: p.years }))}
+      />
+      <p className="text-sm text-ink-2">
+        Each factor against the equation's normal value. The parts add up exactly to the difference from your age. They are the equation's arithmetic, not a
+        promise of what changing one would do.
+      </p>
+    </div>
   );
 }

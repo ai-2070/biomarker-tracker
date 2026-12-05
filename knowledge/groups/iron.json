@@ -1,0 +1,241 @@
+{
+  "id": "iron",
+  "name": "Iron and its stores",
+  "label": "Iron and its stores",
+  "markers": [
+    "ferritin",
+    "iron",
+    "transferrin_saturation",
+    "hemoglobin",
+    "mcv",
+    "crp_hs"
+  ],
+  "summary": "Ferritin shows how much iron is stored, serum iron and transferrin saturation show how much is moving in the blood, and haemoglobin and MCV (red cell size) show whether red cell making is short of iron. CRP is read with them because inflammation raises ferritin and holds iron back in storage, which changes what the other numbers mean.",
+  "howTheyWork": [
+    {
+      "label": "Stores",
+      "text": "Spare iron is kept inside cells, bound to the storage protein ferritin. Some ferritin is also found in the blood, and its level follows the size of the stores, so a low ferritin is the most specific sign that stores are empty."
+    },
+    {
+      "label": "Transport",
+      "text": "Iron travels in the blood on a carrier protein, transferrin. Serum iron measures that moving iron, and transferrin saturation is the share of transferrin that is carrying iron."
+    },
+    {
+      "label": "Use in the bone marrow",
+      "text": "The bone marrow uses iron to make haemoglobin for new red cells. When too little arrives, new cells come out smaller and paler (lower MCV), and later haemoglobin falls."
+    },
+    {
+      "label": "Inflammation",
+      "text": "During infection or inflammation the liver makes CRP and a hormone called hepcidin. Hepcidin locks iron inside storage cells, so serum iron and transferrin saturation fall even when stores are full, while ferritin rises as part of the same reaction."
+    }
+  ],
+  "patterns": [
+    {
+      "markers": [
+        "ferritin",
+        "hemoglobin"
+      ],
+      "pattern": "Ferritin low, haemoglobin normal",
+      "meaning": "Iron stores usually run down before haemoglobin falls, so this pattern is typical of iron deficiency without anaemia (anaemia means a low haemoglobin). A ferritin below 15 µg/L points to absent stores and below 30 µg/L generally to low stores, though labs set their lower limit between 15 and 30 µg/L. Menstrual blood loss, pregnancy, low intake and blood donation are common reasons.",
+      "sources": [
+        {
+          "pmid": "34497146",
+          "doi": "10.1136/gutjnl-2021-325210",
+          "title": "British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults",
+          "year": 2021,
+          "studyType": "guideline"
+        },
+        {
+          "pmid": "33285139",
+          "doi": "10.1016/s0140-6736(20)32594-0",
+          "title": "Iron deficiency",
+          "year": 2021,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "ferritin",
+        "transferrin_saturation",
+        "hemoglobin",
+        "mcv"
+      ],
+      "pattern": "Ferritin, transferrin saturation, haemoglobin and MCV all low",
+      "meaning": "This is the textbook picture of iron deficiency anaemia: empty stores, little iron in transport, and small, pale red cells. The MCV is not always low, though: in one Canadian study 56 % of women with iron deficiency anaemia had a normal MCV. A low MCV tends to mean the shortage has lasted a while.",
+      "sources": [
+        {
+          "pmid": "27557596",
+          "doi": "10.1007/s10354-016-0505-7",
+          "title": "Iron deficiency or anemia of inflammation? : Differential diagnosis and mechanisms of anemia of inflammation",
+          "year": 2016,
+          "studyType": "review"
+        },
+        {
+          "pmid": "40602816",
+          "doi": "10.1503/cmaj.240570",
+          "title": "Diagnosis and management of iron deficiency in females",
+          "year": 2025,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "ferritin",
+        "crp_hs",
+        "transferrin_saturation"
+      ],
+      "pattern": "Ferritin normal or high, CRP high",
+      "meaning": "Ferritin rises with inflammation, so a normal ferritin may not rule out low iron stores when CRP is raised, even from an infection or a flare of a long-term condition. Doctors then lean on transferrin saturation: a value below 20 % with ferritin of 30 µg/L or more fits iron deficiency. A British guideline notes ferritin up to 100 µg/L can still go with low stores during inflammation, but above 150 µg/L makes that unlikely.",
+      "sources": [
+        {
+          "pmid": "34497146",
+          "doi": "10.1136/gutjnl-2021-325210",
+          "title": "British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults",
+          "year": 2021,
+          "studyType": "guideline"
+        },
+        {
+          "pmid": "40602816",
+          "doi": "10.1503/cmaj.240570",
+          "title": "Diagnosis and management of iron deficiency in females",
+          "year": 2025,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "ferritin",
+        "transferrin_saturation",
+        "iron",
+        "crp_hs",
+        "hemoglobin"
+      ],
+      "pattern": "Ferritin high, iron and transferrin saturation low, CRP high",
+      "meaning": "This pattern is typical of iron held back by inflammation: the body has iron in storage but hepcidin keeps it from reaching the blood, so little reaches the bone marrow. A ferritin above 200 µg/L with a low saturation is described as suggestive of this. When it lasts, it can lead to anaemia of inflammation, seen with long-term infections, inflammatory conditions, cancer or liver disease. Both problems can also occur together.",
+      "sources": [
+        {
+          "pmid": "27557596",
+          "doi": "10.1007/s10354-016-0505-7",
+          "title": "Iron deficiency or anemia of inflammation? : Differential diagnosis and mechanisms of anemia of inflammation",
+          "year": 2016,
+          "studyType": "review"
+        },
+        {
+          "pmid": "33285139",
+          "doi": "10.1016/s0140-6736(20)32594-0",
+          "title": "Iron deficiency",
+          "year": 2021,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "ferritin",
+        "transferrin_saturation",
+        "iron"
+      ],
+      "pattern": "Ferritin high, transferrin saturation high",
+      "meaning": "Doctors read this pair as a possible sign of iron overload. A saturation above 45 % with a high ferritin is a reason to look for haemochromatosis, an inherited condition in which the body absorbs too much iron. Serum iron and saturation also rise after an iron-rich meal or supplement, which is one reason doctors ask for these tests to be taken fasting.",
+      "sources": [
+        {
+          "pmid": "35662478",
+          "doi": "10.1016/j.jhep.2022.03.033",
+          "title": "EASL Clinical Practice Guidelines on haemochromatosis",
+          "year": 2022,
+          "studyType": "guideline"
+        },
+        {
+          "pmid": "27557596",
+          "doi": "10.1007/s10354-016-0505-7",
+          "title": "Iron deficiency or anemia of inflammation? : Differential diagnosis and mechanisms of anemia of inflammation",
+          "year": 2016,
+          "studyType": "review"
+        },
+        {
+          "pmid": "40602816",
+          "doi": "10.1503/cmaj.240570",
+          "title": "Diagnosis and management of iron deficiency in females",
+          "year": 2025,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "ferritin",
+        "transferrin_saturation",
+        "crp_hs"
+      ],
+      "pattern": "Ferritin high, transferrin saturation and CRP normal",
+      "meaning": "A raised ferritin with a normal saturation is a common finding, often linked with fatty liver, insulin resistance, type 2 diabetes or obesity (called metabolic hyperferritinaemia), and with alcohol. An expert consensus describes it as usually coming with a normal saturation. It ranges from small changes in iron handling to real iron build-up, so on its own it does not show how much iron the body holds.",
+      "sources": [
+        {
+          "pmid": "36805052",
+          "doi": "10.1038/s41574-023-00807-6",
+          "title": "Consensus Statement on the definition and classification of metabolic hyperferritinaemia",
+          "year": 2023,
+          "studyType": "guideline"
+        }
+      ]
+    }
+  ],
+  "calculations": [],
+  "otherTests": [
+    {
+      "name": "Transferrin or TIBC",
+      "why": "Transferrin, or total iron-binding capacity (TIBC), tends to rise in iron deficiency and fall in inflammation, which helps tell the two apart."
+    },
+    {
+      "name": "Soluble transferrin receptor",
+      "why": "Rises in iron deficiency but tends to stay normal in anaemia of inflammation, so a raised value alongside inflammation suggests both. The test is not standardised and many labs do not offer it."
+    },
+    {
+      "name": "Reticulocyte haemoglobin",
+      "why": "The haemoglobin inside the youngest red cells shows whether new red cells are short of iron. It can help where ferritin is hard to read, such as in kidney disease or inflammatory bowel disease."
+    },
+    {
+      "name": "Haemoglobin electrophoresis",
+      "why": "When red cells are small but iron tests are normal, this test looks for inherited haemoglobin conditions such as thalassaemia trait."
+    }
+  ],
+  "cautions": [
+    "Ferritin rises with inflammation, including infections, so a single normal value does not always mean stores are full. CRP measured on the same day helps show whether inflammation was present.",
+    "Serum iron and transferrin saturation change with recent meals and supplements and through the day; ferritin is not affected by a recent meal. Doctors usually ask for iron tests to be taken fasting.",
+    "Cut-offs differ between labs and guidelines (for ferritin, anything from 15 to 45 µg/L is used as the lower limit), so the lab's own range matters.",
+    "Iron indices can shift during the menstrual cycle, and one test is a snapshot. Patterns describe what is commonly seen, not what any one person has."
+  ],
+  "sources": [
+    {
+      "pmid": "34497146",
+      "doi": "10.1136/gutjnl-2021-325210",
+      "title": "British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults",
+      "year": 2021,
+      "studyType": "guideline"
+    },
+    {
+      "pmid": "33285139",
+      "doi": "10.1016/s0140-6736(20)32594-0",
+      "title": "Iron deficiency",
+      "year": 2021,
+      "studyType": "review"
+    },
+    {
+      "pmid": "27557596",
+      "doi": "10.1007/s10354-016-0505-7",
+      "title": "Iron deficiency or anemia of inflammation? : Differential diagnosis and mechanisms of anemia of inflammation",
+      "year": 2016,
+      "studyType": "review"
+    },
+    {
+      "pmid": "40602816",
+      "doi": "10.1503/cmaj.240570",
+      "title": "Diagnosis and management of iron deficiency in females",
+      "year": 2025,
+      "studyType": "review"
+    }
+  ]
+}

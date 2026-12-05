@@ -80,6 +80,22 @@ export interface Dashboard {
 
 const rank = (m: DashboardMarker) => (isCritical(m.flag) ? 0 : isOutOfRange(m.flag) ? 1 : 2);
 
+/** One marker's figure: its results, latest, flag, range and last change. Undefined without results. */
+export function dashboardMarker(def: BiomarkerDef, ms: readonly Measurement[], profile: Profile): DashboardMarker | undefined {
+  const t = computeTrend([...ms]);
+  if (!t) return undefined;
+  const range = resolveRange(def, t.latest, profile);
+  return {
+    def,
+    series: sortByDate([...ms]),
+    latest: t.latest,
+    flag: flagLatest(def, [...ms], profile),
+    ...(range ? { range } : {}),
+    ...(t.change !== undefined ? { change: t.change } : {}),
+    ...(t.percentChange !== undefined ? { percentChange: t.percentChange } : {}),
+  };
+}
+
 export function buildDashboard(input: {
   measurements: readonly Measurement[];
   protocols: readonly ProtocolEntry[];
@@ -93,17 +109,8 @@ export function buildDashboard(input: {
   const markers: DashboardMarker[] = [];
   for (const [id, ms] of groupByBiomarker(measurements)) {
     const def = defs.get(id);
-    const t = computeTrend(ms);
-    if (!def || !t) continue;
-    markers.push({
-      def,
-      series: sortByDate(ms),
-      latest: t.latest,
-      flag: flagLatest(def, ms, profile),
-      ...(resolveRange(def, t.latest, profile) ? { range: resolveRange(def, t.latest, profile)! } : {}),
-      ...(t.change !== undefined ? { change: t.change } : {}),
-      ...(t.percentChange !== undefined ? { percentChange: t.percentChange } : {}),
-    });
+    const m = def ? dashboardMarker(def, ms, profile) : undefined;
+    if (m) markers.push(m);
   }
   markers.sort((a, b) => rank(a) - rank(b) || Math.abs(b.percentChange ?? 0) - Math.abs(a.percentChange ?? 0) || a.def.name.localeCompare(b.def.name));
 

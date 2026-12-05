@@ -28,14 +28,17 @@ function ageOn(profile: Profile, date: string | undefined): number | undefined {
  */
 export function resolveRange(
   def: BiomarkerDef,
-  m: Pick<Measurement, "labRange" | "fasted"> & { date?: string },
+  m: Pick<Measurement, "labRange" | "fasted"> & { date?: string; source?: Measurement["source"] },
   profile: Profile = {},
 ): ResolvedRange | undefined {
   const lab = m.labRange;
   if (lab && (lab.low !== undefined || lab.high !== undefined)) {
     return { low: lab.low, high: lab.high, source: "lab" };
   }
-  const all = def.defaultRanges ?? [];
+  const defaults = def.defaultRanges ?? [];
+  // Ranges for the app's own calculated values (a known method) apply only to those.
+  const calculated = m.source === "calculated" && defaults.some((r) => r.calculatedOnly);
+  const all = defaults.filter((r) => !!r.calculatedOnly === calculated);
   // Ranges for fasting or after-meal readings apply only to those; otherwise the plain ones.
   const forState = typeof m.fasted === "boolean" ? all.filter((r) => r.fasted === m.fasted) : [];
   const forAnyState = forState.length ? forState : all.filter((r) => r.fasted === undefined);
@@ -45,7 +48,11 @@ export function resolveRange(
 
   const bySex = profile.sex ? ranges.filter((r) => r.sex === profile.sex) : [];
   const general = ranges.filter((r) => r.sex === undefined);
-  const pick = bySex.length ? bySex : general.length ? general : ranges;
+  // Never another sex's range (a woman's testosterone against men's). Without a known sex, ranges for
+  // both sexes are combined; a range written for one sex only isn't used.
+  const sexes = new Set(ranges.map((r) => r.sex).filter((s) => s !== undefined));
+  const pick = bySex.length ? bySex : general.length ? general : !profile.sex && sexes.size > 1 ? ranges : [];
+  if (pick.length === 0) return undefined;
   const comparison = def.comparisonOnly ? { comparisonOnly: true } : undefined;
   if (pick.length === 1) return { low: pick[0]!.low, high: pick[0]!.high, source: "default", ...comparison };
 

@@ -1,5 +1,6 @@
 import { Checkbox } from "@base-ui/react/checkbox";
 import { Field } from "@base-ui/react/field";
+import { isCalculated } from "@bt/shared/core/markerCalcs";
 import { activeOn } from "@bt/shared/core/protocols";
 import { flagMeasurement, resolveRange, sortByDate } from "@bt/shared/core/trends";
 import type { Measurement } from "@bt/shared/core/types";
@@ -21,6 +22,7 @@ const SOURCE: Record<Measurement["source"], string> = {
   csv: "CSV import",
   photo: "Photo or scan",
   device: "Device import",
+  calculated: "Calculated by the app",
 };
 
 /** One saved-reading list for blood results, body data and individual marker histories. */
@@ -52,7 +54,8 @@ export function SavedResults({
     return sortByDate(
       measurements.filter((m) => {
         const def = BIOMARKER_MAP.get(m.biomarkerId);
-        if (!def || (from && m.date < from) || (to && m.date > to)) return false;
+        // Calculated results (eGFR worked out by the app) are never saved, so they can't be edited or deleted.
+        if (!def || isCalculated(m) || (from && m.date < from) || (to && m.date > to)) return false;
         return (
           !term ||
           [def.name, def.abbreviation, ...def.aliases, m.date, m.lab, m.note, SOURCE[m.source]].some((text) => text?.toLocaleLowerCase().includes(term))

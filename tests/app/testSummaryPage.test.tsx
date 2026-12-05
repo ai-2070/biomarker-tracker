@@ -7,6 +7,8 @@ import { describe, expect, it, vi } from "vitest";
 const state = vi.hoisted(() => ({ all: [] as Measurement[], protocols: [] as ProtocolEntry[] }));
 vi.mock("../../apps/web/src/app/hooks", () => ({
   useAllMeasurements: () => state.all,
+  useResults: () => state.all,
+  useCheckIns: () => [],
   useProtocols: () => state.protocols,
   useProfile: () => ({ sex: "f" }),
   useDisplayUnits: () => ({}),

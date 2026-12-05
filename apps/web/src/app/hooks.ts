@@ -1,17 +1,38 @@
 import type { CheckIn } from "@bt/shared/core/checkIns";
 import { type EcgEntry, sortEcgs } from "@bt/shared/core/ecg";
 import { type IntakeItem, validateIntakeItems } from "@bt/shared/core/intake";
+import { CALCULATED_MARKERS, withCalculated } from "@bt/shared/core/markerCalcs";
 import type { Meal } from "@bt/shared/core/meals";
 import { withPhenoAgeGap } from "@bt/shared/core/phenoageWatch";
 import type { Plan } from "@bt/shared/core/plans";
 import type { Experiment, Measurement, Profile, ProtocolEntry } from "@bt/shared/core/types";
 import { useLiveQuery } from "dexie-react-hooks";
-import { useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { db, getProfile, measurementsFor } from "../db/db";
 
 /** All measurements, live. `undefined` while loading. */
 export function useAllMeasurements(): Measurement[] | undefined {
   return useLiveQuery(() => db.measurements.toArray(), []);
+}
+
+/**
+ * The person's results plus eGFR, free testosterone and non-HDL worked out by the app on blood tests where the lab didn't
+ * print them (`withCalculated`; never stored, marked `source: "calculated"`). For lists, dashboards and summaries,
+ * never for editing, saving or backups.
+ */
+export function useResults(): Measurement[] | undefined {
+  const all = useAllMeasurements();
+  const profile = useProfile();
+  const { birthMonth, sex } = profile;
+  return useMemo(() => (all ? withCalculated(all, { birthMonth, sex }) : undefined), [all, birthMonth, sex]);
+}
+
+/** One marker's results, with the app's calculated value on the eGFR, free testosterone and non-HDL pages. */
+export function useMarkerResults(biomarkerId: string): Measurement[] | undefined {
+  const own = useMeasurementsFor(biomarkerId);
+  const all = useResults();
+  if (!CALCULATED_MARKERS.has(biomarkerId)) return own;
+  return all?.filter((m) => m.biomarkerId === biomarkerId);
 }
 
 export function useMeasurementsFor(biomarkerId: string): Measurement[] | undefined {

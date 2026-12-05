@@ -12,7 +12,7 @@ import { SavedResults } from "../components/SavedResults";
 import { SimpleSelect } from "../components/UnitSelect";
 import { Button, cx, eyebrowStyles, FlagBadge, inputStyles, LinkButton, labelStyles, PageTitle } from "../components/ui";
 import { displayUnitFor, formatDate, formatYears, showChange, showMeasurement, valueUnit } from "../format";
-import { useAllMeasurements, useDisplayUnits, useProfile, useProtocols } from "../hooks";
+import { useDisplayUnits, useProfile, useProtocols, useResults } from "../hooks";
 import { BLOOD_MARKERS, bloodOnly, CATEGORY_ORDER, fullName } from "../knowledge";
 import { href, type ResultsFilter } from "../router";
 
@@ -33,7 +33,7 @@ function normalizeSearch(text: string): string {
 }
 
 export function Overview({ show }: { show?: ResultsFilter }) {
-  const everything = useAllMeasurements();
+  const everything = useResults();
   // Body measurements have their own page.
   const all = everything && bloodOnly(everything);
   const profile = useProfile();
@@ -120,6 +120,9 @@ export function Overview({ show }: { show?: ResultsFilter }) {
               Manage results
             </Button>
           )}
+          <LinkButton variant="secondary" href={href({ name: "groups" })}>
+            Read together
+          </LinkButton>
           <LinkButton href={href({ name: "add" })}>Add result</LinkButton>
         </div>
       </div>
@@ -279,6 +282,7 @@ function MarkerRow({ def, ms, flag, unit }: { def: BiomarkerDef; ms: readonly Me
           {trend ? (
             <>
               {formatDate(trend.latest.date)}
+              {trend.latest.source === "calculated" && " · calculated by the app"}
               {change && ` · ${change === "no change" ? "no change" : `${change} ${unit}`} since previous`}
             </>
           ) : (

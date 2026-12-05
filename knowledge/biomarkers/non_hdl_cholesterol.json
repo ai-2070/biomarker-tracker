@@ -24,7 +24,12 @@
     "mmol/L": 1,
     "mg/dL": 0.02586
   },
-  "rangeNote": "There is no universal app range: non-HDL cholesterol targets depend on overall cardiovascular risk. A laboratory range is used when supplied. The app records reported non-HDL results only and does not silently calculate them from total and HDL cholesterol results.",
+  "defaultRanges": [
+    {
+      "high": 3.8
+    }
+  ],
+  "rangeNote": "The app's limit, 3.8 mmol/L, is the non-HDL goal European guidelines (ESC/EAS 2016, as quoted in a 2016 guideline for family doctors) give for people at low risk; it matches LDL's limit of 3.0 mmol/L, with 0.8 mmol/L added for the cholesterol in other particles. Targets depend on your overall heart risk: people at higher risk are often advised to aim much lower. A laboratory range is used when supplied. When a test has total and HDL cholesterol but no printed non-HDL, the app works it out (total minus HDL), labels it as calculated and checks it against this limit; it is never saved.",
   "summary": "Non-HDL cholesterol is total cholesterol minus HDL cholesterol, with both values in the same units. It includes cholesterol in LDL and other particles that can contribute to plaque in artery walls. It can help describe risk that LDL cholesterol alone may miss, especially when triglycerides are high.",
   "high": {
     "meaning": "A higher non-HDL result means more cholesterol in particles that can contribute to artery disease. Discuss a result outside your laboratory's range with your doctor; its importance depends on your overall heart risk.",
@@ -48,6 +53,13 @@
       "doi": "10.1093/eurheartj/ehz455",
       "title": "2019 ESC/EAS Guidelines for the management of dyslipidaemias: lipid modification to reduce cardiovascular risk",
       "year": 2020,
+      "studyType": "guideline"
+    },
+    {
+      "pmid": "28144253",
+      "doi": "10.5114/aoms.2017.64712",
+      "title": "PoLA/CFPiP/PCS Guidelines for the Management of Dyslipidaemias for Family Physicians 2016.",
+      "year": 2017,
       "studyType": "guideline"
     }
   ]

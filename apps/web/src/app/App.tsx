@@ -36,6 +36,7 @@ import { href, type Route, useRoute } from "./router";
 
 // The chart library is large; load it only when a marker page is opened.
 const PeriodSummaryPage = lazy(() => import("./pages/PeriodSummaryPage").then((m) => ({ default: m.PeriodSummaryPage })));
+const MarkerGroupPage = lazy(() => import("./pages/MarkerGroupPage").then((m) => ({ default: m.MarkerGroupPage })));
 const TestSummaryPage = lazy(() => import("./pages/TestSummaryPage").then((m) => ({ default: m.TestSummaryPage })));
 const MarkerPage = lazy(() => import("./pages/MarkerPage").then((m) => ({ default: m.MarkerPage })));
 const SupplementsPage = lazy(() => import("./pages/SupplementsPage").then((m) => ({ default: m.SupplementsPage })));
@@ -152,6 +153,8 @@ function Page({ route, root, mode }: { route: Route; root?: string; mode: "folde
       return <HomePage />;
     case "blood":
       return <BloodDashboardPage />;
+    case "groups":
+      return <MarkerGroupPage id={route.id} />;
     case "test-summary":
       return <TestSummaryPage date={route.date} />;
     case "period-summary":

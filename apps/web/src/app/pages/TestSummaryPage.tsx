@@ -4,12 +4,13 @@ import { askBrain } from "../brain/store";
 import { CriticalBanner } from "../components/CriticalBanner";
 import { cardStyles } from "../components/dashboard/widgets";
 import { More } from "../components/disclosure";
+import { SourceLink } from "../components/SourceLink";
 import { SummaryTabs } from "../components/SummaryTabs";
 import { SimpleSelect } from "../components/UnitSelect";
 import { Button, cx, FlagBadge, LinkButton } from "../components/ui";
 import { displayUnitFor, formatDate, showMeasurement, showRange, showValue, valueUnit } from "../format";
-import { useAllMeasurements, useDisplayUnits, useProfile, useProtocols } from "../hooks";
-import { BIOMARKER_MAP, CATEGORY_ORDER, fullName, NUTRIENTS } from "../knowledge";
+import { useCheckIns, useDisplayUnits, useProfile, useProtocols, useResults } from "../hooks";
+import { BIOMARKER_MAP, CATEGORY_ORDER, fullName, NUTRIENTS, PRETEST } from "../knowledge";
 import { href, navigate } from "../router";
 
 const CATEGORY_TITLE: Record<string, string> = { Urine: "Urine tests", Aging: "Aging (DunedinPACE)" };
@@ -19,8 +20,9 @@ const CATEGORY_TITLE: Record<string, string> = { Urine: "Urine tests", Aging: "A
  * the previous result, what can skew a reading, and questions to take to a doctor. Explains, never diagnoses.
  */
 export function TestSummaryPage({ date }: { date?: string }) {
-  const all = useAllMeasurements();
+  const all = useResults();
   const protocols = useProtocols();
+  const checkIns = useCheckIns();
   const profile = useProfile();
   const units = useDisplayUnits();
   const s = useMemo(
@@ -35,9 +37,11 @@ export function TestSummaryPage({ date }: { date?: string }) {
             categoryOrder: CATEGORY_ORDER,
             formatDate,
             ...(date ? { date } : {}),
+            ...(PRETEST ? { pretest: PRETEST } : {}),
+            ...(checkIns ? { checkIns } : {}),
           })
         : undefined,
-    [all, protocols, profile, date],
+    [all, protocols, profile, date, checkIns],
   );
 
   if (!all || !protocols) return <p className="text-ink-2">Loading…</p>;
@@ -287,9 +291,21 @@ function Cautions({ cautions }: { cautions: SummaryCaution[] }) {
       <h2 className="font-serif text-xl font-normal">Worth knowing</h2>
       <ul className="flex flex-col gap-2 text-sm">
         {cautions.map((c) => (
-          <li key={c.kind + (c.nutrientId ?? "")} className="border-l-2 border-warn pl-3">
+          <li key={c.kind + (c.nutrientId ?? c.noteId ?? "")} className="border-l-2 border-warn pl-3">
             {c.habit && <span className="font-medium">From your habit "{c.habit}": </span>}
+            {c.fact && <span className="font-medium">{c.fact} </span>}
             {c.text}
+            {c.sources && (
+              <span className="mt-1 block text-xs text-ink-2">
+                Sources:{" "}
+                {c.sources.map((x, i) => (
+                  <span key={x.pmid ?? x.doi}>
+                    {i > 0 && "; "}
+                    <SourceLink source={x} />
+                  </span>
+                ))}
+              </span>
+            )}
             {c.nutrientId && (
               <>
                 {" "}

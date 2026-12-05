@@ -6,9 +6,11 @@ import { type FitnessTestDef, validateFitnessTest } from "@bt/shared/core/fitnes
 import { validateBiomarkerDef } from "@bt/shared/core/knowledge";
 import { type LifestyleDef, validateLifestyleDef } from "@bt/shared/core/lifestyle";
 import { type LifeTableFile, validateLifeTables } from "@bt/shared/core/lifeTable";
+import { type MarkerGroupDef, validateMarkerGroup } from "@bt/shared/core/markerGroups";
 import type { FoodDb } from "@bt/shared/core/meals";
 import { type MortalityModelFile, validateMortalityModels } from "@bt/shared/core/mortalityModel";
 import { type NutrientDef, validateNutrientDef } from "@bt/shared/core/nutrients";
+import { type PretestKnowledge, validatePretest } from "@bt/shared/core/pretest";
 import type { BiomarkerDef, EvidenceClaim, FoodTable } from "@bt/shared/core/types";
 import { validateWholeFoodDef, type WholeFoodDef, wholeFoodFor } from "@bt/shared/core/wholeFoods";
 import { ROOT } from "./store";
@@ -56,6 +58,8 @@ let cache:
       fitness: FitnessTestDef[];
       lifestyle: LifestyleDef[];
       wholeFoods: WholeFoodDef[];
+      groups: MarkerGroupDef[];
+      pretest: PretestKnowledge | undefined;
     }
   | undefined;
 
@@ -74,7 +78,13 @@ export function knowledge() {
     const lifestyle = (fs.existsSync(ldir) ? readAll(ldir) : []).filter((j) => validateLifestyleDef(j).length === 0) as LifestyleDef[];
     const wdir = path.join(k, "wholefoods");
     const wholeFoods = (fs.existsSync(wdir) ? readAll(wdir) : []).filter((j) => validateWholeFoodDef(j).length === 0) as WholeFoodDef[];
-    cache = { defs, evidence, foods, nutrients, fitness, lifestyle, wholeFoods };
+    const gdir = path.join(k, "groups");
+    const ids = new Set(defs.keys());
+    const groups = (fs.existsSync(gdir) ? readAll(gdir) : []).filter((j) => validateMarkerGroup(j, ids).length === 0) as MarkerGroupDef[];
+    const pfile = path.join(k, "pretest", "notes.json");
+    const pj: unknown = fs.existsSync(pfile) ? JSON.parse(fs.readFileSync(pfile, "utf8")) : undefined;
+    const pretest = pj && validatePretest(pj, ids).length === 0 ? (pj as PretestKnowledge) : undefined;
+    cache = { defs, evidence, foods, nutrients, fitness, lifestyle, wholeFoods, groups, pretest };
   }
   return cache;
 }

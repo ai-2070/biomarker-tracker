@@ -1,0 +1,253 @@
+{
+  "id": "kidneys",
+  "name": "Kidney filtering and leaks",
+  "label": "Kidney markers",
+  "markers": [
+    "egfr",
+    "creatinine",
+    "cystatin_c",
+    "urine_acr",
+    "urea",
+    "potassium"
+  ],
+  "summary": "The kidneys filter waste out of the blood and keep useful protein in. Creatinine and cystatin C are two waste markers used to estimate filtering (eGFR), and urine albumin shows whether protein leaks through. Doctors read them together because each marker is also moved by things other than the kidneys.",
+  "howTheyWork": [
+    {
+      "label": "Filtering",
+      "text": "Tiny filters in the kidneys (glomeruli) clean the blood. The glomerular filtration rate (GFR) is how much blood they filter each minute. It can't be measured in a routine blood test, so it is estimated."
+    },
+    {
+      "label": "Creatinine",
+      "text": "Creatinine is a waste product of muscle. How much the body makes depends on muscle mass and protein in the diet, and the kidneys clear it. When filtering falls, creatinine builds up."
+    },
+    {
+      "label": "Cystatin C",
+      "text": "Cystatin C is a small protein made by almost all cells at a steady rate and cleared by the kidneys. It depends much less on muscle, but thyroid problems and steroid medicines change it."
+    },
+    {
+      "label": "eGFR",
+      "text": "The lab turns creatinine, cystatin C or both into an estimated GFR (eGFR) using age and sex. Using both markers together gives the closest estimate when they disagree."
+    },
+    {
+      "label": "Leak check",
+      "text": "The urine albumin-to-creatinine ratio (ACR) shows whether albumin, a blood protein, leaks through the filters. This is a different question from how much they filter, so both numbers are read side by side."
+    },
+    {
+      "label": "Clearing the rest",
+      "text": "The kidneys also remove urea (a waste product of protein) and most of the body's extra potassium. When filtering falls a lot, these can build up in the blood."
+    }
+  ],
+  "patterns": [
+    {
+      "markers": [
+        "creatinine",
+        "cystatin_c",
+        "egfr"
+      ],
+      "pattern": "Creatinine high, cystatin C normal",
+      "meaning": "Creatinine comes from muscle, so more muscle or a high protein intake raises it and makes a creatinine eGFR look lower. In a review of 26 trials, creatine supplements raised creatinine and lowered creatinine eGFR, but filtering measured with a tracer did not change. Cystatin C depends much less on muscle, so it can help show whether filtering is really lower.",
+      "sources": [
+        {
+          "pmid": "42507286",
+          "doi": "10.1007/s11255-026-05287-x",
+          "title": "Impact of creatine supplementation on kidney health: a systematic review and meta-analysis.",
+          "year": 2026,
+          "studyType": "meta-analysis",
+          "n": 1036
+        },
+        {
+          "pmid": "38949475",
+          "doi": "10.1111/eci.14278",
+          "title": "Which is the best glomerular filtration marker: Creatinine, cystatin C or both?",
+          "year": 2024,
+          "studyType": "review"
+        },
+        {
+          "pmid": "39155834",
+          "doi": "10.1097/mnh.0000000000001022",
+          "title": "Serum creatinine and serum cystatin C as an index of muscle mass in adults.",
+          "year": 2024,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "egfr",
+        "creatinine",
+        "cystatin_c"
+      ],
+      "pattern": "Creatinine eGFR and cystatin C eGFR far apart",
+      "meaning": "The two estimates often differ. Little muscle makes creatinine low, so the creatinine eGFR looks better than it is. Obesity or inflammation can raise cystatin C, and thyroid problems or steroid medicines change it. Studies link a large gap with worse health outcomes, for reasons still unclear. KDIGO 2024, the international kidney guideline, promotes an eGFR from both markers when more precision is needed.",
+      "sources": [
+        {
+          "pmid": "41816809",
+          "doi": "10.1097/mnh.0000000000001178",
+          "title": "Implications of the cystatin C/creatinine discordance.",
+          "year": 2026,
+          "studyType": "review"
+        },
+        {
+          "pmid": "38949475",
+          "doi": "10.1111/eci.14278",
+          "title": "Which is the best glomerular filtration marker: Creatinine, cystatin C or both?",
+          "year": 2024,
+          "studyType": "review"
+        },
+        {
+          "pmid": "39299913",
+          "doi": "10.1093/ndt/gfae209",
+          "title": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease in Children and Adults: a commentary from the European Renal Best Practice (ERBP).",
+          "year": 2025,
+          "studyType": "review"
+        },
+        {
+          "pmid": "42424121",
+          "doi": "10.1681/asn.0000001201",
+          "title": "Use of Cystatin C in Tandem with Creatinine to Improve GFR Estimation and Clinical Decision Making.",
+          "year": 2026,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "egfr",
+        "urine_acr"
+      ],
+      "pattern": "eGFR and urine ACR read as a pair",
+      "meaning": "KDIGO grades kidney health by both numbers: G1 to G5 for eGFR (below 60 counts as reduced) and A1 to A3 for ACR (3 mg/mmol or more counts as raised). A raised ACR can show kidney damage even when eGFR is normal. In large population studies, a lower eGFR and a higher ACR each added to the risk of death, independently of each other.",
+      "sources": [
+        {
+          "pmid": "40197825",
+          "doi": "10.1093/ajhp/zxaf044",
+          "title": "KDIGO 2024 clinical practice guideline on evaluation and management of chronic kidney disease: A primer on what pharmacists need to know.",
+          "year": 2025,
+          "studyType": "review"
+        },
+        {
+          "pmid": "20483451",
+          "doi": "10.1016/s0140-6736(10)60674-5",
+          "title": "Association of estimated glomerular filtration rate and albuminuria with all-cause and cardiovascular mortality in general population cohorts: a collaborative meta-analysis.",
+          "year": 2010,
+          "studyType": "meta-analysis",
+          "n": 105872
+        }
+      ]
+    },
+    {
+      "markers": [
+        "egfr",
+        "creatinine",
+        "urine_acr"
+      ],
+      "pattern": "eGFR low or ACR raised on one test only",
+      "meaning": "Doctors call kidney disease chronic only when a low eGFR or raised ACR lasts at least 3 months, so a single result is usually repeated. Acute illness with fluid loss can cause a sudden fall in kidney function. Some medicines raise creatinine by blocking how the kidneys release it, without harming the filters; cystatin C can help tell these apart.",
+      "sources": [
+        {
+          "pmid": "40197825",
+          "doi": "10.1093/ajhp/zxaf044",
+          "title": "KDIGO 2024 clinical practice guideline on evaluation and management of chronic kidney disease: A primer on what pharmacists need to know.",
+          "year": 2025,
+          "studyType": "review"
+        },
+        {
+          "pmid": "39299913",
+          "doi": "10.1093/ndt/gfae209",
+          "title": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease in Children and Adults: a commentary from the European Renal Best Practice (ERBP).",
+          "year": 2025,
+          "studyType": "review"
+        },
+        {
+          "pmid": "41224604",
+          "doi": "10.1016/j.ejim.2025.106592",
+          "title": "Drug-induced rise in serum creatinine: cystatin C to the rescue? Evidence, pitfalls and knowledge gaps.",
+          "year": 2026,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "urea",
+        "creatinine"
+      ],
+      "pattern": "Urea high, creatinine normal or only a little high",
+      "meaning": "When less blood reaches the kidneys, as in dehydration or heart failure, they hold on to more urea, so urea rises more than creatinine. A high-protein diet, bleeding in the gut and steroid medicines also raise urea. The urea-to-creatinine ratio has long been used to suggest dehydration, but a review of studies found its accuracy limited.",
+      "sources": [
+        {
+          "pmid": "42710362",
+          "doi": "10.1016/j.clinsp.2026.101098",
+          "title": "Diagnostic accuracy of the blood urea-to-creatinine ratio for differentiating AKI etiologies and dialysis prediction in adults: A systematic review and meta-analysis.",
+          "year": 2026,
+          "studyType": "meta-analysis",
+          "n": 16412
+        },
+        {
+          "pmid": "40317012",
+          "doi": "10.1186/s13054-025-05396-6",
+          "title": "The urea-to-creatinine ratio as an emerging biomarker in critical care: a scoping review and meta-analysis.",
+          "year": 2025,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "potassium",
+        "egfr"
+      ],
+      "pattern": "Potassium high, eGFR low",
+      "meaning": "Most potassium leaves the body in urine, so when filtering falls a lot the kidneys can't remove it as well and it can build up. Some blood pressure and heart medicines raise it further. A falsely high potassium is not uncommon when red cells break in the tube (haemolysis), for example after a difficult blood draw, or with fist clenching during the draw.",
+      "sources": [
+        {
+          "pmid": "35942480",
+          "doi": "10.2147/ijnrd.s326464",
+          "title": "Hyperkalemia in Chronic Kidney Disease: Links, Risks and Management.",
+          "year": 2022,
+          "studyType": "review"
+        }
+      ]
+    }
+  ],
+  "calculations": [
+    "egfr_cr",
+    "egfr_cys",
+    "egfr_cr_cys"
+  ],
+  "otherTests": [
+    {
+      "name": "Measured GFR",
+      "why": "Filtering measured directly from how fast the kidneys clear a tracer substance. Used when estimates from creatinine or cystatin C may be misleading and an exact value matters."
+    }
+  ],
+  "cautions": [
+    "One result is a snapshot. A low eGFR or raised urine ACR counts as lasting only after at least 3 months, so doctors look at repeated tests.",
+    "Every estimate has error: in at least 1 person in 10, an eGFR from one marker is 30% or more above or below the measured value.",
+    "Labs use different equations and methods, so an eGFR from another lab, or the one the app calculates, can differ from the printed one. Compare results worked out the same way.",
+    "Muscle, diet, creatine supplements, illness and some medicines change these markers without the kidneys changing."
+  ],
+  "sources": [
+    {
+      "pmid": "40197825",
+      "doi": "10.1093/ajhp/zxaf044",
+      "title": "KDIGO 2024 clinical practice guideline on evaluation and management of chronic kidney disease: A primer on what pharmacists need to know.",
+      "year": 2025,
+      "studyType": "review"
+    },
+    {
+      "pmid": "39299913",
+      "doi": "10.1093/ndt/gfae209",
+      "title": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease in Children and Adults: a commentary from the European Renal Best Practice (ERBP).",
+      "year": 2025,
+      "studyType": "review"
+    },
+    {
+      "pmid": "38949475",
+      "doi": "10.1111/eci.14278",
+      "title": "Which is the best glomerular filtration marker: Creatinine, cystatin C or both?",
+      "year": 2024,
+      "studyType": "review"
+    }
+  ]
+}

@@ -30,6 +30,8 @@ export interface PhenoAgeDraw {
   phenoAge?: number;
   /** PhenoAge minus age. Negative = "younger" than calendar age. */
   difference?: number;
+  /** The inputs as the formula used them (canonical units, age at the draw), when computed. */
+  inputs?: PhenoAgeInputs;
   /** Inputs the lab reported as "<x" or ">x"; the limit value was used. */
   approximate: { biomarkerId: PhenoAgeMarker; qualifier: "<" | ">" }[];
 }
@@ -106,5 +108,5 @@ function computeDraw(date: string, used: Record<PhenoAgeMarker, Measurement>, bi
     age,
   };
   const value = phenoAge(inputs);
-  return { ...draw, phenoAge: value, difference: value - age };
+  return { ...draw, phenoAge: value, difference: value - age, inputs };
 }

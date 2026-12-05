@@ -2,11 +2,13 @@
 // the model only explains. Tools work on the snapshot the page sends with each question.
 
 import { phenoAgePace } from "@bt/shared/core/agePace";
+import { phenoAgeChange } from "@bt/shared/core/ageParts";
 import { proposalIssue } from "@bt/shared/core/assistantProposal";
 import { parseBackup } from "@bt/shared/core/backup";
 import { bodySummary } from "@bt/shared/core/bodySummary";
 import { applyChanges, BRAIN_PROFILE_FIELDS, parseChangeRequest } from "@bt/shared/core/brainChanges";
 import { activeOn, adherence, type CheckIn, checkInsError, dayPlan, recentDays, watchAdherence } from "@bt/shared/core/checkIns";
+import { markerConnections } from "@bt/shared/core/connections";
 import { todayIso } from "@bt/shared/core/dates";
 import { type EcgForBrain, parseEcgsForBrain } from "@bt/shared/core/ecg";
 import { selectLevers } from "@bt/shared/core/evidence";
@@ -17,6 +19,8 @@ import { chanceNote, pickedAfterResults } from "@bt/shared/core/habits";
 import { criticalResults, MAX_PROPOSED_RESULTS, parseResultProposal } from "@bt/shared/core/importers/resultProposal";
 import { CATEGORY_ORDER } from "@bt/shared/core/knowledge";
 import { ageAtMoment, bestBefore, bestBeforeMoments, lifeTablePeriod, populationSurvival, type ResolvedLifeTable, tableFor } from "@bt/shared/core/lifeTable";
+import { CALCS, type CalcId, calcDisplay, calcHistory, calculate, resultsByDate, withCalculated as withCalculatedResults } from "@bt/shared/core/markerCalcs";
+import { groupsWith } from "@bt/shared/core/markerGroups";
 import { closestFoods, dailyReference, foodNameNote, type Meal, mealSafetyBlock, mealTotals, searchFoods, validateMeal } from "@bt/shared/core/meals";
 import { mortalityProjection } from "@bt/shared/core/mortalityProjection";
 import { buildPeriodSummary } from "@bt/shared/core/periodSummary";
@@ -39,7 +43,7 @@ import { completeProfileDetails, PROFILE_DETAIL_FIELDS } from "@bt/shared/core/p
 import { safetyLabels, safetyNotes } from "@bt/shared/core/protocols";
 import { buildTestSummary, rangeText, type SummaryResult, valueText } from "@bt/shared/core/testSummary";
 import { computeTrend, flagLatest, flagMeasurement, groupByBiomarker, isCritical, recentAverage, resolveRange, sortByDate } from "@bt/shared/core/trends";
-import type { BiomarkerDef, Experiment, Measurement, Profile, ProtocolEntry, SafetyId } from "@bt/shared/core/types";
+import type { BiomarkerDef, Citation, Experiment, Measurement, Profile, ProtocolEntry, SafetyId } from "@bt/shared/core/types";
 import { roundForDisplay } from "@bt/shared/core/units";
 import { markerTerms, paperById, type SearchFilter, searchPapers } from "@bt/shared/research/papers";
 import { type ToolSet, tool } from "ai";
@@ -168,11 +172,15 @@ export function logOverview(s: HealthSnapshot, today = todayIso()) {
   };
 }
 
-/** Every result the user has, latest per marker. */
+/** Saved results plus the app's eGFR, free testosterone and non-HDL on tests where the lab printed none (read-only tools; never changeable). */
+function withCalculated(s: HealthSnapshot): Measurement[] {
+  return withCalculatedResults(s.measurements, s.profile);
+}
+
 export function resultsOverview(s: HealthSnapshot) {
   const { defs } = knowledge();
   const out = [];
-  for (const [id, ms] of groupByBiomarker(s.measurements)) {
+  for (const [id, ms] of groupByBiomarker(withCalculated(s))) {
     const def = defs.get(id);
     if (!def) continue;
     const t = computeTrend(ms)!;
@@ -185,6 +193,7 @@ export function resultsOverview(s: HealthSnapshot) {
       flag,
       range: rangeOut(resolveRange(def, t.latest, s.profile)),
       results: t.count,
+      ...(t.latest.source === "calculated" ? { calculated: `${t.latest.note ?? "Worked out by the app."} Not saved, so it can't be changed.` } : {}),
     });
   }
   return { person: personOf(s), markers: out, critical: out.filter((m) => isCritical(m.flag)).map((m) => m.name) };
@@ -235,7 +244,7 @@ function nowOf(s: HealthSnapshot, def: BiomarkerDef, ms: Measurement[]) {
 }
 
 export function markerDetail(s: HealthSnapshot, def: BiomarkerDef) {
-  const ms = sortByDate(s.measurements.filter((m) => m.biomarkerId === def.id));
+  const ms = sortByDate(withCalculated(s).filter((m) => m.biomarkerId === def.id));
   const t = computeTrend(ms);
   const bv = def.biologicalVariation;
   const band = bv ? publishedBand(bv) : undefined;
@@ -254,7 +263,10 @@ export function markerDetail(s: HealthSnapshot, def: BiomarkerDef) {
       flag: flagMeasurement(def, m, s.profile),
       range: rangeOut(resolveRange(def, m, s.profile)),
       fasted: m.fasted ?? null,
+      ...(m.source === "calculated" ? { calculated: m.note } : {}),
     })),
+    readTogetherWith: groupsWith(knowledge().groups, def.id).map((g) => ({ group: g.id, name: g.name, markers: g.markers })),
+    connections: connectionsFor(def.id),
     now: nowOf(s, def, ms),
     trend:
       t && t.count > 1 ? { changeSincePrevious: r(t.change), percentChange: r(t.percentChange), ratePerYear: r(t.ratePerYear), since: t.previous?.date } : null,
@@ -263,6 +275,89 @@ export function markerDetail(s: HealthSnapshot, def: BiomarkerDef) {
         ? { withinPersonCV: `${bv.cvi}%`, oneTestToNextBand: `${r(band.down * 100)}% to +${r(band.up * 100)}%`, source: bv.source }
         : "not known for this marker",
     sources: def.sources.map((c) => ({ id: c.pmid ? `PMID:${c.pmid}` : `DOI:${c.doi}`, title: c.title, year: c.year, type: c.studyType })),
+  };
+}
+
+/** A group of markers read together, with this person's results from one blood test and the app's calculations. */
+/**
+ * What the marker is linked to in the app's knowledge (the same as "How it connects" on its page): graded
+ * options from research, foods and habits studied for it, supplements that can make the test read wrong,
+ * what it's worked out from, the nutrients it reflects, its groups and what it feeds into. General links,
+ * never what happened in this person.
+ */
+function connectionsFor(markerId: string) {
+  const { evidence, nutrients, wholeFoods, lifestyle, groups, defs } = knowledge();
+  const c = markerConnections(markerId, { evidence, nutrients, foods: wholeFoods, lifestyle, groups });
+  return {
+    usedWhenChecking: c.measures.map((n) => n.name),
+    canChangeIt: c.changedBy.map((x) => ({
+      kind: x.kind,
+      what: x.kind === "calculated-from" ? (defs.get(x.id)?.name ?? x.id) : x.label,
+      ...(x.detail ? { detail: x.detail } : {}),
+    })),
+    readWith: c.readWith.map((g) => g.name),
+    feedsInto: c.feedsInto.map((x) => x.label),
+    about: "General links from the app's research and formulas, not what happened in this person. Graded options are in get_levers.",
+  };
+}
+
+export function markerGroupFor(s: HealthSnapshot, query: string, date?: string) {
+  const { defs, groups } = knowledge();
+  const q = query.trim().toLowerCase();
+  const def = findMarker(query);
+  const g =
+    groups.find((x) => x.id === q.replace(/[\s-]+/g, "_") || x.name.toLowerCase() === q || x.label.toLowerCase() === q) ??
+    (def ? groups.find((x) => x.markers.includes(def.id)) : undefined);
+  if (!g) return { error: `No group found for "${query}".`, groups: groups.map((x) => ({ id: x.id, name: x.name, markers: x.markers })) };
+  const all = withCalculated(s);
+  const days = resultsByDate(all);
+  const blood = g.markers.filter((id) => defs.get(id)?.category !== "Body");
+  const dates = [...days.keys()].filter((d) => blood.some((id) => days.get(d)!.has(id))).sort();
+  const on = date && dates.includes(date) ? date : dates.at(-1);
+  const day = on ? days.get(on)! : undefined;
+  const cite = (c: Citation) => ({ id: c.pmid ? `PMID:${c.pmid}` : `DOI:${c.doi}`, title: c.title, year: c.year, type: c.studyType });
+  return {
+    group: g.id,
+    name: g.name,
+    summary: g.summary,
+    howTheyWork: g.howTheyWork,
+    patterns: g.patterns.map((p) => ({ markers: p.markers, pattern: p.pattern, meaning: p.meaning, sources: p.sources.map(cite) })),
+    otherTests: g.otherTests ?? [],
+    cautions: g.cautions,
+    sources: g.sources.map(cite),
+    testDates: dates,
+    resultsOn: on ?? null,
+    results: g.markers.map((id) => {
+      const d = defs.get(id)!;
+      const m = day?.get(id);
+      return m
+        ? {
+            marker: id,
+            value: `${m.qualifier ?? ""}${r(m.value)} ${d.canonicalUnit}`,
+            flag: flagMeasurement(d, m, s.profile),
+            range: rangeOut(resolveRange(d, m, s.profile)),
+            ...(m.source === "calculated" ? { calculated: m.note } : {}),
+          }
+        : { marker: id, value: null };
+    }),
+    calculations: (g.calculations as CalcId[]).map((c) => {
+      const cd = CALCS[c];
+      const res = on && day ? calculate(c, on, day, s.profile) : undefined;
+      return {
+        id: c,
+        name: cd.name,
+        about: cd.about,
+        formula: cd.formula,
+        flagged: cd.flagged
+          ? `Checked against the ${knowledge().defs.get(cd.equals!)?.name ?? cd.equals} range like a lab result, and added to the results on tests where the lab printed none.`
+          : "No range: a number to follow over time, never flagged.",
+        onThisTest: res ? (res.ok ? { value: calcDisplay(c, res.result.value), unit: cd.unit, notes: res.result.notes } : { needs: res.missing }) : null,
+        history: calcHistory(c, s.measurements, s.profile).map((x) => ({ date: x.date, value: calcDisplay(c, x.value) })),
+        sources: cd.sources.map(cite),
+      };
+    }),
+    about:
+      "Patterns are general knowledge from the cited sources, never a finding about this person: show the person's results beside them and say what a doctor would read them with; never say the person has a condition. Calculations are the app's own; report them, never compute your own.",
   };
 }
 
@@ -310,6 +405,22 @@ export function levers(s: HealthSnapshot, def: BiomarkerDef) {
   };
 }
 
+/** The exact split of the change between the last two complete tests (`phenoAgeChange`). */
+function phenoChangeForBrain(draws: ReturnType<typeof summarizePhenoAge>["draws"]) {
+  const ok = draws.filter((d) => d.status === "ok" && d.inputs);
+  if (ok.length < 2) return "Needs two complete PhenoAge tests.";
+  const [a, b] = [ok.at(-2)!, ok.at(-1)!];
+  const c = phenoAgeChange(a.inputs!, b.inputs!);
+  return {
+    from: a.date,
+    to: b.date,
+    totalYears: r(c.total),
+    parts: c.parts.map((p) => ({ input: p.input, from: r(p.from), to: r(p.to), years: r(p.years) })),
+    about:
+      "Computed by the app: PhenoAge is a straight line in its weighted sum, so each input's weight × its change splits the change exactly (the parts add up to the total). Says which results moved the number, not why; colds, hard exercise and not fasting move several of them. Report these numbers, never compute your own.",
+  };
+}
+
 export function biologicalAge(s: HealthSnapshot) {
   const sum = summarizePhenoAge(s.measurements, s.profile.birthMonth);
   const pace = phenoAgePace(
@@ -329,6 +440,7 @@ export function biologicalAge(s: HealthSnapshot) {
       approximateBecause: d.approximate.map((a) => `${a.biomarkerId} reported as "${a.qualifier}" a limit`),
     })),
     latestIncomplete: sum.latestPartial ?? null,
+    whatMovedIt: phenoChangeForBrain(sum.draws),
     about:
       "PhenoAge (Levine et al. 2018): 9 routine markers and age turned into the age at which an average person in a US survey had the same risk. An estimate, not a measurement.",
     phenoAgePace: pace
@@ -500,7 +612,7 @@ export function yearSummaryFor(s: HealthSnapshot, year?: number) {
   const { defs } = knowledge();
   const today = todayIso();
   const t = buildPeriodSummary({
-    measurements: s.measurements,
+    measurements: withCalculated(s),
     defs,
     profile: s.profile,
     categoryOrder: CATEGORY_ORDER,
@@ -559,13 +671,15 @@ export function yearSummaryFor(s: HealthSnapshot, year?: number) {
 export function testSummaryFor(s: HealthSnapshot, date?: string) {
   const { defs, nutrients } = knowledge();
   const t = buildTestSummary({
-    measurements: s.measurements,
+    measurements: withCalculated(s),
     defs,
     profile: s.profile,
     protocols: s.protocols,
     nutrients,
     categoryOrder: CATEGORY_ORDER,
     ...(date ? { date } : {}),
+    ...(knowledge().pretest ? { pretest: knowledge().pretest! } : {}),
+    ...(s.checkins ? { checkIns: s.checkins } : {}),
   });
   if (!t) return { error: "There are no blood tests yet." };
   const item = (x: SummaryResult) => {
@@ -599,7 +713,15 @@ export function testSummaryFor(s: HealthSnapshot, date?: string) {
     outsideRange: t.outOfRange.map((g) => ({ category: g.category, results: g.items.map(item) })),
     backInRange: t.backInRange.map((x) => ({ name: x.name, result: valueText(x.measurement, defs.get(x.id)!.canonicalUnit), previous: x.previous!.date })),
     withoutRange: t.notAssessed.map((x) => x.name),
-    thingsThatCanSkewResults: t.cautions.map((c) => ({ text: c.text, markers: c.markers, ...(c.habit ? { fromHabit: c.habit } : {}) })),
+    thingsThatCanSkewResults: t.cautions.map((c) => ({
+      text: c.text,
+      markers: c.markers,
+      ...(c.habit ? { fromHabit: c.habit } : {}),
+      ...(c.fact ? { beforeTheTest: c.fact } : {}),
+      ...(c.sources
+        ? { sources: c.sources.map((x) => ({ id: x.pmid ? `PMID:${x.pmid}` : `DOI:${x.doi}`, title: x.title, year: x.year, type: x.studyType })) }
+        : {}),
+    })),
     questionsForTheDoctor: t.questions,
     limits: t.limits,
     howToUse:
@@ -779,6 +901,19 @@ export function healthTools(
         const def = findMarker(marker);
         return def ? markerDetail(s, def) : notFound(marker);
       },
+    }),
+    get_marker_group: tool({
+      description:
+        "Markers read together (iron with CRP, thyroid hormones, kidney markers, liver, blood sugar, blood fats, sex hormones, bone minerals, inflammation, red cells, B12 and folate, waist and metabolism): how they work together, patterns doctors read across them (general knowledge, cited), this person's results from one blood test side by side, and the app's calculations (eGFR, calculated free testosterone, HOMA-IR, non-HDL). Use when a result should be read with others.",
+      inputSchema: z.object({
+        group: z.string().describe("Group id or name ('iron', 'thyroid', 'kidneys') or a marker id/name to find its group"),
+        date: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .optional()
+          .describe("ISO date of a blood test; without it, the latest"),
+      }),
+      execute: async ({ group, date }) => markerGroupFor(s, group, date),
     }),
     get_test_summary: tool({
       description:

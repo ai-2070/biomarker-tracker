@@ -19,6 +19,8 @@ export type Route =
   /** A year of blood tests: the last 12 months, or a calendar year. */
   | { name: "period-summary"; year?: number }
   /** Body measurements; `add` opens the entry form. */
+  /** Markers read together (iron with CRP, thyroid hormones…); without an id, the list. */
+  | { name: "groups"; id?: string }
   | { name: "body" }
   /** Reading export files from watches, rings and phone apps. */
   | { name: "device-import" }
@@ -64,6 +66,9 @@ export function parseHash(hash: string): Route {
   }
   if (parts[0] === "soon" && parts[1] === "devices" && parts.length === 2) return { name: "soon", section: "devices" };
   if (parts[0] === "blood" && parts.length === 1) return { name: "blood" };
+  if (parts[0] === "blood" && parts[1] === "together" && parts.length === 2) return { name: "groups" };
+  if (parts[0] === "blood" && parts[1] === "together" && parts[2] && /^[a-z0-9_]+$/.test(parts[2]) && parts.length === 3)
+    return { name: "groups", id: parts[2] };
   if (parts[0] === "blood" && parts[1] === "summary" && parts[2] === "year" && parts.length === 3) {
     const year = Number(params.get("year"));
     return Number.isInteger(year) && year >= 1900 && year <= 2999 ? { name: "period-summary", year } : { name: "period-summary" };
@@ -151,6 +156,8 @@ export function href(route: Route): string {
       return `#/soon/${route.section}`;
     case "blood":
       return "#/blood";
+    case "groups":
+      return route.id ? `#/blood/together/${route.id}` : "#/blood/together";
     case "test-summary":
       return route.date ? `#/blood/summary?date=${route.date}` : "#/blood/summary";
     case "period-summary":

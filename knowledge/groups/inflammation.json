@@ -1,0 +1,272 @@
+{
+  "id": "inflammation",
+  "name": "Inflammation and the immune response",
+  "label": "Inflammation markers together",
+  "markers": [
+    "crp_hs",
+    "wbc",
+    "neutrophil_abs",
+    "lymphocyte_abs",
+    "ferritin",
+    "albumin"
+  ],
+  "summary": "When the body meets an infection, an injury or even a hard race, the liver and bone marrow change several results at once. CRP and ferritin rise, albumin falls, and white cells shift, so these results are read together and with what happened in the days before the test. They show that inflammation is there, not where it is or why.",
+  "howTheyWork": [
+    {
+      "label": "Trigger",
+      "text": "An infection, injury, surgery or very hard exercise makes immune cells release signalling proteins, mainly IL-6 (interleukin-6)."
+    },
+    {
+      "label": "Bone marrow",
+      "text": "Large stores of neutrophils in the bone marrow and along vessel walls are released quickly, so the white cell count can double within hours."
+    },
+    {
+      "label": "Liver",
+      "text": "CRP (C-reactive protein), made mainly by the liver, and ferritin rise sharply; they are called acute-phase proteins. Albumin goes the other way: it falls with inflammation."
+    },
+    {
+      "label": "Lymphocytes",
+      "text": "During acute infections, serious illness and treatment with corticosteroid medicines, lymphocytes can fall in the blood, partly because they move into tissues."
+    },
+    {
+      "label": "Settling",
+      "text": "Once the cause has passed, CRP falls quickly, by about half every 18 to 20 hours, and albumin rises again as the illness improves."
+    }
+  ],
+  "patterns": [
+    {
+      "markers": [
+        "crp_hs",
+        "wbc",
+        "neutrophil_abs"
+      ],
+      "pattern": "CRP high after a recent infection or hard exercise",
+      "meaning": "CRP rises sharply with infection and within 24 to 72 hours of severe tissue damage, and falls quickly once the cause ends. Hard endurance exercise also raises it: after ultramarathons it peaked 24 to 72 hours after the race and stayed up 2 to 3 days. Oral oestrogen can double it. A raised CRP soon after an infection or a race says little about the long term, and doctors may repeat the test later.",
+      "sources": [
+        {
+          "pmid": "29706967",
+          "doi": "10.3389/fimmu.2018.00754",
+          "title": "Role of C-Reactive Protein at Sites of Inflammation and Infection.",
+          "year": 2018,
+          "studyType": "review"
+        },
+        {
+          "pmid": "40650093",
+          "doi": "10.3390/ijms26136317",
+          "title": "Inflammatory Response to Ultramarathon Running: A Review of IL-6, CRP, and TNF-α.",
+          "year": 2025,
+          "studyType": "review"
+        },
+        {
+          "pmid": "15893167",
+          "doi": "10.1016/j.jacc.2004.12.077",
+          "title": "The effects of physical activity on serum C-reactive protein and inflammatory markers: a systematic review.",
+          "year": 2005,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "ferritin",
+        "crp_hs"
+      ],
+      "pattern": "Ferritin normal or high, CRP high",
+      "meaning": "Ferritin is an acute-phase protein, so it rises with inflammation even when iron stores are low. A normal ferritin next to a high CRP therefore does not rule out low iron. In long-term conditions such as heart failure, kidney disease and inflammatory bowel disease, a higher ferritin limit (below 100 µg/L) or a transferrin saturation test is used. Population surveys adjust ferritin for CRP for the same reason.",
+      "sources": [
+        {
+          "pmid": "29744352",
+          "doi": "10.1155/2018/9394060",
+          "title": "Limitations of Serum Ferritin in Diagnosing Iron Deficiency in Inflammatory Conditions.",
+          "year": 2018,
+          "studyType": "review"
+        },
+        {
+          "pmid": "28615259",
+          "doi": "10.3945/ajcn.116.141762",
+          "title": "Adjusting ferritin concentrations for inflammation: Biomarkers Reflecting Inflammation and Nutritional Determinants of Anemia (BRINDA) project.",
+          "year": 2017,
+          "studyType": "meta-analysis"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "albumin",
+        "crp_hs"
+      ],
+      "pattern": "Albumin low, CRP high",
+      "meaning": "Albumin falls with injury or illness because inflammation lets it leak out of blood vessels and shortens its life. It is a negative acute-phase protein. In otherwise healthy people, albumin stayed normal despite marked underfeeding until starvation was extreme, so a low albumin during illness reflects the illness rather than diet. Albumin rises again as the illness improves.",
+      "sources": [
+        {
+          "pmid": "30288759",
+          "doi": "10.1002/jpen.1451",
+          "title": "Hypoalbuminemia: Pathogenesis and Clinical Significance.",
+          "year": 2019,
+          "studyType": "review"
+        },
+        {
+          "pmid": "25912205",
+          "doi": "10.1016/j.amjmed.2015.03.032",
+          "title": "Serum Albumin and Prealbumin in Calorically Restricted, Nondiseased Individuals: A Systematic Review.",
+          "year": 2015,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "wbc",
+        "neutrophil_abs",
+        "crp_hs"
+      ],
+      "pattern": "White cells and neutrophils high, CRP high",
+      "meaning": "A raised white cell count made up mostly of neutrophils, with a raised CRP, is typical of an infection, particularly a bacterial one, or another inflammation. Doctors read it with symptoms such as fever. A raised count of lymphocytes instead is more typical of viral illnesses in children. Very high counts, or other blood counts that are also abnormal, are a reason for further tests.",
+      "sources": [
+        {
+          "pmid": "26760415",
+          "title": "Evaluation of Patients with Leukocytosis.",
+          "year": 2015,
+          "studyType": "review"
+        },
+        {
+          "pmid": "11087187",
+          "title": "Leukocytosis: basics of clinical assessment.",
+          "year": 2000,
+          "studyType": "review"
+        },
+        {
+          "pmid": "29706967",
+          "doi": "10.3389/fimmu.2018.00754",
+          "title": "Role of C-Reactive Protein at Sites of Inflammation and Infection.",
+          "year": 2018,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "neutrophil_abs",
+        "lymphocyte_abs",
+        "wbc",
+        "crp_hs"
+      ],
+      "pattern": "Neutrophils high, lymphocytes low, CRP normal",
+      "meaning": "Neutrophils can rise within hours from physical or emotional stress, hard exercise, surgery, smoking and medicines such as corticosteroids, lithium and some asthma inhalers (beta agonists). Corticosteroids also lower lymphocytes. These causes raise the count without any infection, which is why recent stress, exercise and medicines matter when reading a high count.",
+      "sources": [
+        {
+          "pmid": "26760415",
+          "title": "Evaluation of Patients with Leukocytosis.",
+          "year": 2015,
+          "studyType": "review"
+        },
+        {
+          "pmid": "11087187",
+          "title": "Leukocytosis: basics of clinical assessment.",
+          "year": 2000,
+          "studyType": "review"
+        },
+        {
+          "pmid": "22658164",
+          "doi": "10.1016/j.revmed.2012.04.014",
+          "title": "[Lymphocytopenia: aetiology and diagnosis, when to think about idiopathic CD4(+) lymphocytopenia?].",
+          "year": 2012,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "lymphocyte_abs",
+        "wbc"
+      ],
+      "pattern": "Lymphocytes low, other counts normal",
+      "meaning": "A low lymphocyte count often follows viral infections, serious illness or corticosteroid treatment. There is no agreed limit: labs commonly use 1.0 to 1.5 × 10⁹/L. In a Danish study of 98,344 adults, people with a low count had more infections, though this does not show it caused them, and only 27% of those low at the start were still low 10 years later.",
+      "sources": [
+        {
+          "pmid": "30383787",
+          "doi": "10.1371/journal.pmed.1002685",
+          "title": "Lymphopenia and risk of infection and infection-related death in 98,344 individuals from a prospective Danish population-based study.",
+          "year": 2018,
+          "studyType": "observational",
+          "n": 98344
+        },
+        {
+          "pmid": "22658164",
+          "doi": "10.1016/j.revmed.2012.04.014",
+          "title": "[Lymphocytopenia: aetiology and diagnosis, when to think about idiopathic CD4(+) lymphocytopenia?].",
+          "year": 2012,
+          "studyType": "review"
+        }
+      ]
+    }
+  ],
+  "calculations": [],
+  "otherTests": [
+    {
+      "name": "Transferrin saturation",
+      "why": "Shows how much iron is available in the blood. During inflammation, when ferritin can look normal, it helps show whether iron is low."
+    },
+    {
+      "name": "Blood film (smear)",
+      "why": "A look at the white cells under a microscope shows their types and maturity, which helps explain a high count that is repeated."
+    }
+  ],
+  "cautions": [
+    "One test is a snapshot. A cold, a hard workout or a minor injury in the days before can raise CRP and white cells, so the timing of the test matters.",
+    "A high CRP shows inflammation somewhere in the body but not where or why, and these results cannot tell an infection from other causes on their own.",
+    "The app does not work out a neutrophil-to-lymphocyte ratio. It is studied in research, but no precise cut-off has been agreed, so it is not a validated test for one person.",
+    "Some healthy people, often with African, Middle Eastern or West Indian family roots, have a naturally lower neutrophil count without more infections, and ranges differ by lab."
+  ],
+  "sources": [
+    {
+      "pmid": "29706967",
+      "doi": "10.3389/fimmu.2018.00754",
+      "title": "Role of C-Reactive Protein at Sites of Inflammation and Infection.",
+      "year": 2018,
+      "studyType": "review"
+    },
+    {
+      "pmid": "29744352",
+      "doi": "10.1155/2018/9394060",
+      "title": "Limitations of Serum Ferritin in Diagnosing Iron Deficiency in Inflammatory Conditions.",
+      "year": 2018,
+      "studyType": "review"
+    },
+    {
+      "pmid": "30288759",
+      "doi": "10.1002/jpen.1451",
+      "title": "Hypoalbuminemia: Pathogenesis and Clinical Significance.",
+      "year": 2019,
+      "studyType": "review"
+    },
+    {
+      "pmid": "26760415",
+      "title": "Evaluation of Patients with Leukocytosis.",
+      "year": 2015,
+      "studyType": "review"
+    },
+    {
+      "pmid": "30383787",
+      "doi": "10.1371/journal.pmed.1002685",
+      "title": "Lymphopenia and risk of infection and infection-related death in 98,344 individuals from a prospective Danish population-based study.",
+      "year": 2018,
+      "studyType": "observational",
+      "n": 98344
+    },
+    {
+      "pmid": "35408994",
+      "doi": "10.3390/ijms23073636",
+      "title": "Neutrophil to Lymphocyte Ratio: An Emerging Marker of the Relationships between the Immune System and Diseases.",
+      "year": 2022,
+      "studyType": "review"
+    },
+    {
+      "pmid": "31255364",
+      "doi": "10.1016/j.blre.2019.06.003",
+      "title": "Benign ethnic neutropenia.",
+      "year": 2019,
+      "studyType": "review"
+    }
+  ]
+}

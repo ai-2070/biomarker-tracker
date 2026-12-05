@@ -1,0 +1,92 @@
+{
+  "about": "What in the days before a blood test is known to shift some results, shown in a test's summary only when the person's own data shows it (the user's request, 2026-12-05). Drafted by a research agent; every source checked in Europe PMC, quotes in the session notes. Not yet reviewed by a clinician.",
+  "exertionWords": ["weight lifting", "weightlifting", "lifting", "strength training", "resistance training", "gym", "hiit", "high-intensity interval", "interval training", "crossfit", "running", "run", "marathon", "half marathon", "trail", "triathlon", "cycling race", "bootcamp"],
+  "notes": [
+    {
+      "id": "exertion-ck",
+      "trigger": "exertion",
+      "withinDays": 7,
+      "markers": ["ck"],
+      "text": "Hard or unfamiliar exercise, especially weightlifting and other muscle-straining work, can raise CK for several days. It usually peaks 2 to 6 days later, and stayed raised for at least a week after heavy weightlifting in one study.",
+      "sources": [
+        { "pmid": "40520657", "doi": "10.11613/bm.2025.020502", "title": "Post-exercise creatine kinase variability: a literature review.", "year": 2025, "studyType": "review" },
+        { "pmid": "17764474", "doi": "10.1111/j.1365-2125.2007.03001.x", "title": "Muscular exercise can cause highly pathological liver function tests in healthy men.", "year": 2008, "studyType": "observational", "n": 15 }
+      ]
+    },
+    {
+      "id": "exertion-liver",
+      "trigger": "exertion",
+      "withinDays": 7,
+      "markers": ["ast", "alt"],
+      "text": "AST and ALT are also found in muscle, not only the liver. In 15 healthy men, one hour of weightlifting raised AST and ALT for at least 7 days, while GGT, ALP and bilirubin stayed in range.",
+      "sources": [
+        { "pmid": "17764474", "doi": "10.1111/j.1365-2125.2007.03001.x", "title": "Muscular exercise can cause highly pathological liver function tests in healthy men.", "year": 2008, "studyType": "observational", "n": 15 },
+        { "pmid": "24627716", "doi": "10.11613/bm.2014.009", "title": "Physical activity - an important preanalytical variable.", "year": 2014, "studyType": "review" }
+      ]
+    },
+    {
+      "id": "exertion-creatinine",
+      "trigger": "exertion",
+      "withinDays": 2,
+      "markers": ["creatinine", "egfr"],
+      "text": "Long, hard exercise such as a marathon raises blood creatinine, so an eGFR worked out from it looks lower. In marathon studies it was on average still above the pre-race level 24 hours later.",
+      "sources": [
+        { "pmid": "41155766", "doi": "10.3390/medicina61101775", "title": "Acute Kidney Injury Biomarkers in Marathon Runners: Systematic Review and Meta-Analysis.", "year": 2025, "studyType": "meta-analysis", "n": 9 },
+        { "pmid": "28363731", "doi": "10.1053/j.ajkd.2017.01.045", "title": "Kidney Injury and Repair Biomarkers in Marathon Runners.", "year": 2017, "studyType": "observational", "n": 22 }
+      ]
+    },
+    {
+      "id": "exertion-crp",
+      "trigger": "exertion",
+      "withinDays": 2,
+      "markers": ["crp_hs"],
+      "text": "Hard or long exercise can raise CRP, a marker of inflammation, and the rise is often largest about a day later. After a 246 km race it stayed raised for more than two days.",
+      "sources": [
+        { "pmid": "31992987", "doi": "10.3389/fphys.2019.01550", "title": "Inflammatory Effects of High and Moderate Intensity Exercise-A Systematic Review.", "year": 2019, "studyType": "review", "n": 18 },
+        { "pmid": "24627716", "doi": "10.11613/bm.2014.009", "title": "Physical activity - an important preanalytical variable.", "year": 2014, "studyType": "review" }
+      ]
+    },
+    {
+      "id": "exertion-white-cells",
+      "trigger": "exertion",
+      "withinDays": 1,
+      "markers": ["wbc", "neutrophil_abs"],
+      "text": "Hard exercise raises white blood cells, mainly neutrophils, within hours. After a marathon the count had tripled 4 hours later; the next day it was still somewhat higher, though not significantly.",
+      "sources": [
+        { "pmid": "24627716", "doi": "10.11613/bm.2014.009", "title": "Physical activity - an important preanalytical variable.", "year": 2014, "studyType": "review" },
+        { "pmid": "31992987", "doi": "10.3389/fphys.2019.01550", "title": "Inflammatory Effects of High and Moderate Intensity Exercise-A Systematic Review.", "year": 2019, "studyType": "review", "n": 18 }
+      ]
+    },
+    {
+      "id": "short-night-insulin",
+      "trigger": "short-night",
+      "markers": ["insulin", "glucose"],
+      "text": "In lab studies, one night of about 4 hours' sleep made the body less sensitive to insulin the next morning. HOMA-IR was 16% higher in one study; in another, fasting glucose and insulin did not change.",
+      "sources": [
+        { "pmid": "26361380", "doi": "10.1111/jsr.12340", "title": "A single night of partial sleep loss impairs fasting insulin sensitivity but does not affect cephalic phase insulin release in young men.", "year": 2016, "studyType": "rct", "n": 16 },
+        { "pmid": "20371664", "doi": "10.1210/jc.2009-2430", "title": "A single night of partial sleep deprivation induces insulin resistance in multiple metabolic pathways in healthy subjects.", "year": 2010, "studyType": "observational", "n": 9 },
+        { "pmid": "35189549", "doi": "10.1016/j.smrv.2022.101594", "title": "Effects of sleep manipulation on markers of insulin sensitivity: A systematic review and meta-analysis of randomized controlled trials.", "year": 2022, "studyType": "meta-analysis" }
+      ]
+    },
+    {
+      "id": "short-nights-crp",
+      "trigger": "short-nights",
+      "markers": ["crp_hs"],
+      "text": "Several nights of short sleep (about 4 to 4.5 hours for 3 nights or more) raised CRP in lab studies. A single short night did not change inflammation markers.",
+      "sources": [
+        { "pmid": "40474574", "doi": "10.1111/jsr.70099", "title": "Effects of Experimental Sleep Deprivation on Peripheral Inflammation: An Updated Meta-Analysis of Human Studies.", "year": 2026, "studyType": "meta-analysis", "n": 887 },
+        { "pmid": "14975482", "doi": "10.1016/j.jacc.2003.07.050", "title": "Effect of sleep loss on C-reactive protein, an inflammatory marker of cardiovascular risk.", "year": 2004, "studyType": "rct", "n": 20 }
+      ]
+    },
+    {
+      "id": "short-week-testosterone",
+      "trigger": "short-week",
+      "markers": ["testosterone", "free_testosterone"],
+      "text": "In 10 young men, a week of 5-hour nights lowered daytime testosterone by 10 to 15%. A review of 18 studies found a clear drop after 24 hours or more without sleep, but not after shorter partial sleep loss.",
+      "sources": [
+        { "pmid": "21632481", "doi": "10.1001/jama.2011.710", "title": "Effect of 1 week of sleep restriction on testosterone levels in young healthy men.", "year": 2011, "studyType": "observational", "n": 10 },
+        { "pmid": "34801825", "doi": "10.1016/j.sleep.2021.10.031", "title": "Effect of partial and total sleep deprivation on serum testosterone in healthy males: a systematic review and meta-analysis.", "year": 2021, "studyType": "meta-analysis", "n": 252 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "id": "blood_sugar",
+  "name": "Blood sugar and insulin",
+  "label": "Blood sugar and insulin",
+  "markers": [
+    "glucose",
+    "hba1c",
+    "insulin",
+    "c_peptide"
+  ],
+  "summary": "Glucose, HbA1c, insulin and C-peptide describe the same system from different sides. Glucose is the level at one moment, HbA1c is an average over about the last three months, and insulin and C-peptide show how hard the pancreas is working to keep glucose steady.",
+  "howTheyWork": [
+    {
+      "label": "Glucose",
+      "text": "Glucose comes from food and from the liver. It rises after eating, and hormones, mainly insulin, bring it back into a narrow range."
+    },
+    {
+      "label": "Pancreas",
+      "text": "Beta cells in the pancreas release insulin and C-peptide in equal amounts. Insulin moves glucose into cells; C-peptide is the piece cut off when insulin is made."
+    },
+    {
+      "label": "Clearance",
+      "text": "The liver removes about half of the insulin on its first pass, and insulin lasts only minutes. C-peptide is not taken up by the liver, lasts longer and is cleared by the kidneys, so it shows the pancreas's own output more steadily."
+    },
+    {
+      "label": "Insulin resistance",
+      "text": "When the body responds less to insulin (insulin resistance), the pancreas can release more to keep glucose normal. Glucose control fails when the beta cells can no longer keep up."
+    },
+    {
+      "label": "HbA1c",
+      "text": "Glucose sticks to haemoglobin inside red blood cells. HbA1c (haemoglobin A1c) reflects average glucose over about three months, so anything that changes how long red cells live also changes it."
+    }
+  ],
+  "patterns": [
+    {
+      "markers": [
+        "hba1c",
+        "glucose"
+      ],
+      "pattern": "HbA1c high, fasting glucose normal",
+      "meaning": "The two tests measure different things, so they can disagree. Iron deficiency, with or without anaemia, has been linked with a higher HbA1c without any rise in glucose. Rapid recent changes in glucose, and some inherited haemoglobin variants that upset certain lab methods, can also separate the two. Reviews advise checking glucose directly before reading too much into HbA1c alone.",
+      "sources": [
+        {
+          "pmid": "25994072",
+          "doi": "10.1007/s00125-015-3599-3",
+          "title": "The effect of anaemia and abnormalities of erythrocyte indices on HbA1c analysis: a systematic review",
+          "year": 2015,
+          "studyType": "review"
+        },
+        {
+          "pmid": "42745822",
+          "doi": "10.3389/fendo.2026.1898713",
+          "title": "Glycemic assessment when hemoglobin A1c is unreliable: a clinical-laboratory framework for kidney disease, anemia, and hemoglobinopathies",
+          "year": 2026,
+          "studyType": "review"
+        },
+        {
+          "pmid": "42550937",
+          "doi": "10.14423/smj.0000000000002002",
+          "title": "When HbA1c Lies: Recognizing and Managing HbA1c-Glucose Discordance in Clinical Practice",
+          "year": 2026,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "hba1c",
+        "glucose"
+      ],
+      "pattern": "HbA1c normal or low, glucose high",
+      "meaning": "HbA1c can read falsely low when red blood cells are replaced faster than usual: after bleeding or a transfusion, with faster breakdown of red cells (haemolysis), during recovery from anaemia, and with anaemias not caused by iron deficiency. Advanced kidney disease also makes HbA1c harder to read, and a rise in glucose over recent weeks may not show in it yet.",
+      "sources": [
+        {
+          "pmid": "42745822",
+          "doi": "10.3389/fendo.2026.1898713",
+          "title": "Glycemic assessment when hemoglobin A1c is unreliable: a clinical-laboratory framework for kidney disease, anemia, and hemoglobinopathies",
+          "year": 2026,
+          "studyType": "review"
+        },
+        {
+          "pmid": "25994072",
+          "doi": "10.1007/s00125-015-3599-3",
+          "title": "The effect of anaemia and abnormalities of erythrocyte indices on HbA1c analysis: a systematic review",
+          "year": 2015,
+          "studyType": "review"
+        },
+        {
+          "pmid": "42550937",
+          "doi": "10.14423/smj.0000000000002002",
+          "title": "When HbA1c Lies: Recognizing and Managing HbA1c-Glucose Discordance in Clinical Practice",
+          "year": 2026,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "glucose",
+        "insulin"
+      ],
+      "pattern": "Fasting glucose normal, fasting insulin high",
+      "meaning": "This is often described as insulin resistance: more insulin than usual is needed to keep fasting glucose in range. Fasting insulin rises step by step from normal glucose handling to impaired glucose tolerance (an early stage of raised glucose) to type 2 diabetes, and high insulin with normal glucose has been linked with later diabetes. Some researchers think high insulin can also come first. Insulin results differ between lab methods.",
+      "sources": [
+        {
+          "pmid": "17167471",
+          "doi": "10.1038/nature05482",
+          "title": "Mechanisms linking obesity to insulin resistance and type 2 diabetes",
+          "year": 2006,
+          "studyType": "review"
+        },
+        {
+          "pmid": "31528832",
+          "doi": "10.1210/js.2019-00065",
+          "title": "Hyperinsulinemia: An Early Indicator of Metabolic Dysfunction",
+          "year": 2019,
+          "studyType": "review"
+        },
+        {
+          "pmid": "17272483",
+          "doi": "10.1373/clinchem.2006.082214",
+          "title": "Standardization of insulin immunoassays: report of the American Diabetes Association Workgroup",
+          "year": 2007,
+          "studyType": "guideline"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "insulin",
+        "c_peptide"
+      ],
+      "pattern": "Insulin high, C-peptide low",
+      "meaning": "The pancreas releases insulin and C-peptide together, so they usually move together. Insulin tests also pick up insulin given by injection, which carries no C-peptide. A high insulin with a low C-peptide is therefore typical of insulin coming from outside the body, and it is why C-peptide rather than insulin is used to judge the pancreas's own output in people using insulin.",
+      "sources": [
+        {
+          "pmid": "23413806",
+          "doi": "10.1111/dme.12159",
+          "title": "The clinical utility of C-peptide measurement in the care of patients with diabetes",
+          "year": 2013,
+          "studyType": "review"
+        },
+        {
+          "pmid": "28484968",
+          "doi": "10.1007/s13300-017-0265-4",
+          "title": "A Practical Review of C-Peptide Testing in Diabetes",
+          "year": 2017,
+          "studyType": "review"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "glucose",
+        "c_peptide"
+      ],
+      "pattern": "Glucose high, C-peptide low",
+      "meaning": "This points to the pancreas making little insulin of its own, as in type 1 diabetes; a C-peptide below 0.2 nmol/L has been associated with type 1 diabetes. C-peptide is read with a glucose taken at the same time, because low glucose naturally switches insulin and C-peptide off. Kidney disease can make C-peptide falsely high, because the kidneys clear it.",
+      "sources": [
+        {
+          "pmid": "28484968",
+          "doi": "10.1007/s13300-017-0265-4",
+          "title": "A Practical Review of C-Peptide Testing in Diabetes",
+          "year": 2017,
+          "studyType": "review"
+        },
+        {
+          "pmid": "23413806",
+          "doi": "10.1111/dme.12159",
+          "title": "The clinical utility of C-peptide measurement in the care of patients with diabetes",
+          "year": 2013,
+          "studyType": "review"
+        }
+      ]
+    }
+  ],
+  "calculations": [
+    "homa_ir"
+  ],
+  "otherTests": [
+    {
+      "name": "Oral glucose tolerance test",
+      "why": "Glucose (and sometimes insulin) measured before and after a sugary drink. It shows how the body handles a glucose load, which a fasting sample cannot."
+    },
+    {
+      "name": "Fructosamine or glycated albumin",
+      "why": "Measure glucose stuck to blood proteins rather than to haemoglobin and reflect about the last three weeks. They are used when HbA1c is hard to read."
+    },
+    {
+      "name": "Continuous glucose monitoring",
+      "why": "A small sensor under the skin that reads glucose around the clock for days, used to check glucose directly when HbA1c and glucose disagree."
+    }
+  ],
+  "cautions": [
+    "Insulin tests are not standardised between manufacturers, so insulin results, and anything calculated from them such as HOMA-IR, can differ between laboratories.",
+    "HOMA-IR has no agreed cut-off: published limits differ by population, age, sex and illness. Its authors describe it as best suited to studies of groups, and its precision for one person is limited.",
+    "Glucose and insulin rise after eating, so fasting ranges only apply to a fasting sample. One result is a snapshot.",
+    "HbA1c can mislead with anaemia or iron deficiency, after blood loss or a transfusion, in advanced kidney disease and with some haemoglobin variants."
+  ],
+  "sources": [
+    {
+      "pmid": "23413806",
+      "doi": "10.1111/dme.12159",
+      "title": "The clinical utility of C-peptide measurement in the care of patients with diabetes",
+      "year": 2013,
+      "studyType": "review"
+    },
+    {
+      "pmid": "17167471",
+      "doi": "10.1038/nature05482",
+      "title": "Mechanisms linking obesity to insulin resistance and type 2 diabetes",
+      "year": 2006,
+      "studyType": "review"
+    },
+    {
+      "pmid": "25994072",
+      "doi": "10.1007/s00125-015-3599-3",
+      "title": "The effect of anaemia and abnormalities of erythrocyte indices on HbA1c analysis: a systematic review",
+      "year": 2015,
+      "studyType": "review"
+    },
+    {
+      "pmid": "42745822",
+      "doi": "10.3389/fendo.2026.1898713",
+      "title": "Glycemic assessment when hemoglobin A1c is unreliable: a clinical-laboratory framework for kidney disease, anemia, and hemoglobinopathies",
+      "year": 2026,
+      "studyType": "review"
+    },
+    {
+      "pmid": "32553575",
+      "doi": "10.1016/j.jdiacomp.2020.107585",
+      "title": "Applications and pitfalls of hemoglobin A1C and alternative methods of glycemic monitoring",
+      "year": 2020,
+      "studyType": "review"
+    },
+    {
+      "pmid": "15161807",
+      "doi": "10.2337/diacare.27.6.1487",
+      "title": "Use and abuse of HOMA modeling",
+      "year": 2004,
+      "studyType": "review"
+    },
+    {
+      "pmid": "3899825",
+      "doi": "10.1007/bf00280883",
+      "title": "Homeostasis model assessment: insulin resistance and beta-cell function from fasting plasma glucose and insulin concentrations in man",
+      "year": 1985,
+      "studyType": "observational"
+    },
+    {
+      "pmid": "26781921",
+      "doi": "10.5582/ddt.2015.01207",
+      "title": "Optimal cut-off values for the homeostasis model assessment of insulin resistance (HOMA-IR) and pre-diabetes screening: Developments in research and prospects for the future",
+      "year": 2015,
+      "studyType": "review"
+    }
+  ]
+}

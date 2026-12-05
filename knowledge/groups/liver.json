@@ -1,0 +1,231 @@
+{
+  "id": "liver",
+  "name": "Liver tests",
+  "label": "Liver tests",
+  "markers": [
+    "alt",
+    "ast",
+    "ggt",
+    "alp",
+    "bilirubin",
+    "albumin",
+    "platelets"
+  ],
+  "summary": "These results are read together to see whether the liver is under strain and which part is affected. ALT and AST show stress on liver cells, ALP and GGT show problems with bile flow, and bilirubin, albumin and platelets give slower clues about how well the liver works.",
+  "howTheyWork": [
+    {
+      "label": "Liver cells",
+      "text": "Liver cells hold the enzymes ALT (alanine aminotransferase) and AST (aspartate aminotransferase). When the cells are irritated or damaged, these enzymes leak into the blood. AST is also plentiful in muscle and the heart."
+    },
+    {
+      "label": "Bile ducts",
+      "text": "The liver makes bile, which drains through small tubes (bile ducts). When bile flow slows or is blocked, ALP (alkaline phosphatase) and GGT (gamma-glutamyl transferase) rise. ALP is also made in bone; GGT is not."
+    },
+    {
+      "label": "Bilirubin",
+      "text": "Old red blood cells are broken down into bilirubin. The liver changes it into a water-soluble form (conjugation) and sends it out in bile."
+    },
+    {
+      "label": "Making proteins",
+      "text": "Albumin, the main protein in blood, is made only in the liver. Doctors read enzymes as signs of injury, and bilirubin and albumin as signs of how well the liver works."
+    },
+    {
+      "label": "Platelets and scarring",
+      "text": "In long-term liver disease with scarring (fibrosis), the spleen holds on to more platelets and the liver makes less of the hormone that drives platelet production, so the platelet count falls."
+    }
+  ],
+  "patterns": [
+    {
+      "markers": [
+        "alt",
+        "ast",
+        "alp",
+        "ggt"
+      ],
+      "pattern": "ALT and AST raised more than ALP and GGT",
+      "meaning": "This 'hepatitic' pattern points to stress on liver cells rather than on the bile ducts. Common causes named in guidelines are fatty liver, alcohol, viral hepatitis and medicines. A passing illness can raise these enzymes for a while, but in one study most raised results were still raised a month later, so doctors usually look for a cause rather than only repeat the test.",
+      "sources": [
+        {
+          "pmid": "29122851",
+          "doi": "10.1136/gutjnl-2017-314924",
+          "title": "Guidelines on the management of abnormal liver blood tests",
+          "year": 2018,
+          "studyType": "guideline"
+        },
+        {
+          "pmid": "27995906",
+          "doi": "10.1038/ajg.2016.517",
+          "title": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+          "year": 2017,
+          "studyType": "guideline"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "alp",
+        "ggt"
+      ],
+      "pattern": "ALP and GGT raised together",
+      "meaning": "This 'cholestatic' pattern points to slowed or blocked bile flow, for example from gallstones, narrowed bile ducts, some liver diseases or medicines. ALP raised on its own often comes from bone instead: it is normally higher in growing children and in pregnancy (made by the placenta), and can rise with low vitamin D. GGT is not found in bone, so a raised GGT alongside helps show that the ALP comes from the liver.",
+      "sources": [
+        {
+          "pmid": "29122851",
+          "doi": "10.1136/gutjnl-2017-314924",
+          "title": "Guidelines on the management of abnormal liver blood tests",
+          "year": 2018,
+          "studyType": "guideline"
+        },
+        {
+          "pmid": "27995906",
+          "doi": "10.1038/ajg.2016.517",
+          "title": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+          "year": 2017,
+          "studyType": "guideline"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "ast",
+        "alt"
+      ],
+      "pattern": "AST higher than ALT after hard exercise",
+      "meaning": "AST is plentiful in muscle, so muscle strain can raise it. In healthy men, one hour of weightlifting raised AST and ALT for at least 7 days, with large rises in CK (creatine kinase, a muscle enzyme), while GGT did not rise. Soon after muscle injury AST is often more than three times ALT; AST falls faster, so the two later become similar.",
+      "sources": [
+        {
+          "pmid": "17764474",
+          "doi": "10.1111/j.1365-2125.2007.03001.x",
+          "title": "Muscular exercise can cause highly pathological liver function tests in healthy men",
+          "year": 2008,
+          "studyType": "observational",
+          "n": 15
+        },
+        {
+          "pmid": "15660433",
+          "doi": "10.1002/hep.20548",
+          "title": "Serum alanine aminotransferase in skeletal muscle diseases",
+          "year": 2005,
+          "studyType": "observational",
+          "n": 16
+        },
+        {
+          "pmid": "29122851",
+          "doi": "10.1136/gutjnl-2017-314924",
+          "title": "Guidelines on the management of abnormal liver blood tests",
+          "year": 2018,
+          "studyType": "guideline"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "ggt",
+        "alt",
+        "alp"
+      ],
+      "pattern": "GGT raised, other liver enzymes normal",
+      "meaning": "GGT reacts to many things and on its own does not point to one cause. It is most often raised by excess alcohol, obesity or medicines that switch on its production. Even so, a raised GGT is one of the best predictors of liver-related death, so guidelines treat it as a result to explain rather than one to set aside.",
+      "sources": [
+        {
+          "pmid": "29122851",
+          "doi": "10.1136/gutjnl-2017-314924",
+          "title": "Guidelines on the management of abnormal liver blood tests",
+          "year": 2018,
+          "studyType": "guideline"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "bilirubin",
+        "alt",
+        "ast",
+        "alp",
+        "ggt"
+      ],
+      "pattern": "Bilirubin raised alone, liver enzymes normal",
+      "meaning": "This is most often Gilbert's syndrome, a harmless inherited trait in which the liver processes bilirubin more slowly. It affects about 5 to 8% of people and is not linked with liver disease or ill health; bilirubin typically rises further after fasting. In someone with anaemia, faster breakdown of red blood cells (haemolysis) is the other reason doctors consider.",
+      "sources": [
+        {
+          "pmid": "29122851",
+          "doi": "10.1136/gutjnl-2017-314924",
+          "title": "Guidelines on the management of abnormal liver blood tests",
+          "year": 2018,
+          "studyType": "guideline"
+        },
+        {
+          "pmid": "27995906",
+          "doi": "10.1038/ajg.2016.517",
+          "title": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+          "year": 2017,
+          "studyType": "guideline"
+        }
+      ]
+    },
+    {
+      "markers": [
+        "albumin",
+        "platelets",
+        "alt",
+        "ast"
+      ],
+      "pattern": "Low albumin and low platelets",
+      "meaning": "Enzymes show ongoing injury; albumin and platelets are slower signs that doctors read in long-term liver disease. A low platelet count is the most common blood change in chronic liver disease and points to advanced scarring, even when ALT and AST are normal. Both also fall for other reasons: albumin with infection, inflammation and protein loss through the kidneys or gut, platelets with alcohol, some medicines and viruses.",
+      "sources": [
+        {
+          "pmid": "29122851",
+          "doi": "10.1136/gutjnl-2017-314924",
+          "title": "Guidelines on the management of abnormal liver blood tests",
+          "year": 2018,
+          "studyType": "guideline"
+        }
+      ]
+    }
+  ],
+  "calculations": [],
+  "otherTests": [
+    {
+      "name": "Prothrombin time (INR)",
+      "why": "Measures how quickly blood clots. The clotting proteins are made in the liver, so it is read with bilirubin and albumin as a sign of how well the liver works."
+    },
+    {
+      "name": "Direct and indirect bilirubin",
+      "why": "Splits bilirubin into its processed and unprocessed forms. Mostly unprocessed bilirubin fits Gilbert's syndrome or faster red-cell breakdown; processed bilirubin points to the liver or bile ducts."
+    },
+    {
+      "name": "LDH, haptoglobin and reticulocytes",
+      "why": "Tests for faster breakdown of red blood cells (haemolysis), checked when bilirubin is raised in someone with anaemia."
+    },
+    {
+      "name": "Hepatitis B and C tests",
+      "why": "Part of the standard search for a cause when liver blood tests are abnormal."
+    },
+    {
+      "name": "Liver ultrasound scan",
+      "why": "An imaging test that is part of the standard first check for a cause when liver blood tests are abnormal."
+    }
+  ],
+  "cautions": [
+    "One set of results is a snapshot. Guidelines ask doctors to read liver tests next to earlier results, the medical history and current health.",
+    "How far a result is outside the range is not a reliable guide to how much it matters; the cause and the situation decide that.",
+    "Normal results do not rule out liver disease: ALT and AST can be normal even with advanced scarring, and fatty liver can come with normal enzymes.",
+    "Reference ranges differ between laboratories, and some experts think the usual upper limit for ALT is set too high."
+  ],
+  "sources": [
+    {
+      "pmid": "29122851",
+      "doi": "10.1136/gutjnl-2017-314924",
+      "title": "Guidelines on the management of abnormal liver blood tests",
+      "year": 2018,
+      "studyType": "guideline"
+    },
+    {
+      "pmid": "27995906",
+      "doi": "10.1038/ajg.2016.517",
+      "title": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+      "year": 2017,
+      "studyType": "guideline"
+    }
+  ]
+}

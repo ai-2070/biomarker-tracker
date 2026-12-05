@@ -34,7 +34,15 @@
     "ng/L": 3.467,
     "ng/dL": 34.67
   },
-  "rangeNote": "Labs report free testosterone either calculated from total testosterone, SHBG (sex hormone-binding globulin) and albumin (the Vermeulen equation) or measured directly. Calculated values and equilibrium-dialysis values agree well; direct analogue immunoassays read much lower and are less reliable. Ranges depend on the method, age and sex, so no population range is built in. Use your lab's printed range.",
+  "defaultRanges": [
+    {
+      "low": 220,
+      "sex": "m",
+      "ageFrom": 18,
+      "calculatedOnly": true
+    }
+  ],
+  "rangeNote": "Labs report free testosterone either calculated from total testosterone, SHBG (sex hormone-binding globulin) and albumin (the Vermeulen equation) or measured directly. Calculated values and equilibrium-dialysis values agree well; direct analogue immunoassays read much lower and are less reliable, so a lab's result is judged only against the lab's own printed range. When the app calculates free testosterone itself (Vermeulen), a man's result below 220 pmol/L is shown as low: the European Male Ageing Study's limit, calculated the same way, below which men had more sexual and physical symptoms, and the limit Italian guidelines use. It is not a percentile of healthy young men and no upper limit is set. There is no comparable limit for women, whose results aren't flagged.",
   "summary": "Free testosterone is the small part of testosterone that is not attached to proteins and so is thought to be the part most available to the body's tissues. Most labs calculate it from total testosterone, SHBG (sex hormone-binding globulin) and albumin rather than measuring it directly.",
   "high": {
     "meaning": "A higher free testosterone means more of the hormone is unbound. It rises with added testosterone and when SHBG is low. The number depends heavily on the method used, so compare results from the same lab and method. Discuss unexpected results with your doctor.",
@@ -79,6 +87,29 @@
       "doi": "10.1210/jc.2006-1864",
       "title": "Position statement: Utility, limitations, and pitfalls in measuring testosterone: an Endocrine Society position statement.",
       "year": 2007,
+      "studyType": "guideline"
+    },
+    {
+      "pmid": "20554979",
+      "doi": "10.1056/NEJMoa0911101",
+      "title": "Identification of late-onset hypogonadism in middle-aged and elderly men.",
+      "year": 2010,
+      "studyType": "observational",
+      "n": 3369
+    },
+    {
+      "pmid": "26909800",
+      "doi": "10.1210/jc.2015-4106",
+      "title": "Low Free Testosterone Is Associated with Hypogonadal Signs and Symptoms in Men with Normal Total Testosterone.",
+      "year": 2016,
+      "studyType": "observational",
+      "n": 3334
+    },
+    {
+      "pmid": "36018454",
+      "doi": "10.1007/s40618-022-01859-7",
+      "title": "Adult- and late-onset male hypogonadism: the clinical practice guidelines of the Italian Society of Andrology and Sexual Medicine (SIAMS) and the Italian Society of Endocrinology (SIE).",
+      "year": 2022,
       "studyType": "guideline"
     }
   ]

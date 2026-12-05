@@ -34,7 +34,8 @@ export interface PhenoAgeInputs {
 }
 
 const INTERCEPT = -19.907;
-const WEIGHTS: Record<keyof PhenoAgeInputs, number> = {
+/** The published weights (Table 1); CRP's applies to ln(CRP in mg/dL). */
+export const PHENOAGE_WEIGHTS: Readonly<Record<keyof PhenoAgeInputs, number>> = {
   albumin: -0.0336,
   creatinine: 0.0095,
   glucose: 0.1953,
@@ -51,6 +52,8 @@ const GAMMA = 0.0076927;
 const AGE_INTERCEPT = 141.50225;
 const AGE_SCALE = 0.00553;
 const AGE_RATE = 0.090165;
+/** PhenoAge is a straight line in the weighted sum: one unit of the sum is this many years. */
+export const PHENOAGE_YEARS_PER_UNIT = 1 / AGE_RATE;
 
 /** The model was trained on adults; below this age the result is not shown. */
 export const PHENOAGE_MIN_AGE = 20;
@@ -61,16 +64,16 @@ export function phenoAgeLogHazard(i: PhenoAgeInputs): number {
   const crpMgDl = i.crp_hs / 10;
   return (
     INTERCEPT +
-    WEIGHTS.albumin * i.albumin +
-    WEIGHTS.creatinine * i.creatinine +
-    WEIGHTS.glucose * i.glucose +
-    WEIGHTS.crp_hs * Math.log(crpMgDl) +
-    WEIGHTS.lymphocyte_pct * i.lymphocyte_pct +
-    WEIGHTS.mcv * i.mcv +
-    WEIGHTS.rdw * i.rdw +
-    WEIGHTS.alp * i.alp +
-    WEIGHTS.wbc * i.wbc +
-    WEIGHTS.age * i.age
+    PHENOAGE_WEIGHTS.albumin * i.albumin +
+    PHENOAGE_WEIGHTS.creatinine * i.creatinine +
+    PHENOAGE_WEIGHTS.glucose * i.glucose +
+    PHENOAGE_WEIGHTS.crp_hs * Math.log(crpMgDl) +
+    PHENOAGE_WEIGHTS.lymphocyte_pct * i.lymphocyte_pct +
+    PHENOAGE_WEIGHTS.mcv * i.mcv +
+    PHENOAGE_WEIGHTS.rdw * i.rdw +
+    PHENOAGE_WEIGHTS.alp * i.alp +
+    PHENOAGE_WEIGHTS.wbc * i.wbc +
+    PHENOAGE_WEIGHTS.age * i.age
   );
 }
 

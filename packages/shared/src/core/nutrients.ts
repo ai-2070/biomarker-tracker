@@ -470,3 +470,13 @@ export function searchNutrients(nutrients: readonly NutrientDef[], query: string
   });
   return out.sort((a, b) => a.rank - b.rank || a.order - b.order).map(({ n, match }) => (match ? { n, match } : { n }));
 }
+
+/**
+ * The blood test that measures a nutrient's own level (ferritin for iron, serum B12), when there is one:
+ * the first of `status.biomarkerIds`. The others are read alongside (MCV, haemoglobin, CRP, kidney tests)
+ * and never stand for the nutrient. Iodine has none: its file says no routine test measures one person's
+ * iodine (TSH and FT4 are listed only as thyroid tests read with it).
+ */
+export function directStatusMarker(n: Pick<NutrientDef, "id" | "status">): string | undefined {
+  return n.id === "iodine" ? undefined : n.status.biomarkerIds[0];
+}

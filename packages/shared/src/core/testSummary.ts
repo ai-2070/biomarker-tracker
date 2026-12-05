@@ -9,9 +9,10 @@
 import { publishedBand } from "./experiments";
 import type { NutrientDef } from "./nutrients";
 import { nutrientFor } from "./plans";
+import { type PretestKnowledge, pretestFindings } from "./pretest";
 import { isActiveOn } from "./protocols";
 import { type Flag, flagMeasurement, isCritical, isOutOfRange, type ResolvedRange, resolveRange, sortByDate } from "./trends";
-import type { BiomarkerDef, Measurement, Profile, ProtocolEntry } from "./types";
+import type { BiomarkerDef, Citation, Measurement, Profile, ProtocolEntry } from "./types";
 import { formatValue } from "./units";
 
 export interface SummaryResult {
@@ -40,7 +41,7 @@ export interface SummaryResult {
 }
 
 export interface SummaryCaution {
-  kind: "fasting" | "supplement" | "photo" | "typical-range" | "bounded";
+  kind: "fasting" | "supplement" | "photo" | "typical-range" | "bounded" | "before-test";
   text: string;
   /** Marker ids it concerns. */
   markers: string[];
@@ -48,6 +49,11 @@ export interface SummaryCaution {
   nutrientId?: string;
   /** For supplements: the habit that matched. */
   habit?: string;
+  /** Before the test: what the person's own data showed ("Your device recorded 4 h 40 min of sleep…"). */
+  fact?: string;
+  /** Before the test: the note's id and sources. */
+  noteId?: string;
+  sources?: Citation[];
 }
 
 export interface TestSummary {
@@ -76,7 +82,7 @@ export const SUMMARY_LIMITS: readonly string[] = [
 ];
 
 /** Lab-test interferences documented in the nutrient files: the caution sentence is quoted from there. */
-const INTERFERENCES: readonly { nutrient: string; markers: readonly string[]; caution: RegExp }[] = [
+export const INTERFERENCES: readonly { nutrient: string; markers: readonly string[]; caution: RegExp }[] = [
   { nutrient: "creatine", markers: ["creatinine", "egfr"], caution: /creatinine/i },
   { nutrient: "biotin", markers: ["tsh", "ft4"], caution: /blood tests/i },
 ];
@@ -93,6 +99,9 @@ export interface SummaryInput {
   categoryOrder?: readonly string[];
   /** How dates appear in questions. ISO by default. */
   formatDate?: (iso: string) => string;
+  /** Notes on what in the days before a test shifts results (/knowledge/pretest), and the ticks they read. */
+  pretest?: PretestKnowledge;
+  checkIns?: readonly { habitId: string; date: string; items?: string[] }[];
 }
 
 const side = (f: Flag): "high" | "low" | undefined =>
@@ -190,6 +199,17 @@ export function buildTestSummary(input: SummaryInput): TestSummary | undefined {
   const notAssessed = results.filter((r) => r.flag === "unknown").sort(byName);
 
   const cautions = cautionsFor(results, defs, protocols, nutrients, date);
+  if (input.pretest)
+    for (const p of pretestFindings({
+      date,
+      testMarkers: new Set(results.map((r) => r.id)),
+      measurements: input.measurements,
+      protocols,
+      ...(input.checkIns ? { checkIns: input.checkIns } : {}),
+      knowledge: input.pretest,
+      ...(input.formatDate ? { formatDate: input.formatDate } : {}),
+    }))
+      cautions.push({ kind: "before-test", text: p.text, markers: p.markers, fact: p.fact, noteId: p.noteId, sources: p.sources });
   return {
     date,
     dates,
