@@ -123,6 +123,15 @@ Personal Brain sends the selected provider or agent the question/conversation pl
 
 Provider endpoint/control evidence: `apps/server/models.ts`, `apps/server/openrouter.ts`, `packages/shared/src/core/aiProviders.ts`, `apps/server/agents.ts`. No actual AI-provider request was made or traffic/retention claim verified during this audit.
 
+## The Android app
+
+- Profiles, settings and saved files stay in the app's own storage on the phone. Health Connect is read only, only for the types allowed in Android's permission screen, and only when **Read my data** is pressed. Nothing is sent to the desktop app; there is no pairing or sync yet.
+- There is no local server on the phone. Model requests are made by the app's native side (`apps/mobile/plugins/ai-access`), never by the page: only to Anthropic, OpenAI, Mistral and OpenRouter at their own addresses, with OpenRouter's zero-retention routing added there. API keys are kept encrypted with the Android keystore and never given to the page. OpenRouter sign-in opens `openrouter.ai/auth` in the browser and exchanges the returned code at `openrouter.ai/api/v1/auth/keys` (PKCE, a callback on 127.0.0.1 only).
+- The fallback, when switched on, sends the same question to the chosen OpenRouter model through eve, which runs inside the app on 127.0.0.1 and makes no network calls of its own.
+- Research servers are installed from the npm registry by Bun at their pinned versions (install scripts off) when switched on, then run on the phone with the same tool inputs as on the desktop. They use the phone's own DNS servers directly, so Android's Private DNS setting doesn't apply to their lookups.
+- Links to other websites open in the phone's browser. Downloads use Android's save screen and the doctor report Android's print screen; where a file goes from there is up to the person.
+- Building the APK downloads Bun and three Alpine Linux libraries (musl, libstdc++, libgcc), checked against pinned SHA-256 values. That happens on the developer's or GitHub's machine; the app never fetches them.
+
 ## Other traffic and user actions
 
 - Developer-only CoFID/life-table/NHANES/model-building tools fetch public reference data. They do not send app profiles; the shipped app does not make those developer data-download calls.

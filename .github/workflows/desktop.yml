@@ -1,4 +1,4 @@
-name: Desktop packages
+name: Desktop and Android packages
 
 on:
   pull_request:
@@ -171,3 +171,69 @@ jobs:
           # latest.json on the release: what installed apps check (plugins.updater.endpoints).
           uploadUpdaterJson: ${{ env.BT_UPDATER == '1' }}
           updaterJsonPreferNsis: true
+
+  # The Android app (apps/mobile, docs/mobile.md), released with the desktop under the same version. Built on
+  # releases (and by hand) only: it takes long, and needs the signing key. The APK keeps one fixed name, so the
+  # Devices page's QR code (releases/latest/download/biomarker-tracker-android.apk) always opens the newest.
+  android:
+    needs: [validate, release]
+    if: always() && needs.validate.result == 'success' && (needs.release.result == 'success' || needs.release.result == 'skipped') && (github.event_name == 'release' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.release_tag || github.ref }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: '1.4.5'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+          targets: aarch64-linux-android
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: apps/mobile/src-tauri -> target
+          key: aarch64-linux-android
+      - run: bun install --frozen-lockfile
+      # Android only installs an update signed with the same key as the installed app (docs/mobile.md).
+      - name: Release signing
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$ANDROID_KEYSTORE_BASE64" && -n "$ANDROID_KEYSTORE_PASSWORD" ]]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            printf 'storeFile=%s\nkeyAlias=biomarker-tracker\npassword=%s\n' "$RUNNER_TEMP/release.jks" "$ANDROID_KEYSTORE_PASSWORD" \
+              > apps/mobile/src-tauri/gen/android/keystore.properties
+          elif [[ -n "$RELEASE_TAG" ]]; then
+            echo "::error::A release needs the ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD secrets."
+            exit 1
+          else
+            echo "::warning::No Android signing key: the APK is built unsigned and can't be installed."
+          fi
+      - name: Build the APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          cd apps/mobile && bun scripts/android.ts build --apk --target aarch64 --ci
+      - name: Attach the APK to the release
+        if: env.RELEASE_TAG != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=apps/mobile/src-tauri/gen/android/app/build/outputs/apk/universal/release
+          cp "$out/app-universal-release.apk" biomarker-tracker-android.apk
+          sha256sum biomarker-tracker-android.apk > biomarker-tracker-android.apk.sha256
+          gh release upload "$RELEASE_TAG" biomarker-tracker-android.apk biomarker-tracker-android.apk.sha256 --clobber

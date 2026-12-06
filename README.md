@@ -240,6 +240,19 @@ The bundled server listens only on `127.0.0.1:4821` and closes with the app. Ope
 
 The app checks this repository's GitHub Releases for an update 30 seconds after start and every 6 hours. It downloads only the public `latest.json`, checks the update's signature against the key built into the app, and installs only after you confirm. Nothing about you is sent. Details are in [docs/desktop.md](docs/desktop.md).
 
+## Android app
+
+The same app on an Android phone (Android 9 or newer, 64-bit ARM). Download `biomarker-tracker-android.apk` from [Releases](https://github.com/ai-2070/biomarker-tracker/releases/latest), or scan the QR code on the desktop app's **Devices** page, then open it and allow installing from your browser or file manager when Android asks. It isn't on Google Play. A new version installs over the old one and keeps your data; every APK is signed with the same key.
+
+- **Profiles** live in the phone's own storage, one folder per person, like the desktop.
+- **Health Connect** (read only, only the types you allow): steps, heart rate, resting heart rate, HRV, blood oxygen, weight, body fat, blood pressure, glucose, VO₂max, sleep and exercise, saved as one value a day. When an app doesn't share resting heart rate or active time (Samsung Health), the app works out heart rate while asleep and an estimate of active minutes, and labels them so. Reading starts when you press **Read my data**, never by itself, because several profiles can share one phone.
+- **Brain** answers on the phone itself with an API key (Anthropic, OpenAI, Mistral, OpenRouter) or by signing in to OpenRouter. Keys stay in the Android keystore and requests go only to those providers' own addresses. Claude Code, Codex, Hermes, OpenClaw, Ollama and LM Studio need the computer; connecting the phone to it comes in a later update.
+- **The fallback** (Settings → AI models, off by default) asks again with an OpenRouter model through eve when the chosen model can't answer. eve runs inside the app with Bun.
+- **Research servers** (Settings → MCP) are listed switched off; each is installed on the phone the first time you switch it on (about 75–80 MB each) and runs while the app is open.
+- **Not yet:** zip backups (the JSON backup works), sync with the desktop app.
+
+Building it yourself is described in [docs/mobile.md](docs/mobile.md).
+
 ### Develop and package the desktop app
 
 Install Bun 1.4.5, Rust stable and the [Tauri platform prerequisites](https://v2.tauri.app/start/prerequisites/), then:
@@ -254,11 +267,11 @@ Desktop development uses the same setup as `bun dev`: the window opens the Vite 
 
 ### CI and releases
 
-[Desktop packages](.github/workflows/desktop.yml) runs type checks and tests, then builds Windows x64 (NSIS + MSI), Linux x64 (DEB + AppImage), and macOS Apple Silicon + Intel (DMG). Pull requests and pushes to `main` keep installers as workflow artifacts.
+[Desktop and Android packages](.github/workflows/desktop.yml) runs type checks and tests, then builds Windows x64 (NSIS + MSI), Linux x64 (DEB + AppImage), and macOS Apple Silicon + Intel (DMG). Pull requests and pushes to `main` keep installers as workflow artifacts. Releases (and **Run workflow**) also build the signed Android APK and attach it as `biomarker-tracker-android.apk` with its SHA-256.
 
-To release, set the same version in the root `package.json`, `apps/desktop/src-tauri/Cargo.toml` and `apps/desktop/src-tauri/tauri.conf.json`, update the lockfiles, then push a matching tag such as `v0.11.0`. CI creates a draft GitHub release and attaches the installers; publish it after reviewing the assets. Publishing an existing release also builds and attaches packages. You can rerun packaging through **Run workflow**, optionally supplying an existing release tag. Tags must match the application version; tags with a hyphen produce prereleases.
+To release, set the same version in the root `package.json` and in `Cargo.toml` and `tauri.conf.json` of both `apps/desktop/src-tauri` and `apps/mobile/src-tauri` (`bun run desktop:check-version` checks them), update the lockfiles, then push a matching tag such as `v0.11.0`. CI creates a draft GitHub release and attaches the installers; publish it after reviewing the assets. Publishing an existing release also builds and attaches packages. You can rerun packaging through **Run workflow**, optionally supplying an existing release tag. Tags must match the application version; tags with a hyphen produce prereleases.
 
-GitHub's built-in token handles release uploads; no personal access token is needed. Installers are unsigned by default. For signed and notarized macOS builds, configure `APPLE_CERTIFICATE` (base64 `.p12`), `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD` (app-specific password), and `APPLE_TEAM_ID` as repository secrets. Unsigned macOS and Windows downloads may require operating-system approval before opening.
+GitHub's built-in token handles release uploads; no personal access token is needed. Installers are unsigned by default. For signed and notarized macOS builds, configure `APPLE_CERTIFICATE` (base64 `.p12`), `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD` (app-specific password), and `APPLE_TEAM_ID` as repository secrets. Unsigned macOS and Windows downloads may require operating-system approval before opening. The Android APK must be signed: `ANDROID_KEYSTORE_BASE64` (the key file) and `ANDROID_KEYSTORE_PASSWORD`; a release fails without them. Keep a copy of that key: Android installs an update only when it is signed with the same key.
 
 ## Quick start
 
@@ -353,7 +366,7 @@ The rules every change follows are in [`CLAUDE.md`](CLAUDE.md). Product and desi
 
 In active development, private for now. Next on the roadmap:
 
-- Automatic sync from phones (an Android companion app reading Health Connect over your local network).
+- Pairing and sync between the Android app and the desktop app on your home network, and using the computer's agent programs and local models from the phone.
 - Evidence maps for the remaining supplements, and a second search pass over the foods whose Then and now is thin.
 - A clinician's review of the evidence grades and wording.
 

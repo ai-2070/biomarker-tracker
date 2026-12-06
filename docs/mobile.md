@@ -119,3 +119,19 @@ command-line tools, 2026-12-05). `apps/mobile/scripts/android.ts` finds them and
 - The nutrition server needs `sharp`, which can't detect Android's C library ("linuxnull"); its WebAssembly
   build (`@img/sharp-wasm32`, same version) is added after install.
 - Optional keys (NCBI, openFDA, WHO) are kept in the Android keystore and added by the native side.
+
+## Releases and the signing key (2026-12-06)
+
+- The Android app and the desktop app share one version (`bun run desktop:check-version` checks both) and
+  one GitHub release. The release workflow's `android` job builds the APK for 64-bit ARM, signs it and
+  attaches it as `biomarker-tracker-android.apk` with a `.sha256` file. The Devices page's QR code points at
+  `releases/latest/download/biomarker-tracker-android.apk`, so it always opens the newest.
+- Signing: `app/build.gradle.kts` signs release builds when `gen/android/keystore.properties` (gitignored)
+  exists: `storeFile`, `keyAlias` (`biomarker-tracker`) and `password`. The workflow writes it from the
+  `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD` secrets. Locally the key is
+  `~/.tauri/biomarker-tracker-android.jks` (password in `biomarker-tracker-android.password`), next to the
+  desktop update key. Certificate SHA-256: `99:C3:FF:72:81:A0:B1:63:D2:67:F9:69:A4:D5:34:50:9D:10:B9:98:4B:03:B0:A8:FC:BF:33:F4:11:0E:DF:B2`.
+- **Never lose the key.** Android installs an update only when it is signed with the same key; without it,
+  people would have to uninstall the app (and lose its data) to update.
+- Debug builds are signed with Android's debug key, so a phone with a debug build has to uninstall it
+  (back up first) before installing a release APK.
