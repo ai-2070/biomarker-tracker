@@ -1,3 +1,5 @@
+import { native } from "./platform";
+
 /** Light (white) is the default; dark only when the user picks it. Kept per browser. */
 export type ThemeChoice = "light" | "dark" | "system";
 
@@ -16,6 +18,8 @@ export function getThemeChoice(): ThemeChoice {
 function apply(choice: ThemeChoice): void {
   const dark = choice === "dark" || (choice === "system" && darkQuery().matches);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
+  // The Android app colours the strips behind the phone's status and navigation bars to match.
+  native()?.setTheme?.(dark);
 }
 
 export function setThemeChoice(choice: ThemeChoice): void {

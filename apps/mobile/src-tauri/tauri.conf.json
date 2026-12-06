@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Biomarker Tracker",
+  "version": "1.1.0",
+  "identifier": "io.github.ai2070.biomarkertracker",
+  "build": {
+    "beforeBuildCommand": "bun run --cwd ../web build",
+    "frontendDist": "../../web/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Biomarker Tracker",
+        "url": "index.html"
+      }
+    ],
+    "security": {
+      "csp": null
+    },
+    "withGlobalTauri": true
+  },
+  "bundle": {
+    "active": true,
+    "category": "HealthcareAndFitness",
+    "shortDescription": "Private bloodwork and biomarker tracking",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png"],
+    "android": {
+      "minSdkVersion": 28
+    }
+  }
+}

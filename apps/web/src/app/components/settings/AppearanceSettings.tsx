@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { setShowExpirationDate, useShowExpirationDate } from "../../hooks";
 import { getThemeChoice, setThemeChoice, type ThemeChoice } from "../../theme";
+import { deviceNow } from "../../wording";
 import { ChoiceGroup } from "../ChoiceGroup";
 import { Card } from "../ui";
 
@@ -14,7 +15,7 @@ export function AppearanceSettings() {
         <h2 className="font-serif text-2xl font-normal">Colours</h2>
         <ChoiceGroup<ThemeChoice>
           label="Theme"
-          help="Light is white and calm. Dark is easier on the eyes at night. This choice is kept in this browser."
+          help={`Light is white and calm. Dark is easier on the eyes at night. This choice is kept on ${deviceNow()}.`}
           value={theme}
           onChange={(v) => {
             setTheme(v);

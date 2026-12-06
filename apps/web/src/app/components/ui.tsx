@@ -109,6 +109,10 @@ export const helpStyles = "text-sm text-ink-2";
 export const errorStyles = "text-sm font-medium text-danger";
 
 /** The small uppercase label above a heading or a group ("Whole foods", "Suggested habit"). */
+/** "← Body" at the top of a page: a large tap target on phones (the user's report, 2026-12-05), quieter on wide screens. */
+export const backLinkStyles =
+  "-ml-2 mb-2 inline-flex min-h-12 items-center gap-2 rounded-lg px-2 text-lg text-ink-2 no-underline hover:bg-sunken hover:text-ink sm:min-h-11 sm:text-base";
+
 export const eyebrowStyles = "font-mono text-xs font-medium tracking-[0.14em] text-ink-2 uppercase";
 /** The same label at menu size: group headings in menus, lists and Brain's cards. */
 export const eyebrowSmallStyles = "font-mono text-[11px] font-medium tracking-[0.14em] text-ink-2 uppercase";

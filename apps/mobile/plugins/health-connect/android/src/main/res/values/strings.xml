@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hc_rationale_title">How Biomarker Tracker uses health data</string>
+    <string name="hc_rationale_text">Biomarker Tracker reads the measurements you allow (steps, sleep, heart rate, resting heart rate, heart rate variability, blood oxygen, weight, body fat, blood pressure, blood glucose, VO2 max and exercise) to show them next to your blood tests and to compare them over time.\n\nIt only reads; it never writes to Health Connect. The readings are kept in the app on this phone, and are copied to your own computer only if you pair it with the desktop app on your home network. Nothing is sent to the app\'s makers or anyone else: the app has no account, no analytics and no tracking.\n\nIf you ask Brain, the app\'s optional assistant, a question, the readings it needs go to the AI model you chose, as described in the app.\n\nYou can change or remove these permissions at any time in Health Connect. Not medical advice. Not a medical device.</string>
+</resources>

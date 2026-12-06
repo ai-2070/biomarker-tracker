@@ -17,7 +17,7 @@ import { KnowledgeName } from "../components/KnowledgeName";
 import { LifestyleFigure } from "../components/LifestyleVisuals";
 import { ResearchPanel } from "../components/ResearchPanel";
 import { SafetyNotices } from "../components/SafetyNotices";
-import { Button, Card, cx, eyebrowStyles, FlagBadge, inputStyles, LinkButton, linkCardStyles, PageTitle } from "../components/ui";
+import { Button, backLinkStyles, Card, cx, eyebrowStyles, FlagBadge, inputStyles, LinkButton, linkCardStyles, PageTitle } from "../components/ui";
 import { YourData } from "../components/YourData";
 import { displayUnitFor, formatDate, showMeasurement, valueUnit } from "../format";
 import { useAllMeasurements, useDisplayUnits, useProfile, useProtocols } from "../hooks";
@@ -140,8 +140,11 @@ export function LifestyleItemPage({ id }: { id: string }) {
 
   return (
     <>
-      <a href={href({ name: "lifestyle" })} className="mb-3 inline-flex min-h-11 items-center gap-1 text-ink-2 no-underline hover:text-ink">
-        <span aria-hidden="true">←</span> Lifestyle
+      <a href={href({ name: "lifestyle" })} className={backLinkStyles}>
+        <span aria-hidden="true" className="text-xl leading-none">
+          ←
+        </span>{" "}
+        Lifestyle
       </a>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>

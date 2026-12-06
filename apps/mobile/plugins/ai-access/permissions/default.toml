@@ -1,0 +1,5 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "Lets the app's page store AI keys (never read back), send requests to the AI providers and research sources the app allows, sign in to OpenRouter, run Brain's eve fallback and the research servers on this phone."
+permissions = ["allow-keys", "allow-set-key", "allow-request", "allow-cancel", "allow-sign-in-openrouter", "allow-cancel-sign-in", "allow-start-eve", "allow-stop-eve", "allow-bridge-listen", "allow-bridge-reply", "allow-mcp-start", "allow-mcp-send", "allow-mcp-stop", "allow-mcp-remove", "allow-mcp-set-secret", "allow-mcp-secret-names"]

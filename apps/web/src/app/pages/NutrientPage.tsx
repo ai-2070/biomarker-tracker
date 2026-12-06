@@ -18,7 +18,7 @@ import { PaperLink } from "../components/PaperLink";
 import { ResearchPanel } from "../components/ResearchPanel";
 import { SafetyNotices } from "../components/SafetyNotices";
 import { SupplementGuide } from "../components/SupplementGuide";
-import { Card, cx, eyebrowStyles, FlagBadge, LinkButton, Notice } from "../components/ui";
+import { backLinkStyles, Card, cx, eyebrowStyles, FlagBadge, LinkButton, Notice } from "../components/ui";
 import { displayUnitFor, formatDate, lowerFirst, showMeasurement } from "../format";
 import { useAllMeasurements, useDisplayUnits, useProfile, useProtocols } from "../hooks";
 import { BIOMARKER_MAP, EVIDENCE, FOODS, fullName, NUTRIENT_MAP } from "../knowledge";
@@ -57,8 +57,11 @@ export function NutrientPage({ id }: { id: string }) {
 
   return (
     <>
-      <a href={href({ name: "supplements" })} className="mb-3 inline-flex min-h-11 items-center gap-1 text-ink-2 no-underline hover:text-ink">
-        <span aria-hidden="true">←</span> Supplementation
+      <a href={href({ name: "supplements" })} className={backLinkStyles}>
+        <span aria-hidden="true" className="text-xl leading-none">
+          ←
+        </span>{" "}
+        Supplementation
       </a>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>

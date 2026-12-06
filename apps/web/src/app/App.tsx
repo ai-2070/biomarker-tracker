@@ -8,6 +8,7 @@ import { AddResult } from "./pages/AddResult";
 import { BodyPage } from "./pages/BodyPage";
 import { BloodDashboardPage } from "./pages/DashboardPage";
 import { DeviceImportPage } from "./pages/DeviceImportPage";
+import { DevicesPage } from "./pages/DevicesPage";
 import { ExperimentPage } from "./pages/ExperimentsPage";
 import { HabitsPage } from "./pages/HabitsPage";
 import { HomePage } from "./pages/HomePage";
@@ -17,9 +18,10 @@ import { NotFound } from "./pages/NotFound";
 import { Overview } from "./pages/Overview";
 import { PhenoAgePage } from "./pages/PhenoAgePage";
 import { ProfilesPage } from "./pages/ProfilesPage";
+import { ReportPage } from "./pages/ReportPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { SetupPage } from "./pages/SetupPage";
-import { SoonPage } from "./pages/SoonPage";
+import { inAndroidApp } from "./platform";
 import {
   claimWorkingCopy,
   createProfile,
@@ -68,7 +70,8 @@ async function boot(): Promise<Boot> {
     () => null,
   );
   const existing = await db.measurements.count();
-  if (!server) {
+  // The Android app keeps profiles in the phone's own store, like the server's folders (phoneProfiles.ts).
+  if (!server && !inAndroidApp()) {
     if (!(await isOnboarded())) return { state: "setup", mode: "browser", existing };
     await ensureExampleSleepData();
     return { state: "ready", mode: "browser", profiles: [], activeId: null };
@@ -83,7 +86,7 @@ async function boot(): Promise<Boot> {
   // Preserve all unowned person data before replacing this origin's working copy.
   if (!loaded && (await hasBrowserData())) {
     const person = await getProfile();
-    await createProfile({ ...person, name: person.name || "Saved from this browser" }, { fromBrowser: true });
+    await createProfile({ ...person, name: person.name || (inAndroidApp() ? "Saved on this phone" : "Saved from this browser") }, { fromBrowser: true });
     return boot();
   }
   if (!active) return { state: "choose", profiles, root };
@@ -163,8 +166,10 @@ function Page({ route, root, mode }: { route: Route; root?: string; mode: "folde
       return <BodyPage />;
     case "device-import":
       return <DeviceImportPage />;
-    case "soon":
-      return <SoonPage key={route.section} section={route.section} />;
+    case "devices":
+      return <DevicesPage />;
+    case "report":
+      return <ReportPage />;
     case "overview":
       return <Overview show={route.show} />;
     case "add":
@@ -242,7 +247,6 @@ function OpenBrain({ ask }: { ask?: string }) {
 }
 
 function pageKey(route: Route): string {
-  if (route.name === "soon") return `soon/${route.section}`;
   return route.name === "marker" ||
     route.name === "experiment" ||
     route.name === "nutrient" ||

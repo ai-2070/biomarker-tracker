@@ -14,8 +14,10 @@ import { Button, Card, FlagBadge, inputStyles, LinkButton, labelStyles, Notice, 
 import { formatDate, showMeasurement } from "../format";
 import { useProfile } from "../hooks";
 import { BIOMARKER_MAP, BLOOD_MARKERS, fullName } from "../knowledge";
-import { uploadFile, useProfiles } from "../profiles";
+import { inAndroidApp } from "../platform";
+import { keepsFiles, uploadFile, useProfiles } from "../profiles";
 import { href } from "../router";
+import { PHONE_NEEDS_DESKTOP } from "../wording";
 import { BulkImport } from "./BulkImport";
 
 type Step =
@@ -30,7 +32,7 @@ export function ImportPage() {
 
   /** After saving, the PDF itself goes into the profile folder, next to the results read from it. */
   async function saved(saved: Measurement[], skipped: number, file: File | undefined, date: string | undefined) {
-    if (!file || mode !== "folders" || !active) return setStep({ name: "done", saved, skipped });
+    if (!file || mode !== "folders" || !keepsFiles() || !active) return setStep({ name: "done", saved, skipped });
     try {
       const f = await uploadFile(
         active.id,
@@ -295,6 +297,14 @@ export function SendPicture({ picture, onSend, onCancel }: { picture: PictureFil
         Checking which AI model is set up…
       </p>
     );
+  if (settings === null && inAndroidApp()) {
+    return (
+      <Notice tone="warn" title="Photos and scans need Brain">
+        Brain reads photos and scanned PDFs. {PHONE_NEEDS_DESKTOP} Until then, type the values in.
+        <span className="mt-3 flex flex-wrap gap-2">{typeIn}</span>
+      </Notice>
+    );
+  }
   if (settings === null) {
     return (
       <Notice tone="warn" title="Photos and scans need Brain">

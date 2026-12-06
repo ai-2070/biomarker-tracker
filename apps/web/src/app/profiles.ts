@@ -1,6 +1,7 @@
 // Profiles in the page. With the local server, each profile is a folder on this computer and this
 // browser holds a working copy of the open one: every change is saved to the folder shortly after.
-// Without the server (a static copy of the app) there is one profile, kept in this browser.
+// In the Android app, the same happens with profiles kept in the phone's own storage (phoneProfiles.ts).
+// Without either (a static copy of the app) there is one profile, kept in this browser.
 
 import type { ProfileData, ProfileSummary, StoredFile } from "@bt/shared/api/types";
 import { createBackup, parseBackup } from "@bt/shared/core/backup";
@@ -16,6 +17,8 @@ import { liveQuery } from "dexie";
 import { createContext, useContext, useSyncExternalStore } from "react";
 import { db, deleteEverything, getProfile, importBackup, LOADED_PROFILE_KEY, setOnboarded } from "../db/db";
 import { localServer } from "./api";
+import { phoneProfiles } from "./phoneProfiles";
+import { inAndroidApp } from "./platform";
 
 export type { ProfileSummary, StoredFile };
 
@@ -33,7 +36,24 @@ export interface ProfilesState {
 export const ProfilesContext = createContext<ProfilesState>({ mode: "browser", profiles: [], active: null, refresh: async () => {} });
 export const useProfiles = () => useContext(ProfilesContext);
 
-export const listProfiles = () => localServer.profiles.list.query();
+/** Kept files, zip backups and "Show folder" need the local server's folders; the phone keeps profiles without them. */
+export const keepsFiles = (): boolean => !inAndroidApp();
+
+/** Where profiles are kept: the local server's folders, or the phone's own store in the Android app. */
+export const profileApi = {
+  list: (): Promise<{ profiles: ProfileSummary[]; active: string | null; root?: string }> =>
+    inAndroidApp() ? phoneProfiles.list() : localServer.profiles.list.query(),
+  create: (data: Partial<ProfileData> & { person: Profile }) => (inAndroidApp() ? phoneProfiles.create(data) : localServer.profiles.create.mutate(data)),
+  setActive: async (id: string) => void (inAndroidApp() ? await phoneProfiles.setActive(id) : await localServer.profiles.setActive.mutate({ id })),
+  data: (id: string): Promise<ProfileData> => (inAndroidApp() ? phoneProfiles.data(id) : localServer.profiles.data.query({ id })),
+  save: async (id: string, data: ProfileData) =>
+    void (inAndroidApp() ? await phoneProfiles.save(id, data) : await localServer.profiles.save.mutate({ id, data })),
+  saveParts: async (id: string, parts: Record<string, unknown>) =>
+    void (inAndroidApp() ? await phoneProfiles.saveParts(id, parts) : await localServer.profiles.saveParts.mutate({ id, parts })),
+  remove: (id: string): Promise<{ active: string | null }> => (inAndroidApp() ? phoneProfiles.remove(id) : localServer.profiles.remove.mutate({ id })),
+};
+
+export const listProfiles = () => profileApi.list();
 
 export async function loadedProfileId(): Promise<string | null> {
   const v = (await db.settings.get(LOADED_PROFILE_KEY))?.value;
@@ -43,8 +63,7 @@ export async function loadedProfileId(): Promise<string | null> {
 /** Everything in this browser, as saved to a profile folder. */
 export async function browserData(expectedId?: string): Promise<ProfileData> {
   return db.transaction("r", [db.measurements, db.protocols, db.experiments, db.plans, db.meals, db.checkins, db.ecgs, db.settings], async () => {
-    if (expectedId !== undefined && (await loadedProfileId()) !== expectedId)
-      throw new Error("Another profile owns this browser's working copy. Reload before editing.");
+    if (expectedId !== undefined && (await loadedProfileId()) !== expectedId) throw new Error("Another profile owns this working copy. Reload before editing.");
     const [measurements, protocols, experiments, plans, meals, checkins, ecgs, person, settings] = await Promise.all([
       db.measurements.toArray(),
       db.protocols.toArray(),
@@ -105,7 +124,7 @@ export async function hasBrowserData(): Promise<boolean> {
 
 /** Replaces this browser's copy with a profile from its folder. */
 export async function loadIntoBrowser(id: string): Promise<void> {
-  const d = await localServer.profiles.data.query({ id });
+  const d = await profileApi.data(id);
   const checked = parseBackup(
     createBackup({ profile: d.person, measurements: d.measurements, protocols: d.protocols, experiments: d.experiments }, new Date()),
   );
@@ -217,12 +236,11 @@ async function push(): Promise<void> {
       const now = profileParts(data);
       if (!s.saved) {
         // The first save after loading, or after a failure: the whole working copy (reconciliation).
-        await localServer.profiles.save.mutate({ id: s.id, data });
+        await profileApi.save(s.id, data);
       } else {
         // Otherwise only what changed: years of daily device readings aren't re-sent for one new result.
         const changed = changedParts(now, s.saved);
-        if (changed.length)
-          await localServer.profiles.saveParts.mutate({ id: s.id, parts: Object.fromEntries(changed.map((part) => [part, data[part as keyof ProfileData]])) });
+        if (changed.length) await profileApi.saveParts(s.id, Object.fromEntries(changed.map((part) => [part, data[part as keyof ProfileData]])));
       }
       s.saved = now;
     }
@@ -293,7 +311,7 @@ export async function flushSaving(): Promise<void> {
 /** Opens another profile: saves this one, loads the other, and starts the page fresh. */
 export async function switchProfile(id: string, to = "#/"): Promise<void> {
   await flushSaving();
-  await localServer.profiles.setActive.mutate({ id });
+  await profileApi.setActive(id);
   await loadIntoBrowser(id);
   startSaving(id);
   location.hash = to;
@@ -304,7 +322,7 @@ export async function switchProfile(id: string, to = "#/"): Promise<void> {
 export async function deleteProfileFolder(id: string): Promise<{ active: string | null }> {
   const open = (await loadedProfileId()) === id;
   if (open) await flushSaving();
-  const result = await localServer.profiles.remove.mutate({ id });
+  const result = await profileApi.remove(id);
   if (open) {
     stopSaving();
     await deleteEverything();
@@ -316,7 +334,7 @@ export async function deleteProfileFolder(id: string): Promise<{ active: string 
 export async function createProfile(person: Profile, opts: { fromBrowser?: boolean } = {}): Promise<ProfileSummary> {
   await flushSaving();
   const data = opts.fromBrowser ? { ...(await browserData()), person } : { person };
-  const { profile } = await localServer.profiles.create.mutate(data);
+  const { profile } = await profileApi.create(data);
   if (opts.fromBrowser) {
     await flushSaving();
     const previous = syncing?.id;
@@ -357,7 +375,7 @@ export async function createExampleProfile(mode: "folders" | "browser", to = "#/
   const d = demoProfile(todayIso());
   if (mode === "folders") {
     await flushSaving();
-    const { profile } = await localServer.profiles.create.mutate(d);
+    const { profile } = await profileApi.create(d);
     await openLoaded(profile.id, to);
     return;
   }

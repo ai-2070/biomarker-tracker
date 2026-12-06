@@ -1,0 +1,16 @@
+[package]
+name = "tauri-plugin-ai-access"
+version = "0.1.0"
+description = "AI model keys and requests for Biomarker Tracker's Brain on Android: keys in the Android keystore, requests only to the providers' own addresses"
+edition = "2021"
+license = "MIT"
+rust-version = "1.85"
+links = "tauri-plugin-ai-access"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"] }

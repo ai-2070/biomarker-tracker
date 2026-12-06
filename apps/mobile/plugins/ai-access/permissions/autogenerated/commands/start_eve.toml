@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-start-eve"
+description = "Enables the start_eve command without any pre-configured scope."
+commands.allow = ["start_eve"]
+
+[[permission]]
+identifier = "deny-start-eve"
+description = "Denies the start_eve command without any pre-configured scope."
+commands.deny = ["start_eve"]

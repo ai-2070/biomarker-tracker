@@ -14,15 +14,28 @@ import type { Plugin } from "vite";
  */
 const PREFIX = "virtual:knowledge/";
 const RESOLVED = `\0${PREFIX}`;
+/** `import skills from "virtual:skills"`: every bundled skill as `{ "<id>": "<SKILL.md>" }` (Brain in the Android app). */
+const SKILLS = "virtual:skills";
 
 export function knowledgeFolders(root: string): Plugin {
   const dirOf = (folder: string) => path.join(root, "knowledge", folder);
   return {
     name: "knowledge-folders",
     resolveId(id) {
-      return id.startsWith(PREFIX) ? `\0${id}` : undefined;
+      return id.startsWith(PREFIX) || id === SKILLS ? `\0${id}` : undefined;
     },
     load(id) {
+      if (id === `\0${SKILLS}`) {
+        const dir = path.join(root, "skills");
+        const skills: Record<string, string> = {};
+        for (const name of fs.readdirSync(dir).sort()) {
+          const file = path.join(dir, name, "SKILL.md");
+          if (!fs.existsSync(file)) continue;
+          this.addWatchFile(file);
+          skills[name] = fs.readFileSync(file, "utf8");
+        }
+        return `export default ${JSON.stringify(skills)};`;
+      }
       if (!id.startsWith(RESOLVED)) return undefined;
       const folder = id.slice(RESOLVED.length);
       if (!/^[a-z0-9-]+$/.test(folder)) throw new Error(`Unknown knowledge folder: ${folder}`);

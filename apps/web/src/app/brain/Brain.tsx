@@ -7,7 +7,9 @@ import { BrainIcon, CloseIcon, FileIcon, HistoryIcon, NewChatIcon } from "../com
 import { Button, cx } from "../components/ui";
 import { useAllMeasurements, useProfile } from "../hooks";
 import { BIOMARKER_MAP } from "../knowledge";
+import { inAndroidApp } from "../platform";
 import { loadedProfileId } from "../profiles";
+import { deviceNow, PHONE_NEEDS_DESKTOP } from "../wording";
 import { Composer } from "./Composer";
 import { loadHistory } from "./chatHistory";
 import { HistoryList } from "./HistoryList";
@@ -85,7 +87,7 @@ function Kbd({ children, className }: { children: ReactNode; className?: string 
   return <kbd className={cx("rounded border border-line bg-sunken px-1.5 font-mono text-[11px] leading-5 text-ink-2", className)}>{children}</kbd>;
 }
 
-/** The pill at the bottom of large screens. Small screens open Brain from the bottom tabs. */
+/** The "Ask Brain" pill: at the bottom of large screens, floating just above the bottom tabs on smaller ones. */
 function Launcher({ onOpen }: { onOpen: () => void }) {
   return (
     <button
@@ -98,11 +100,13 @@ function Launcher({ onOpen }: { onOpen: () => void }) {
         if (e.dataTransfer.types.includes("Files")) openBrain();
       }}
       title={`Ask Brain (Space, or ${isMac ? "⌘K" : "Ctrl+K"})`}
-      className="fixed bottom-5 left-1/2 z-40 hidden -translate-x-1/2 animate-brain-pop items-center gap-2.5 rounded-full border border-line bg-surface/95 py-2.5 pr-3 pl-3.5 text-[15px] text-ink shadow-lg shadow-black/10 backdrop-blur transition-[translate,box-shadow] duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:shadow-xl lg:flex"
+      className="fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] left-1/2 z-40 flex min-h-11 -translate-x-1/2 animate-brain-pop items-center gap-2.5 rounded-full border border-line bg-surface/95 py-2.5 pr-3.5 pl-3.5 text-[15px] text-ink shadow-lg shadow-black/10 backdrop-blur transition-[translate,box-shadow] duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:shadow-xl lg:bottom-5 lg:pr-3"
     >
       <BrainIcon className="text-accent" />
       <span>Ask Brain…</span>
-      <Kbd>Space</Kbd>
+      <span className="max-lg:hidden">
+        <Kbd>Space</Kbd>
+      </span>
     </button>
   );
 }
@@ -300,7 +304,7 @@ function Panel({ panelRef, closing, onClosed }: { panelRef: React.RefObject<HTML
           <p className="max-w-xs">
             <span className="block font-medium text-ink">Drop a lab report or a document</span>
             <span className="text-sm text-ink-2">
-              PDFs with text are read on this computer; photos and scans go to Brain as pictures. You check results before they're saved.
+              PDFs with text are read on {deviceNow()}; photos and scans go to Brain as pictures. You check results before they're saved.
             </span>
           </p>
         </div>
@@ -310,6 +314,13 @@ function Panel({ panelRef, closing, onClosed }: { panelRef: React.RefObject<HTML
 }
 
 function NoServer() {
+  if (inAndroidApp())
+    return (
+      <div className="rounded-xl border border-warn/30 bg-warn-soft p-4">
+        <p className="font-medium">Brain needs the desktop app</p>
+        <p className="mt-1 text-sm text-ink-2">{PHONE_NEEDS_DESKTOP} Everything else works on the phone on its own.</p>
+      </div>
+    );
   return (
     <div className="rounded-xl border border-warn/30 bg-warn-soft p-4">
       <p className="font-medium">Brain needs the app's local server</p>

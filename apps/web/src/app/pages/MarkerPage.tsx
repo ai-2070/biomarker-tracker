@@ -24,7 +24,7 @@ import { SleepTimingSection } from "../components/SleepTimingPanel";
 import { TrendChart } from "../components/TrendChart";
 import type { SharedTimeView } from "../components/timeControls";
 import { UnitSelect } from "../components/UnitSelect";
-import { Card, FlagBadge, LinkButton, Notice } from "../components/ui";
+import { backLinkStyles, Card, FlagBadge, LinkButton, Notice } from "../components/ui";
 import { displayUnitFor, formatDate, showChange, showMeasurement, showRange, showValue, valueUnit } from "../format";
 import { setDisplayUnit, useDisplayUnits, useMarkerResults, useMeasurementsFor, useMediaQuery, useProfile, useProtocols } from "../hooks";
 import { BIOMARKER_MAP, FITNESS_MAP, fullName, LIFESTYLE, nameInSentence, WHOLE_FOODS } from "../knowledge";
@@ -65,11 +65,11 @@ function SingleMarkerPage({ id, section }: { id: string; section?: string }) {
     <>
       {trend && latestFlag && isCritical(latestFlag) && <CriticalBanner items={[{ def, measurement: trend.latest, low: latestFlag === "critical-low" }]} />}
 
-      <a
-        href={href(def.category === "Body" ? { name: "body" } : { name: "overview" })}
-        className="mb-3 inline-flex min-h-11 items-center gap-1 text-ink-2 no-underline hover:text-ink"
-      >
-        <span aria-hidden="true">←</span> {def.category === "Body" ? "Body" : "All results"}
+      <a href={href(def.category === "Body" ? { name: "body" } : { name: "overview" })} className={backLinkStyles}>
+        <span aria-hidden="true" className="text-xl leading-none">
+          ←
+        </span>{" "}
+        {def.category === "Body" ? "Body" : "All results"}
       </a>
 
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
@@ -282,8 +282,11 @@ function BloodPressurePage() {
   return (
     <>
       <CriticalBanner items={critical} />
-      <a href={href({ name: "body" })} className="mb-3 inline-flex min-h-11 items-center gap-1 text-ink-2 no-underline hover:text-ink">
-        <span aria-hidden="true">←</span> Body
+      <a href={href({ name: "body" })} className={backLinkStyles}>
+        <span aria-hidden="true" className="text-xl leading-none">
+          ←
+        </span>{" "}
+        Body
       </a>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div className="flex max-w-3xl flex-col gap-2">

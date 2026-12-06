@@ -1,3 +1,4 @@
+import { inAndroidApp } from "../../platform";
 import { buttonStyles, Card, cx } from "../ui";
 
 export const REPO_URL = "https://github.com/ai-2070/biomarker-tracker";
@@ -57,11 +58,18 @@ export function AboutSettings() {
           <dd className="text-ink-2">App code: MIT. Third-party data, publications and research-server software retain their own terms.</dd>
           <dt className="font-medium">Your data</dt>
           <dd className="text-ink-2">
-            Kept in profile folders on this computer. No account, no tracking, no analytics. See{" "}
+            {inAndroidApp() ? "Kept on this phone, in the app's own storage." : "Kept in profile folders on this computer."} No account, no tracking, no
+            analytics. See{" "}
             <a href={`${REPO_URL}/blob/main/PRIVACY.md`} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2">
               Privacy &amp; research sources
             </a>{" "}
             for what is sent out.
+          </dd>
+          <dt className="font-medium">Programs included</dt>
+          <dd className="text-ink-2">
+            {inAndroidApp()
+              ? "Brain's fallback runs eve 1.6.0 (Apache License 2.0) with Bun 1.4.4 (MIT; includes JavaScriptCore, LGPL-2.1), musl 1.2.5 (MIT), and libstdc++ and libgcc from GCC 14.2.0 (GPL-3.0 with the GCC Runtime Library Exception), on this phone."
+              : "The desktop app runs its local server with Bun (MIT; includes JavaScriptCore, LGPL-2.1), and Brain's eve engine and fallback with eve 1.6.0 (Apache License 2.0)."}
           </dd>
           <dt className="font-medium">Medical notice</dt>
           <dd className="text-ink-2">Not medical advice. Not yet reviewed by a clinician.</dd>

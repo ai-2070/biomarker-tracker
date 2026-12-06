@@ -8,7 +8,7 @@ import { More } from "../components/disclosure";
 import { GroupChart, type GroupRow } from "../components/GroupChart";
 import { SourceLink } from "../components/SourceLink";
 import { SimpleSelect } from "../components/UnitSelect";
-import { Card, cx, FlagBadge, linkCardStyles, PageTitle } from "../components/ui";
+import { backLinkStyles, Card, cx, FlagBadge, linkCardStyles, PageTitle } from "../components/ui";
 import { displayUnitFor, formatDate, formatYears, showMeasurement, showRange, showValue, valueUnit } from "../format";
 import { useDisplayUnits, useProfile, useResults } from "../hooks";
 import { BIOMARKER_MAP, fullName, MARKER_GROUP_MAP, MARKER_GROUPS, NUTRIENTS, shortName } from "../knowledge";
@@ -121,8 +121,11 @@ function Group({ g }: { g: MarkerGroupDef }) {
 
   return (
     <>
-      <a href={href({ name: "groups" })} className="mb-3 inline-flex min-h-11 items-center gap-1 text-ink-2 no-underline hover:text-ink">
-        <span aria-hidden="true">←</span> Read together
+      <a href={href({ name: "groups" })} className={backLinkStyles}>
+        <span aria-hidden="true" className="text-xl leading-none">
+          ←
+        </span>{" "}
+        Read together
       </a>
       <PageTitle sub={g.summary}>{g.name}</PageTitle>
       <div className="flex flex-col gap-5">

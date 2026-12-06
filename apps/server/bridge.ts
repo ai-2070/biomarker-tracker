@@ -4,23 +4,18 @@
 // and the studies tools returned are the only ones the answer may cite.
 import crypto from "node:crypto";
 import type http from "node:http";
+import { callTool, type ToolRun, toolInfo } from "@bt/shared/brain/toolRuns";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { CallToolRequestSchema, ListToolsRequestSchema, type Tool } from "@modelcontextprotocol/sdk/types.js";
-import { asSchema, type ToolSet } from "ai";
-import { type OnEvent, toolFinished, toolStarted } from "./brain/events";
-import { studyIdsFromTool, type ToolStep, toolStep, validateToolResult } from "./steps";
+import type { ToolSet } from "ai";
+import type { OnEvent } from "./brain/events";
 import { getSecrets, updateSecrets } from "./store";
 
 export const BRIDGE_NAME = "biomarker-tracker";
 
-export interface BridgeRun {
+export interface BridgeRun extends ToolRun {
   token: string;
-  tools: ToolSet;
-  steps: ToolStep[];
-  ids: Set<string>;
-  /** Tool calls as they happen (the streamed answer). */
-  onEvent?: OnEvent;
 }
 
 const runs = new Map<string, BridgeRun>();
@@ -72,36 +67,12 @@ function tokenOf(req: http.IncomingMessage, url: URL): string {
   return m ? m[1]! : (url.searchParams.get("token") ?? "");
 }
 
+/** The tools as MCP lists them (packages/shared/src/brain/toolRuns.ts). */
 export async function listTools(tools: ToolSet): Promise<Tool[]> {
-  const out: Tool[] = [];
-  for (const [name, t] of Object.entries(tools)) {
-    const schema = (await asSchema(t.inputSchema).jsonSchema) as Tool["inputSchema"];
-    out.push({ name, description: typeof t.description === "string" ? t.description : "", inputSchema: { ...schema, type: "object" } });
-  }
-  return out;
+  return (await toolInfo(tools)) as Tool[];
 }
 
-/** Runs one tool for a run and records it. */
-export async function callTool(run: BridgeRun, name: string, input: Record<string, unknown>): Promise<{ text: string; isError: boolean }> {
-  const t = run.tools[name];
-  if (!t?.execute) return { text: `No tool called ${name}.`, isError: true };
-  const step = toolStep(name, input);
-  run.steps.push(step);
-  const callId = crypto.randomUUID();
-  run.onEvent?.(toolStarted(callId, name, input));
-  try {
-    const output: unknown = await t.execute(input, { toolCallId: callId, messages: [] } as unknown as Parameters<NonNullable<typeof t.execute>>[1]);
-    validateToolResult(step, output);
-    if (step.server === undefined && ["propose_habit", "propose_protocol", "propose_meal"].includes(name)) step.output = output;
-    for (const id of studyIdsFromTool(name, output)) run.ids.add(id);
-    run.onEvent?.(toolFinished(callId, name, input, output));
-    return { text: typeof output === "string" ? output : JSON.stringify(output), isError: !step.success };
-  } catch (e) {
-    step.success = false;
-    run.onEvent?.(toolFinished(callId, name, input, undefined, true));
-    return { text: e instanceof Error ? e.message : String(e), isError: true };
-  }
-}
+export { callTool } from "@bt/shared/brain/toolRuns";
 
 /** Handles a request to /mcp. The caller has already checked the Host header. */
 export async function handleMcp(req: http.IncomingMessage, res: http.ServerResponse, url: URL, body: unknown): Promise<void> {

@@ -17,10 +17,11 @@ import { PlusIcon } from "../components/icons";
 import { TIME_LABEL, WhenFields, type WhenValue, whenExtras, whenFields, whenOf } from "../components/PlanWhen";
 import { SafetyNotices } from "../components/SafetyNotices";
 import { SimpleSelect } from "../components/UnitSelect";
-import { Button, Card, cx, errorStyles, eyebrowStyles, helpStyles, inputStyles, labelStyles, Notice } from "../components/ui";
+import { Button, backLinkStyles, Card, cx, errorStyles, eyebrowStyles, helpStyles, inputStyles, labelStyles, Notice } from "../components/ui";
 import { CATEGORY_LABEL, displayUnitFor, formatDate, showMeasurement, valueUnit } from "../format";
 import { useDisplayUnits, useMeals, usePlans, useProfile, useProtocols, useResults } from "../hooks";
 import { BIOMARKER_MAP, NUTRIENTS, shortName, WHOLE_FOODS } from "../knowledge";
+import { saveFile } from "../platform";
 import { href } from "../router";
 import { NotFound } from "./NotFound";
 
@@ -56,8 +57,11 @@ export function PlanPage({ id }: { id: string }) {
 
   return (
     <>
-      <a href={href({ name: "plans" })} className="mb-3 inline-flex min-h-11 items-center gap-1 text-ink-2 no-underline hover:text-ink">
-        <span aria-hidden="true">←</span> Protocols
+      <a href={href({ name: "plans" })} className={backLinkStyles}>
+        <span aria-hidden="true" className="text-xl leading-none">
+          ←
+        </span>{" "}
+        Protocols
       </a>
 
       {editing === "details" ? (
@@ -511,16 +515,15 @@ function StartStop({ plan }: { plan: Plan }) {
 function Share({ plan }: { plan: Plan }) {
   function download() {
     const blob = new Blob([planToFile(plan)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `${
-      plan.name
-        .replace(/[^\p{L}\p{N}]+/gu, "-")
-        .replace(/^-|-$/g, "")
-        .toLowerCase() || "protocol"
-    }.protocol.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    void saveFile(
+      blob,
+      `${
+        plan.name
+          .replace(/[^\p{L}\p{N}]+/gu, "-")
+          .replace(/^-|-$/g, "")
+          .toLowerCase() || "protocol"
+      }.protocol.json`,
+    );
   }
   async function duplicate() {
     const { active: _a, ...rest } = plan;

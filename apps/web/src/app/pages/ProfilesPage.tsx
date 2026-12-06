@@ -7,7 +7,8 @@ import { ExampleProfileButton } from "../components/ExampleProfileButton";
 import { LoadProfile } from "../components/LoadProfile";
 import { Button, buttonStyles, Card, cx, LinkButton, Notice, PageTitle } from "../components/ui";
 import { formatDate } from "../format";
-import { deleteProfileFolder, type ProfileSummary, switchProfile, useProfiles } from "../profiles";
+import { inAndroidApp } from "../platform";
+import { deleteProfileFolder, keepsFiles, type ProfileSummary, switchProfile, useProfiles } from "../profiles";
 import { href } from "../router";
 
 export function Avatar({ name, size = "md" }: { name?: string; size?: "sm" | "md" }) {
@@ -78,7 +79,15 @@ export function ProfilesPage({ choosing, onNew }: { choosing?: { profiles: Profi
 
   return (
     <>
-      <PageTitle sub={choosing ? "Choose a profile to open." : "Each profile is a folder on this computer with one person's details, results and files."}>
+      <PageTitle
+        sub={
+          choosing
+            ? "Choose a profile to open."
+            : inAndroidApp()
+              ? "Each profile keeps one person's details and results on this phone."
+              : "Each profile is a folder on this computer with one person's details, results and files."
+        }
+      >
         {choosing ? "Who is using the app?" : "Profiles"}
       </PageTitle>
       {error && (
@@ -107,7 +116,7 @@ export function ProfilesPage({ choosing, onNew }: { choosing?: { profiles: Profi
                     </p>
                     {summary && <p className="text-ink-2">{summary}</p>}
                     <p className="text-sm text-ink-2">{countLine(p)}</p>
-                    {!choosing && <p className="mt-1 font-mono text-xs break-all text-ink-2">{p.folder}</p>}
+                    {!choosing && p.folder && <p className="mt-1 font-mono text-xs break-all text-ink-2">{p.folder}</p>}
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -116,14 +125,29 @@ export function ProfilesPage({ choosing, onNew }: { choosing?: { profiles: Profi
                       Open
                     </Button>
                   )}
+                  {/* The report reads the open profile, so another profile is opened first. */}
+                  {!choosing &&
+                    (active ? (
+                      <LinkButton variant="secondary" href={href({ name: "report" })}>
+                        Doctor report
+                      </LinkButton>
+                    ) : (
+                      <Button variant="secondary" disabled={busy} onClick={() => void act(() => switchProfile(p.id, href({ name: "report" })))}>
+                        Doctor report
+                      </Button>
+                    ))}
                   {!choosing && (
                     <>
-                      <a href={`/api/profiles/${p.id}/backup`} className={buttonStyles.secondary} download>
-                        Back up (.zip)
-                      </a>
-                      <Button variant="secondary" disabled={busy} onClick={() => void act(() => localServer.profiles.reveal.mutate({ id: p.id }))}>
-                        Show folder
-                      </Button>
+                      {keepsFiles() && (
+                        <>
+                          <a href={`/api/profiles/${p.id}/backup`} className={buttonStyles.secondary} download>
+                            Back up (.zip)
+                          </a>
+                          <Button variant="secondary" disabled={busy} onClick={() => void act(() => localServer.profiles.reveal.mutate({ id: p.id }))}>
+                            Show folder
+                          </Button>
+                        </>
+                      )}
                       <ConfirmDialog
                         trigger="Delete"
                         triggerVariant="quiet"

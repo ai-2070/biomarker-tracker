@@ -7,8 +7,10 @@ import { McpSettings } from "../components/settings/McpSettings";
 import { ModelsSettings } from "../components/settings/ModelsSettings";
 import { SkillsSettings } from "../components/settings/SkillsSettings";
 import { Notice, PageTitle } from "../components/ui";
-import { useProfiles } from "../profiles";
+import { inAndroidApp } from "../platform";
+import { keepsFiles, useProfiles } from "../profiles";
 import { href, type SettingsTab } from "../router";
+import { PHONE_NEEDS_DESKTOP } from "../wording";
 import { DataSettings } from "./DataPage";
 
 const TABS: { value: SettingsTab; label: ReactNode }[] = [
@@ -29,6 +31,7 @@ const TABS: { value: SettingsTab; label: ReactNode }[] = [
 
 const SUBTITLE: Record<SettingsTab, string> = {
   data: "Your results and log are stored only in this browser on this device.",
+
   models: "Choose the model the assistant uses.",
   skills: "Step-by-step instructions the assistant follows for research tasks.",
   mcp: "Extra research tools the assistant can use.",
@@ -40,6 +43,12 @@ const SUBTITLE: Record<SettingsTab, string> = {
 function NeedsServer({ children }: { children: ReactNode }) {
   const status = useServerStatus();
   if (status === undefined) return <p className="text-ink-2">Checking…</p>;
+  if (status === null && inAndroidApp())
+    return (
+      <Notice tone="warn" title="AI settings are on the desktop app">
+        {PHONE_NEEDS_DESKTOP} Tracking, charts and biological age work on the phone on its own.
+      </Notice>
+    );
   if (status === null)
     return (
       <Notice tone="warn" title="The assistant's server isn't running">
@@ -53,7 +62,11 @@ function NeedsServer({ children }: { children: ReactNode }) {
 export function SettingsPage({ tab = "data" }: { tab?: SettingsTab }) {
   const { mode } = useProfiles();
   const sub =
-    tab === "data" && mode === "folders" ? "This profile's details, files and backups. Everything is kept in its folder on this computer." : SUBTITLE[tab];
+    tab === "data" && mode === "folders" && keepsFiles()
+      ? "This profile's details, files and backups. Everything is kept in its folder on this computer."
+      : tab === "data" && inAndroidApp()
+        ? "This profile's details and data, kept on this phone."
+        : SUBTITLE[tab];
   return (
     <>
       <PageTitle sub={sub}>Settings</PageTitle>

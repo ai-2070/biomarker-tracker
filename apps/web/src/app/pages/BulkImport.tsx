@@ -13,7 +13,7 @@ import { Button, Card, LinkButton, Notice } from "../components/ui";
 import { formatDate } from "../format";
 import { useAllMeasurements } from "../hooks";
 import { BIOMARKER_MAP, BLOOD_MARKERS } from "../knowledge";
-import { uploadFile, useProfiles } from "../profiles";
+import { keepsFiles, uploadFile, useProfiles } from "../profiles";
 import { href } from "../router";
 
 type FileState =
@@ -112,7 +112,7 @@ export function BulkImport({ files, onCancel }: { files: File[]; onCancel: () =>
   async function onSaved(index: number, saved: Measurement[], date: string) {
     const card = tests![index]!;
     setTests((ts) => ts!.map((t, i) => (i === index ? { ...t, state: "saved", saved } : t)));
-    if (mode !== "folders" || !active) return;
+    if (mode !== "folders" || !keepsFiles() || !active) return;
     for (const name of card.test.files) {
       if (kept.current.has(name)) continue;
       const file = files.find((f) => f.name === name);

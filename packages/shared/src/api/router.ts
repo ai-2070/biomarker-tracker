@@ -1,5 +1,5 @@
 // The page ↔ local server API (tRPC). Inputs are checked here; the server supplies the work (ApiServices).
-// The page imports only `type AppRouter`, so none of this runs in the browser.
+// The page imports only `type AppRouter`, except in the Android app, which answers these calls in the page.
 // Not here: Brain's streamed answers (/api/assistant), file uploads/downloads, backups, /mcp and /eve-bridge,
 // which stay plain HTTP in apps/server/http.ts.
 import { initTRPC, TRPCError } from "@trpc/server";
@@ -21,6 +21,8 @@ export function errorCode(error: unknown): TRPCError["code"] {
 const t = initTRPC.context<ApiContext>().create({
   // Never send server stack traces to the page.
   isDev: false,
+  // The Android app has no local server: it runs this router in the page (apps/web/src/app/phoneBrain/handler.ts).
+  allowOutsideOfServer: true,
   // Messages are shown to people: invalid input gets a plain sentence, never a list of schema issues.
   errorFormatter: ({ shape, error }) =>
     error.code === "BAD_REQUEST" && error.cause instanceof z.ZodError
@@ -52,6 +54,10 @@ export const appRouter = t.router({
     get: procedure.query(({ ctx }) => ctx.services.settings.get()),
     /** Switching eve off stops its runtime. */
     setEve: procedure.input(z.object({ on: z.boolean() })).mutation(({ ctx, input }) => ctx.services.settings.setEve(input.on)),
+    /** Brain's OpenRouter fallback (off by default). */
+    setFallback: procedure
+      .input(z.object({ on: z.boolean(), model: z.string().max(120) }))
+      .mutation(({ ctx, input }) => ctx.services.settings.setFallback(input)),
     loadedModels: procedure
       .input(z.object({ source: z.enum(["ollama", "lmstudio", "hermes", "openclaw"]) }))
       .query(({ ctx, input }) => ctx.services.settings.loadedModels(input.source)),

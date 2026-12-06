@@ -8,12 +8,13 @@ import { EcgDocumentFile, EcgDocumentForm } from "../components/EcgDocument";
 import { ecgWhen, ReportedResult } from "../components/EcgResult";
 import { EcgThumb, EcgTrace } from "../components/EcgTrace";
 import { PlusIcon } from "../components/icons";
-import { Button, Card, cx, helpStyles, inputStyles, LinkButton, labelStyles, linkCardStyles, Notice, PageTitle } from "../components/ui";
+import { Button, backLinkStyles, Card, cx, helpStyles, inputStyles, LinkButton, labelStyles, linkCardStyles, Notice, PageTitle } from "../components/ui";
 import { useEcgs } from "../hooks";
 import { useProfiles } from "../profiles";
 import { href, navigate } from "../router";
+import { deviceNow } from "../wording";
 
-const back = "mb-3 inline-flex min-h-11 items-center gap-1 text-ink-2 no-underline hover:text-ink";
+const back = backLinkStyles;
 
 function Emergency() {
   return (
@@ -34,7 +35,10 @@ function EcgList({ ecgs, add }: { ecgs: EcgEntry[]; add: boolean }) {
   return (
     <>
       <a href={href({ name: "body" })} className={back}>
-        <span aria-hidden="true">←</span> Body
+        <span aria-hidden="true" className="text-xl leading-none">
+          ←
+        </span>{" "}
+        Body
       </a>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <PageTitle sub="Recordings from an Apple Watch, and ECGs from any other device or clinic, kept together to show a doctor.">ECG</PageTitle>
@@ -63,8 +67,8 @@ function EcgList({ ecgs, add }: { ecgs: EcgEntry[]; add: boolean }) {
             <Card className="flex flex-col gap-2">
               <h2 className="font-serif text-2xl font-normal">No ECGs yet</h2>
               <p className="max-w-3xl text-ink-2">
-                On an iPhone: Health app → your picture → Export All Health Data, then choose the zip under Import from a device. Every ECG in it is read on
-                this computer. For any other watch or a clinic's ECG, add the PDF or a photo of it.
+                On an iPhone: Health app → your picture → Export All Health Data, then choose the zip under Import from a device. Every ECG in it is read on{" "}
+                {deviceNow()}. For any other watch or a clinic's ECG, add the PDF or a photo of it.
               </p>
             </Card>
           )
@@ -116,7 +120,10 @@ function EcgDetail({ id, ecgs }: { id: string; ecgs: EcgEntry[] }) {
     return (
       <>
         <a href={href({ name: "ecg" })} className={back}>
-          <span aria-hidden="true">←</span> ECG
+          <span aria-hidden="true" className="text-xl leading-none">
+            ←
+          </span>{" "}
+          ECG
         </a>
         <PageTitle sub="It may have been deleted.">This ECG isn't here</PageTitle>
       </>
@@ -148,7 +155,10 @@ function EcgDetail({ id, ecgs }: { id: string; ecgs: EcgEntry[] }) {
   return (
     <>
       <a href={href({ name: "ecg" })} className={back}>
-        <span aria-hidden="true">←</span> ECG
+        <span aria-hidden="true" className="text-xl leading-none">
+          ←
+        </span>{" "}
+        ECG
       </a>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <PageTitle sub={<ReportedResult ecg={ecg} />}>{`ECG, ${ecgWhen(ecg)}`}</PageTitle>

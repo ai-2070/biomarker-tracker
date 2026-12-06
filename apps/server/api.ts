@@ -1,6 +1,7 @@
 // What the page's tRPC calls do (the router and its input checks are in @bt/shared/api/router).
 
 import type { ApiServices } from "@bt/shared/api/types";
+import { fallbackCheck } from "@bt/shared/brain/fallback";
 import { isLocalUrl, modelEfforts, PROVIDERS, type ProviderId, providerInfo } from "@bt/shared/core/aiProviders";
 import { MCP_PRESETS } from "@bt/shared/core/mcpPresets";
 import { generateText } from "ai";
@@ -28,9 +29,22 @@ const providerOf = (id: string): ProviderId => {
   return id as ProviderId;
 };
 
+const fallbackState = () => {
+  const s = getSettings();
+  const f = s.fallback ?? { on: false, model: "" };
+  return { ...f, ready: fallbackCheck(f, s.providers.openrouter, !!getSecrets().keys.openrouter) };
+};
+
+/** Ready when the chosen model can answer, or when the fallback can (it answers instead, and says so). */
 const status = () => {
   const s = getSettings();
-  return { app: "biomarker-tracker" as const, assistant: currentChoice(), chosen: !!s.assistant, ready: assistantCheck() };
+  const check = assistantCheck();
+  return {
+    app: "biomarker-tracker" as const,
+    assistant: currentChoice(),
+    chosen: !!s.assistant,
+    ready: check.ok || !fallbackState().ready.ok ? check : ({ ok: true } as const),
+  };
 };
 
 export const services: ApiServices = {
@@ -48,7 +62,13 @@ export const services: ApiServices = {
         installed: Object.fromEntries(PROVIDERS.filter((p) => p.kind === "agent").map((p) => [p.id, agentInstalled(p.id)])),
         hermesConnected: await hermesConnected(),
         eve: { on: s.eve === true, built: eveBuilt() },
+        fallback: fallbackState(),
       };
+    },
+
+    setFallback({ on, model }) {
+      updateSettings((s) => (s.fallback = { on, model: model.trim() }));
+      return { ok: true, fallback: fallbackState() };
     },
 
     async setEve(on) {

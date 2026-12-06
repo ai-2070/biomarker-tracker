@@ -6,3 +6,9 @@ declare module "virtual:knowledge/*" {
   const files: Record<string, unknown>;
   export default files;
 }
+
+/** Every bundled skill's SKILL.md, by skill id (apps/web/knowledgeFolders.ts). */
+declare module "virtual:skills" {
+  const skills: Record<string, string>;
+  export default skills;
+}

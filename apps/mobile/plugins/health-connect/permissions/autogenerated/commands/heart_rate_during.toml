@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-heart-rate-during"
+description = "Enables the heart_rate_during command without any pre-configured scope."
+commands.allow = ["heart_rate_during"]
+
+[[permission]]
+identifier = "deny-heart-rate-during"
+description = "Denies the heart_rate_during command without any pre-configured scope."
+commands.deny = ["heart_rate_during"]

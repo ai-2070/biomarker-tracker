@@ -1,0 +1,40 @@
+{
+  "id": "sleeping_hr",
+  "name": "Sleeping heart rate",
+  "category": "Body",
+  "aliases": ["Sleeping heart rate", "Sleep heart rate", "Night-time heart rate", "Nighttime heart rate", "Nocturnal heart rate"],
+  "canonicalUnit": "bpm",
+  "conversions": {
+    "bpm": 1
+  },
+  "rangeNote": "Worked out by the app: the average heart rate your watch recorded during each night's sleep, from the heart rate and sleep that Health Connect shares. It isn't the resting heart rate a watch reports itself, which is measured another way, so the two aren't mixed. There's no population range: compare it with your own usual range.",
+  "personalRange": true,
+  "summary": "Your average heart rate while asleep, worked out by the app from your watch's readings. Night-time heart rate is measured when the body is at rest and little else is going on, and in a Danish study of people aged 55 to 75 it said more about later heart events than heart rate measured during the day.",
+  "high": {
+    "meaning": "Higher than your usual can follow a hard day of exercise, a short night, alcohol or stress. One higher night isn't a diagnosis; nights well above your usual for a while are worth mentioning to a doctor.",
+    "commonCauses": ["Exercise during the day", "Not enough sleep", "Alcohol", "Stress"]
+  },
+  "low": {
+    "meaning": "Lower than your usual often comes with better fitness and good recovery.",
+    "commonCauses": ["Better fitness", "Good recovery"]
+  },
+  "affectedBy": [],
+  "sources": [
+    {
+      "pmid": "23306958",
+      "doi": "10.1093/eurheartj/ehs449",
+      "title": "Resting, night-time, and 24 h heart rate as markers of cardiovascular risk in middle-aged and elderly men and women with no apparent heart disease.",
+      "year": 2013,
+      "studyType": "observational",
+      "n": 653
+    },
+    {
+      "pmid": "36046637",
+      "doi": "10.1177/20552076221120725",
+      "title": "What possibly affects nighttime heart rate? Conclusions from N-of-1 observational data.",
+      "year": 2022,
+      "studyType": "observational",
+      "n": 3
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@bt/mobile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "android:init": "bun scripts/android.ts init",
+    "android:dev": "bun scripts/android.ts dev",
+    "android:build": "bun scripts/android.ts build --apk"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

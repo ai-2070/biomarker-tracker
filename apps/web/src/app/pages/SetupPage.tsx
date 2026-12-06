@@ -6,7 +6,8 @@ import { ExampleProfileButton } from "../components/ExampleProfileButton";
 import { LoadProfile } from "../components/LoadProfile";
 import { ProfileBasics, ProfileDetails } from "../components/ProfileForm";
 import { Button, Card, cx, eyebrowStyles, helpStyles, Notice } from "../components/ui";
-import { createProfile, hasBrowserData } from "../profiles";
+import { inAndroidApp } from "../platform";
+import { createProfile, hasBrowserData, keepsFiles } from "../profiles";
 import { href } from "../router";
 
 type Step = "welcome" | "person" | "details" | "start";
@@ -72,7 +73,9 @@ export function SetupPage({
             <ul className="flex flex-col gap-4">
               <Point title="Track blood tests over the years">See every result on a chart, what it means in plain words, and your biological age.</Point>
               <Point title="One profile per person">
-                {mode === "folders" ? (
+                {mode === "folders" && inAndroidApp() ? (
+                  "Each profile keeps one person's details, results and log on this phone. You can add profiles for family members and switch between them."
+                ) : mode === "folders" ? (
                   <>
                     Each profile is a folder on this computer with that person's details, results, log and scanned lab reports. You can add profiles for family
                     members, switch between them, and back each one up.
@@ -89,8 +92,8 @@ export function SetupPage({
             </ul>
             {existingResults > 0 && (
               <Notice>
-                {existingResults} {existingResults === 1 ? "result is" : "results are"} already saved in this browser. They will go into the profile you create
-                now.
+                {existingResults} {existingResults === 1 ? "result is" : "results are"} already saved {inAndroidApp() ? "on this phone" : "in this browser"}.
+                They will go into the profile you create now.
               </Notice>
             )}
             <div className={cx("grid gap-3 border-t border-line pt-5", mode === "folders" && "sm:grid-cols-2")}>
@@ -103,7 +106,7 @@ export function SetupPage({
                   <Button onClick={() => go(1)}>Create a profile</Button>
                 </div>
               </div>
-              {mode === "folders" && (
+              {mode === "folders" && keepsFiles() && (
                 <div className="flex flex-col gap-3 rounded-xl border border-line-strong p-4">
                   <div>
                     <p className="font-medium">I already have a profile</p>
@@ -195,7 +198,11 @@ export function SetupPage({
               />
               <Choice
                 title={existingResults > 0 && first ? "Go to my results" : "Not now"}
-                text={existingResults > 0 && first ? "Open the profile with the results already in this browser." : "Open the empty profile."}
+                text={
+                  existingResults > 0 && first
+                    ? `Open the profile with the results already ${inAndroidApp() ? "on this phone" : "in this browser"}.`
+                    : "Open the empty profile."
+                }
                 disabled={busy}
                 onClick={() => void finish(href({ name: "dashboard" }))}
               />

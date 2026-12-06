@@ -3,6 +3,7 @@ import type { McpServerListing, McpTest } from "@bt/shared/api/types";
 import type { McpPreset } from "@bt/shared/core/mcpPresets";
 import { useEffect, useState } from "react";
 import { localServer } from "../../api";
+import { inAndroidApp } from "../../platform";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { Button, Card, cardStyles, cx, errorStyles, eyebrowStyles, helpStyles, inputStyles, labelStyles, Notice } from "../ui";
 import { OnOff } from "./SkillsSettings";
@@ -227,6 +228,7 @@ export function McpSettings() {
   }, []);
 
   if (!data) return error ? <Notice tone="danger">{error}</Notice> : <p className="text-ink-2">Loading…</p>;
+  const phone = inAndroidApp();
   const added = new Set(data.servers.map((s) => s.presetId).filter(Boolean));
   const available = data.presets.filter((p) => !added.has(p.id));
 
@@ -243,10 +245,12 @@ export function McpSettings() {
   return (
     <div className="flex flex-col gap-6">
       <Notice>
-        MCP servers give the assistant extra research tools: literature, clinical trials, medicine labels, genes, medical terms, food data. The ready-made ones
-        are added and switched on from the start. They run on this computer; the first start downloads them, which can take a minute. When Brain calls a source,
-        it receives the tool inputs Brain provides and can contact external services. Source descriptions are not a verified or enforced list of the websites
-        they can contact. These switches control the extra MCP tools. Built-in study search and newer-record checks are separate.
+        MCP servers give the assistant extra research tools: literature, clinical trials, medicine labels, genes, medical terms, food data.{" "}
+        {phone
+          ? "The ready-made ones are listed here, switched off: each runs on this phone and is installed the first time you switch it on (a download, which can take a minute, and some storage). It runs while the app is open."
+          : "The ready-made ones are added and switched on from the start. They run on this computer; the first start downloads them, which can take a minute."}{" "}
+        When Brain calls a source, it receives the tool inputs Brain provides and can contact external services. Source descriptions are not a verified or
+        enforced list of the websites they can contact. These switches control the extra MCP tools. Built-in study search and newer-record checks are separate.
       </Notice>
       {!data.npx && (
         <Notice tone="warn" title="Node.js isn't installed">
@@ -300,7 +304,8 @@ export function McpSettings() {
         </section>
       )}
 
-      <AddCustom onAdded={load} />
+      {/* Your own server can be any command: that stays on the computer. */}
+      {!phone && <AddCustom onAdded={load} />}
     </div>
   );
 }

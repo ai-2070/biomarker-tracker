@@ -16,6 +16,7 @@ export type BodyField =
   | "bp_systolic"
   | "bp_diastolic"
   | "resting_hr"
+  | "sleeping_hr"
   | "heart_rate"
   | "exercise_hr"
   | "hrv"
@@ -44,6 +45,7 @@ export const BODY_FIELDS: readonly BodyField[] = [
   "bp_systolic",
   "bp_diastolic",
   "resting_hr",
+  "sleeping_hr",
   "heart_rate",
   "exercise_hr",
   "hrv",
@@ -91,7 +93,7 @@ export const BODY_GROUPS: readonly { id: "size" | "heart" | "sleep" | "activity"
   {
     id: "heart",
     title: "Heart and oxygen",
-    fields: ["bp_systolic", "bp_diastolic", "resting_hr", "heart_rate", "exercise_hr", "hrv", "hrv_resting", "spo2", "vo2max"],
+    fields: ["bp_systolic", "bp_diastolic", "resting_hr", "sleeping_hr", "heart_rate", "exercise_hr", "hrv", "hrv_resting", "spo2", "vo2max"],
   },
   { id: "sleep", title: "Sleep", fields: ["sleep_duration", "sleep_deep", "sleep_rem"] },
   { id: "activity", title: "Activity", fields: ["steps", "active_minutes"] },
@@ -107,6 +109,7 @@ export const PLAUSIBLE: Record<BodyField, { min: number; max: number }> = {
   bp_systolic: { min: 60, max: 280 },
   bp_diastolic: { min: 30, max: 180 },
   resting_hr: { min: 25, max: 220 },
+  sleeping_hr: { min: 25, max: 200 },
   heart_rate: { min: 25, max: 220 },
   exercise_hr: { min: 40, max: 230 },
   hrv: { min: 2, max: 300 },

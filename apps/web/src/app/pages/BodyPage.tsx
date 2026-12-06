@@ -201,8 +201,8 @@ export function BodyPage() {
                 <a href={href({ name: "device-import" })} className="text-accent">
                   Import from a device
                 </a>
-                ). Coming later: automatic sync from your phone (
-                <a href={href({ name: "soon", section: "devices" })} className="text-accent">
+                ). On Android, the phone app reads Health Connect (
+                <a href={href({ name: "devices" })} className="text-accent">
                   Devices
                 </a>
                 ).

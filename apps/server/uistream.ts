@@ -4,68 +4,13 @@
 // IDs a tool actually returned (data-studies), and at the end the verified reply (data-reply), which is the
 // same envelope the JSON API returns. The page reads it with the SDK's own reader (apps/web/src/app/brain/stream.ts).
 import type http from "node:http";
+import { TurnChunks } from "@bt/shared/brain/uistream";
 import { UI_MESSAGE_STREAM_HEADERS, type UIMessageChunk } from "ai";
 import type { BrainEvent } from "./brain/events";
 
+export { TurnChunks } from "@bt/shared/brain/uistream";
+
 export const KEEP_ALIVE_MS = 15_000;
-
-/** Turns Brain events into chunks, in order, with text blocks opened and closed around tools. */
-export class TurnChunks {
-  private textId: string | null = null;
-  private n = 0;
-  constructor(private readonly emit: (chunk: UIMessageChunk) => void) {}
-
-  start(messageId: string): void {
-    this.emit({ type: "start", messageId });
-    this.emit({ type: "start-step" });
-  }
-
-  private endText(): void {
-    if (!this.textId) return;
-    this.emit({ type: "text-end", id: this.textId });
-    this.textId = null;
-  }
-
-  event(e: BrainEvent): void {
-    switch (e.kind) {
-      case "text":
-        if (!e.text) return;
-        if (!this.textId) {
-          this.textId = `t${++this.n}`;
-          this.emit({ type: "text-start", id: this.textId });
-        }
-        this.emit({ type: "text-delta", id: this.textId, delta: e.text });
-        return;
-      case "tool":
-        this.endText();
-        this.emit({
-          type: "tool-input-available",
-          toolCallId: e.id,
-          toolName: e.name,
-          input: { tool: e.tool, ...(e.server ? { server: e.server } : {}), input: e.input },
-          dynamic: true,
-        });
-        return;
-      case "tool_result":
-        if (e.ok)
-          this.emit({ type: "tool-output-available", toolCallId: e.id, output: { ok: true, ...(e.critical ? { critical: true } : {}) }, dynamic: true });
-        else this.emit({ type: "tool-output-error", toolCallId: e.id, errorText: "The tool didn't return a usable result.", dynamic: true });
-        if (e.studyIds.length) this.emit({ type: "data-studies", data: { ids: e.studyIds } } as UIMessageChunk);
-        return;
-      case "status":
-        this.emit({ type: "data-status", data: { text: e.text }, transient: true } as UIMessageChunk);
-        return;
-    }
-  }
-
-  /** The final, verified reply (or its error), then the end of the message. */
-  finish(reply: unknown): void {
-    this.endText();
-    this.emit({ type: "data-reply", data: reply } as UIMessageChunk);
-    this.emit({ type: "finish-step" });
-    this.emit({ type: "finish" });
-  }
-}
 
 /**
  * Streams one answer. `run` gets an event callback and returns the final reply; closing the request aborts

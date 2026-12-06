@@ -1,21 +1,22 @@
 import { Dialog } from "@base-ui/react/dialog";
-import { type ComponentType, type ReactNode, type SVGProps, useState } from "react";
+import { type ComponentType, type ReactNode, type SVGProps, useEffect, useState } from "react";
 import { Brain } from "../brain/Brain";
-import { openBrain, useBrain } from "../brain/store";
 import { useProfile } from "../hooks";
 import { BIOMARKER_MAP } from "../knowledge";
+import { inAndroidApp } from "../platform";
 import { useProfiles, useSaveStatus } from "../profiles";
 import { href, type Route } from "../router";
+import { deviceNow } from "../wording";
 import {
   AgeIcon,
   BodyIcon,
   BookIcon,
   BowlIcon,
-  BrainIcon,
   ClipboardIcon,
   CloseIcon,
   DashboardIcon,
   DropIcon,
+  FileIcon,
   GitHubIcon,
   IntakeIcon,
   LeafIcon,
@@ -56,6 +57,8 @@ const BLOOD: NavItem = {
     r.name === "import",
 };
 const AGE: NavItem = { label: "Biological age", to: { name: "phenoage" }, icon: AgeIcon, active: (r) => r.name === "phenoage" };
+/** The doctor-ready report (the user's request, 2026-12-06: easier to reach than Settings). */
+const REPORT: NavItem = { label: "Doctor report", to: { name: "report" }, icon: FileIcon, active: (r) => r.name === "report" };
 const BODY: NavItem = {
   label: "Body",
   to: { name: "body" },
@@ -96,11 +99,12 @@ const LIFESTYLE_NAV: NavItem = {
 };
 const DEVICES: NavItem = {
   label: "Devices",
-  to: { name: "soon", section: "devices" },
+  to: { name: "devices" },
   icon: PhoneSyncIcon,
-  active: (r) => r.name === "soon" && r.section === "devices",
-  soon: true,
+  active: (r) => r.name === "devices",
 };
+/** In the Android app, Devices is the Health Connect page. */
+const HEALTH_CONNECT: NavItem = { ...DEVICES, label: "Health Connect" };
 const SETTINGS: NavItem = {
   label: "Settings",
   to: { name: "data" },
@@ -110,12 +114,12 @@ const SETTINGS: NavItem = {
 
 const GROUPS: { label?: string; items: NavItem[] }[] = [
   { items: [DASHBOARD] },
-  { label: "Health", items: [BLOOD, BODY, AGE] },
+  { label: "Health", items: [BLOOD, BODY, AGE, REPORT] },
   // Things you build and follow: habits to log and watch, protocols, meals.
   { label: "Tools", items: [HABITS, PLANS, MEALS, INTAKE] },
   // Research-based knowledge, not your own data: kept apart from Health.
   { label: "Knowledge", items: [WHOLE_FOODS_NAV, SUPPLEMENTS, LIFESTYLE_NAV] },
-  { label: "Connect", items: [DEVICES] },
+  { label: "Connect", items: [inAndroidApp() ? HEALTH_CONNECT : DEVICES] },
 ];
 
 function Logo({ className }: { className?: string }) {
@@ -206,10 +210,23 @@ function Sidebar({ route }: { route: Route }) {
   );
 }
 
-const TABS: NavItem[] = [DASHBOARD, { ...BLOOD, label: "Blood" }, HABITS];
+const TABS: NavItem[] = [DASHBOARD, { ...BLOOD, label: "Blood" }, BODY, HABITS];
 
+// The More menu opens from its tab and from the logo in the top bar.
+const moreListeners = new Set<(open: boolean) => void>();
+const openMoreMenu = () => {
+  for (const l of moreListeners) l(true);
+};
+
+/** Phones and tablets: Dashboard, Blood, Body, Habits and More at the bottom; Brain is the floating "Ask Brain" button above them. */
 function BottomTabs({ route }: { route: Route }) {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    moreListeners.add(setOpen);
+    return () => {
+      moreListeners.delete(setOpen);
+    };
+  }, []);
   const moreActive = !TABS.some((t) => t.active(route));
   return (
     <>
@@ -237,9 +254,6 @@ function BottomTabs({ route }: { route: Route }) {
               </li>
             );
           })}
-          <li>
-            <BrainTab />
-          </li>
           <li>
             <button
               type="button"
@@ -278,27 +292,20 @@ function BottomTabs({ route }: { route: Route }) {
   );
 }
 
-/** Phones and tablets open Brain from the bottom tabs (large screens have the pill at the bottom). */
-function BrainTab() {
-  const { open } = useBrain();
-  return (
-    <button
-      type="button"
-      onClick={() => openBrain()}
-      aria-haspopup="dialog"
-      aria-expanded={open}
-      className={cx("flex min-h-14 w-full flex-col items-center justify-center gap-0.5 text-[11px]", open ? "font-medium text-accent" : "text-ink-2")}
-    >
-      <BrainIcon />
-      Brain
-    </button>
-  );
-}
-
 function TopBar() {
   return (
     <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-line bg-surface/95 px-4 py-1.5 backdrop-blur-sm lg:hidden">
-      <Logo className="text-lg" />
+      {/* The logo and name open the menu here; the Dashboard has its own tab. */}
+      <button
+        type="button"
+        onClick={openMoreMenu}
+        aria-haspopup="dialog"
+        aria-label="Open the menu"
+        className="flex min-h-11 items-center gap-2.5 rounded-lg font-serif text-lg text-ink"
+      >
+        <img src="./favicon.svg" alt="" width={26} height={26} />
+        Biomarker Tracker
+      </button>
       <div className="flex items-center gap-1.5">
         <a
           href={href({ name: "add" })}
@@ -347,13 +354,23 @@ function AppFooter() {
       <p className="font-medium text-ink">
         Not medical advice. For information and personal record-keeping, not for diagnosis or treatment. Not yet reviewed by a clinician.
       </p>
-      <p>
-        Your profile stays on this computer. Search terms go to the research sources you’ve switched on (
-        <a href={href({ name: "data", tab: "mcp" })} className="text-accent underline underline-offset-2">
-          see research sources in Settings
-        </a>
-        ). What you ask goes only to the AI model of your choice, which stays on your computer if you use a local one.
-      </p>
+      {inAndroidApp() ? (
+        <p>
+          Your profile stays on this phone. Research searches go to Europe PMC, PubMed and the research sources you've switched on (
+          <a href={href({ name: "data", tab: "mcp" })} className="text-accent underline underline-offset-2">
+            see research sources in Settings
+          </a>
+          ). What you ask goes only to the AI model of your choice, with zero data retention.
+        </p>
+      ) : (
+        <p>
+          Your profile stays on {deviceNow()}. Search terms go to the research sources you’ve switched on (
+          <a href={href({ name: "data", tab: "mcp" })} className="text-accent underline underline-offset-2">
+            see research sources in Settings
+          </a>
+          ). What you ask goes only to the AI model of your choice, which stays on your computer if you use a local one.
+        </p>
+      )}
     </footer>
   );
 }
@@ -369,7 +386,7 @@ export function AppShell({ route, wide, children }: { route: Route; wide: boolea
         <main
           id="main"
           tabIndex={-1}
-          className={cx("mx-auto w-full px-4 pt-5 pb-28 outline-none sm:px-6 lg:px-10 lg:pt-8 lg:pb-28", wide ? "max-w-7xl" : "max-w-4xl")}
+          className={cx("mx-auto w-full px-4 pt-5 pb-40 outline-none sm:px-6 lg:px-10 lg:pt-8 lg:pb-28", wide ? "max-w-7xl" : "max-w-4xl")}
         >
           <div className="mb-5 flex flex-col gap-2 empty:hidden">
             <AppBanners />

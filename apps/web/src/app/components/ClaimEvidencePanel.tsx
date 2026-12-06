@@ -14,7 +14,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useServerStatus } from "../api";
 import { type ClaimRecordUpdate, checkClaimEvidence, refreshClaimUpdates, sameClaim, useClaimEvidence } from "../claimEvidence";
 import { formatDate } from "../format";
+import { inAndroidApp } from "../platform";
 import { href } from "../router";
+import { PHONE_NEEDS_DESKTOP } from "../wording";
 import { CitedAnswer } from "./CitedAnswer";
 import { More } from "./disclosure";
 import { GRADE, GradeBadge } from "./evidence";
@@ -125,7 +127,9 @@ export function ClaimEvidencePanel({
       const message = controller.signal.aborted
         ? "Check cancelled. Any saved check has been kept."
         : server === null
-          ? "Could not reach the local server. Start it to check evidence; saved checks remain available here."
+          ? inAndroidApp()
+            ? `${PHONE_NEEDS_DESKTOP} Saved checks remain available here.`
+            : "Could not reach the local server. Start it to check evidence; saved checks remain available here."
           : error instanceof Error
             ? error.message
             : "The evidence check failed. Any saved check has been kept. Try again.";
@@ -151,7 +155,11 @@ export function ClaimEvidencePanel({
       {critical && (
         <p className="mt-3 text-sm font-medium">Contact a doctor about the critical result first. Evidence checks are not available here right now.</p>
       )}
-      {!critical && server === null && <p className="mt-3 text-sm text-ink-2">New checks need the local server. Saved results can still be read offline.</p>}
+      {!critical && server === null && (
+        <p className="mt-3 text-sm text-ink-2">
+          {inAndroidApp() ? `New checks: ${PHONE_NEEDS_DESKTOP}` : "New checks need the local server."} Saved results can still be read offline.
+        </p>
+      )}
       {!critical && server && !server.ready.ok && (
         <p className="mt-3 text-sm text-ink-2">
           {server.ready.reason ?? "Set up a model in Settings to check evidence."}{" "}

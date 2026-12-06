@@ -43,7 +43,7 @@ interface Saved {
 const WAYS = [
   {
     title: "Import a lab report",
-    text: "A PDF or a photo of your report: all results at once. Photos are read on this device.",
+    text: "A PDF or a photo of your report: all results at once. PDFs with text are read here; photos and scans are read by Brain, the AI model you chose.",
     to: { name: "import" } as const,
     icon: FileIcon,
   },

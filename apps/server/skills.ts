@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { SkillListing } from "@bt/shared/api/types";
+import { allSkills, getSkill, setSkillSource } from "@bt/shared/brain/skills";
 import { parseSkill, type Skill, skillId } from "@bt/shared/core/skills";
 import { dataPath, getSettings, ROOT, updateSettings } from "./store";
 
@@ -28,24 +29,21 @@ function readDir(dir: string, source: Skill["source"]): Skill[] {
   return out;
 }
 
-export function allSkills(): Skill[] {
-  const bundled = readDir(BUNDLED(), "bundled");
-  const ids = new Set(bundled.map((s) => s.id));
-  return [...bundled, ...readDir(CUSTOM(), "custom").filter((s) => !ids.has(s.id))].sort((a, b) => a.name.localeCompare(b.name));
-}
+// Brain reads skills through packages/shared/src/brain/skills.ts (shared with the Android app).
+setSkillSource({
+  all() {
+    const bundled = readDir(BUNDLED(), "bundled");
+    const ids = new Set(bundled.map((s) => s.id));
+    return [...bundled, ...readDir(CUSTOM(), "custom").filter((s) => !ids.has(s.id))].sort((a, b) => a.name.localeCompare(b.name));
+  },
+  off: () => getSettings().skillsOff,
+});
+
+export { allSkills, enabledSkills, getSkill } from "@bt/shared/brain/skills";
 
 export function listSkills(): SkillListing[] {
   const off = new Set(getSettings().skillsOff);
   return allSkills().map(({ body: _b, ...s }) => ({ ...s, enabled: !off.has(s.id) }));
-}
-
-export function enabledSkills(): Skill[] {
-  const off = new Set(getSettings().skillsOff);
-  return allSkills().filter((s) => !off.has(s.id));
-}
-
-export function getSkill(id: string): Skill | undefined {
-  return allSkills().find((s) => s.id === id);
 }
 
 export function setSkillEnabled(id: string, enabled: boolean): void {

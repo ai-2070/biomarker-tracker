@@ -40,6 +40,12 @@
         "typescript": "^7.0.2",
       },
     },
+    "apps/mobile": {
+      "name": "@bt/mobile",
+      "devDependencies": {
+        "@tauri-apps/cli": "^2",
+      },
+    },
     "apps/server": {
       "name": "@bt/server",
       "dependencies": {
@@ -64,12 +70,14 @@
     "apps/web": {
       "name": "@bt/web",
       "dependencies": {
+        "@ai-sdk/mcp": "^2.0.101",
         "@base-ui/react": "^1.9.0",
         "@bt/shared": "workspace:*",
         "@fontsource-variable/inter": "^5.3.0",
         "@fontsource-variable/kode-mono": "^5.3.0",
         "@fontsource/instrument-serif": "^5.3.0",
         "@trpc/client": "^11.24.0",
+        "@trpc/server": "^11.24.0",
         "ai": "^7.0.172",
         "dexie": "^4.4.7",
         "dexie-react-hooks": "^4.4.0",
@@ -92,7 +100,14 @@
     "packages/shared": {
       "name": "@bt/shared",
       "dependencies": {
+        "@ai-sdk/anthropic": "^4.0.106",
+        "@ai-sdk/mistral": "^4.0.88",
+        "@ai-sdk/openai": "^4.0.121",
+        "@ai-sdk/openai-compatible": "^3.0.93",
+        "@ai-sdk/provider": "4.0.39",
         "@trpc/server": "^11.24.0",
+        "ai": "^7.0.172",
+        "eve": "1.6.0",
         "zod": "^4.6.7",
       },
       "devDependencies": {
@@ -148,6 +163,8 @@
     "@bt/desktop": ["@bt/desktop@workspace:apps/desktop"],
 
     "@bt/eve": ["@bt/eve@workspace:apps/eve"],
+
+    "@bt/mobile": ["@bt/mobile@workspace:apps/mobile"],
 
     "@bt/server": ["@bt/server@workspace:apps/server"],
 

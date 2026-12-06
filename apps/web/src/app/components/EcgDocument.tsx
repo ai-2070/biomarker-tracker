@@ -5,7 +5,8 @@ import { type FormEvent, useEffect, useState } from "react";
 import { addEcgDocument, updateEcg } from "../../db/db";
 import { localServer } from "../api";
 import { type EcgPages, ecgPages } from "../ecgFile";
-import { fileUrl, uploadFile, useProfiles } from "../profiles";
+import { inAndroidApp } from "../platform";
+import { keepsFiles as canKeepFiles, fileUrl, uploadFile, useProfiles } from "../profiles";
 import { Button, buttonStyles, cx, errorStyles, helpStyles, inputStyles, labelStyles, Notice } from "./ui";
 
 const FILE_TYPES = ".pdf,.png,.jpg,.jpeg,.webp";
@@ -23,7 +24,7 @@ export function EcgDocumentForm({ entry, onDone, onCancel }: { entry?: EcgDocume
   const [busy, setBusy] = useState(false);
   const [tried, setTried] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const keepsFiles = mode === "folders" && !!active;
+  const keepsFiles = mode === "folders" && canKeepFiles() && !!active;
 
   const errors = {
     file: !entry && keepsFiles && !file ? "Choose the PDF or photo." : undefined,
@@ -79,7 +80,10 @@ export function EcgDocumentForm({ entry, onDone, onCancel }: { entry?: EcgDocume
             {tried && errors.file && <p className={errorStyles}>{errors.file}</p>}
           </div>
         ) : (
-          <Notice>This copy of the app runs only in your browser and can't keep files. You can still write down the details.</Notice>
+          <Notice>
+            {inAndroidApp() ? "The phone app can't keep files yet." : "This copy of the app runs only in your browser and can't keep files."} You can still
+            write down the details.
+          </Notice>
         ))}
       <div className="grid gap-4 sm:grid-cols-2">
         <Field.Root invalid={tried && !!errors.date} className="flex min-w-0 flex-col gap-1.5">

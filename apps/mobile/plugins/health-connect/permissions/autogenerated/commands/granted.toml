@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-granted"
+description = "Enables the granted command without any pre-configured scope."
+commands.allow = ["granted"]
+
+[[permission]]
+identifier = "deny-granted"
+description = "Denies the granted command without any pre-configured scope."
+commands.deny = ["granted"]

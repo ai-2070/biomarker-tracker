@@ -6,11 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import { deleteEverything, exportAll, getProfile, type ImportMode, importBackup, setProfile } from "../../db/db";
 import { localServer } from "../api";
 import { ConfirmDialog } from "../components/ConfirmDialog";
-import { DoctorReportExport } from "../components/DoctorReportExport";
 import { ProfileBasics, ProfileDetails } from "../components/ProfileForm";
 import { Button, buttonStyles, Card, cx, errorStyles, LinkButton, Notice } from "../components/ui";
 import { useAllMeasurements } from "../hooks";
-import { fileUrl, type StoredFile, uploadFile, useProfiles } from "../profiles";
+import { saveFile } from "../platform";
+import { fileUrl, keepsFiles, type StoredFile, uploadFile, useProfiles } from "../profiles";
 import { href } from "../router";
 
 /** "Your data" tab of the settings page. */
@@ -21,13 +21,21 @@ export function DataSettings() {
   const saved = useLiveQuery(() => getProfile(), []);
   const [replacement, setReplacement] = useState<{ profile: Profile; revision: number } | null>(null);
   const folders = mode === "folders" && !!active;
+  // Folder features (files, zip backups, the folder itself) are the server's; the phone has none.
+  const fileFolder = folders && keepsFiles();
 
   return (
     <div className="flex flex-col gap-5">
       {saved && <PersonCard key={replacement?.revision ?? 0} initial={replacement?.profile ?? saved} nameRequired={folders} />}
-      {saved && all && <DoctorReportExport profile={saved} measurements={all} />}
-      {folders && <FilesCard profileId={active.id} />}
-      {folders && (
+      <Card className="flex flex-col gap-2">
+        <h2 className="font-serif text-2xl font-normal">Doctor report</h2>
+        <p className="text-ink-2">A readable summary of your results to print or save as a PDF for an appointment. It has its own page now.</p>
+        <div>
+          <LinkButton href={href({ name: "report" })}>Open the doctor report</LinkButton>
+        </div>
+      </Card>
+      {fileFolder && <FilesCard profileId={active.id} />}
+      {fileFolder && (
         <Card className="flex flex-col gap-3">
           <h2 className="font-serif text-2xl font-normal">Back up or delete this profile</h2>
           <p className="text-ink-2">
@@ -210,12 +218,7 @@ function BackupCard({ count }: { count: number }) {
   async function download() {
     const backup = await exportAll(new Date());
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `biomarker-backup-${todayIso()}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    await saveFile(blob, `biomarker-backup-${todayIso()}.json`);
   }
   return (
     <Card className="flex flex-col gap-3">

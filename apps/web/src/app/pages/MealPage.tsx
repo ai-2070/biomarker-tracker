@@ -25,7 +25,7 @@ import { DarkMatterNote } from "../components/DarkMatter";
 import { Fold, FoldGroup } from "../components/disclosure";
 import { GradeBadge } from "../components/evidence";
 import { FoodResults } from "../components/FoodResults";
-import { Button, Card, cx, inputStyles, LinkButton, labelStyles, Notice } from "../components/ui";
+import { Button, backLinkStyles, Card, cx, inputStyles, LinkButton, labelStyles, Notice } from "../components/ui";
 import { EXAMPLE_MEALS, useFoodDb } from "../foodDb";
 import { useMeals, useProfile } from "../hooks";
 import { BIOMARKER_MAP, EVIDENCE, NUTRIENT_MAP, nameInSentence } from "../knowledge";
@@ -61,8 +61,11 @@ export function MealPage({ id, example = false }: { id: string; example?: boolea
 
   return (
     <>
-      <a href={href({ name: "meals" })} className="mb-3 inline-flex min-h-11 items-center gap-1 text-ink-2 no-underline hover:text-ink">
-        <span aria-hidden="true">←</span> Meals
+      <a href={href({ name: "meals" })} className={backLinkStyles}>
+        <span aria-hidden="true" className="text-xl leading-none">
+          ←
+        </span>{" "}
+        Meals
       </a>
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">

@@ -23,13 +23,16 @@ import { listUnits, matchUnit, toCanonical } from "@bt/shared/core/units";
 import { useMemo, useState } from "react";
 import { saveDeviceMeasurements, saveEcgRecordings } from "../../db/db";
 import { More } from "../components/disclosure";
+import { HealthConnectCard } from "../components/HealthConnectCard";
 import { monthFirst } from "../components/LabReview";
 import { UnitSelect } from "../components/UnitSelect";
-import { Button, Card, CheckIcon, ChevronDownIcon, cx, LinkButton, Notice, PageTitle } from "../components/ui";
+import { Button, backLinkStyles, Card, CheckIcon, ChevronDownIcon, cx, LinkButton, Notice, PageTitle } from "../components/ui";
 import { formatDate, showValue } from "../format";
+import { healthConnectAvailable } from "../healthConnect";
 import { useAllMeasurements, useEcgs } from "../hooks";
 import { BIOMARKER_MAP, shortName } from "../knowledge";
 import { href } from "../router";
+import { deviceNow } from "../wording";
 
 /** One importable series: a column (joined across daily files of one kind) or an Apple Health type. */
 interface Row {
@@ -289,12 +292,19 @@ export function DeviceImportPage() {
 
   return (
     <>
-      <a href={href({ name: "body" })} className="mb-3 inline-flex min-h-11 items-center gap-1 text-ink-2 no-underline hover:text-ink">
-        <span aria-hidden="true">←</span> Body
+      <a href={href({ name: "body" })} className={backLinkStyles}>
+        <span aria-hidden="true" className="text-xl leading-none">
+          ←
+        </span>{" "}
+        Body
       </a>
-      <PageTitle sub="Heart rate, resting heart rate, HRV, blood oxygen, sleep, workouts, weight and blood pressure from the files your watch, ring or phone app exports. Read on this computer; you check everything before it's saved.">
+      <PageTitle
+        sub={`Heart rate, resting heart rate, HRV, blood oxygen, sleep, workouts, weight and blood pressure from the files your watch, ring or phone app exports. Read on ${deviceNow()}; you check everything before it's saved.`}
+      >
         Import from a device
       </PageTitle>
+
+      {healthConnectAvailable() && <HealthConnectCard />}
 
       {saved && (
         <Notice
@@ -331,7 +341,7 @@ export function DeviceImportPage() {
           <Card className="flex flex-col gap-3">
             <h2 className="font-serif text-2xl font-normal">Choose export files</h2>
             <p className="text-ink-2">
-              Choose the export's zip file as it is, or the files in it, or the unzipped folder. Several at once is fine. Nothing leaves this computer.
+              Choose the export's zip file as it is, or the files in it, or the unzipped folder. Several at once is fine. Nothing leaves {deviceNow()}.
             </p>
             <div className="flex flex-wrap gap-3">
               <label className={cx(pickStyles, busy && "pointer-events-none opacity-50")}>
@@ -409,7 +419,7 @@ export function DeviceImportPage() {
               </p>
               {read.rows.some((r) => r.series.field === "sleep_duration") && (
                 <p className="text-sm text-ink-2">
-                  Sleep timings keep the export's local clock, not this computer's time zone. Stage-based asleep bounds, in-bed windows and other session
+                  Sleep timings keep the export's local clock, not {deviceNow()}'s time zone. Stage-based asleep bounds, in-bed windows and other session
                   estimates are kept distinct. Missing offsets stay unknown; a duration alone never becomes a guessed bedtime.
                 </p>
               )}

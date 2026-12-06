@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "default",
+  "description": "The app page: Health Connect (read, after the person allows it) and Brain's model access (keys stay on the native side).",
+  "windows": ["main"],
+  "permissions": ["core:default", "health-connect:default", "ai-access:default"]
+}

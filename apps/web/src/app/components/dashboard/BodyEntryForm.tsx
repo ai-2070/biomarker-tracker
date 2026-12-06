@@ -20,6 +20,7 @@ const FIELD_LABEL: Record<BodyField, string> = {
   bp_systolic: "Top number (systolic)",
   bp_diastolic: "Bottom number (diastolic)",
   resting_hr: "Resting pulse",
+  sleeping_hr: "Heart rate while asleep",
   heart_rate: "Heart rate, day average",
   exercise_hr: "Heart rate during exercise",
   hrv: "HRV",

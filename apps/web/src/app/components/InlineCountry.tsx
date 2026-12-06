@@ -3,6 +3,7 @@ import type { Profile } from "@bt/shared/core/types";
 import { type FormEvent, useState } from "react";
 import { saveCountry } from "../../db/db";
 import { useProfiles } from "../profiles";
+import { deviceNow } from "../wording";
 import { SimpleSelect } from "./UnitSelect";
 import { Button, errorStyles } from "./ui";
 
@@ -35,7 +36,7 @@ export function InlineCountry({ profile }: { profile: Profile }) {
   return (
     <form aria-label="Country for population reference" onSubmit={(event) => void save(event)} className="flex w-full max-w-sm flex-col items-start gap-3">
       <SimpleSelect label="Country you live in" options={options} value={draft} onChange={setDraft} disabled={saving} className="w-full min-w-0" />
-      <p className="text-sm text-ink-2">Saved in your profile on this computer. You can change it later in Settings → Your data.</p>
+      <p className="text-sm text-ink-2">Saved in your profile on {deviceNow()}. You can change it later in Settings → Your data.</p>
       <Button type="submit" disabled={!draft || saving}>
         {saving ? "Saving…" : "Save"}
       </Button>

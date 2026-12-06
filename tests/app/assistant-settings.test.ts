@@ -67,6 +67,7 @@ const settings = {
   hasKey: {},
   installed: {},
   hermesConnected: false,
+  fallback: { on: false, model: "", ready: { ok: false, reason: "The fallback is off." } },
   assistant: { provider: "ollama", model: "old" },
   chosen: true,
   ready: { ok: true },

@@ -5,8 +5,6 @@ import { useEffect, useState } from "react";
 export type SettingsTab = "data" | "models" | "skills" | "mcp" | "appearance" | "about";
 const TABS: readonly SettingsTab[] = ["data", "models", "skills", "mcp", "appearance", "about"];
 
-export type SoonSection = "devices";
-
 /** Optional blood-result filters; no filter shows the complete catalogue. */
 export type ResultsFilter = "out" | "in" | "empty";
 
@@ -27,7 +25,8 @@ export type Route =
   /** ECG recordings and documents; with an id, one of them. `add` opens the form for a document. */
   | { name: "ecg"; id?: string; add?: true }
   | { name: "overview"; show?: ResultsFilter }
-  | { name: "soon"; section: SoonSection }
+  | { name: "devices" }
+  | { name: "report" }
   | { name: "add"; marker?: string; kind?: "body" }
   | { name: "marker"; id: string; section?: string }
   | { name: "data"; tab?: SettingsTab }
@@ -64,7 +63,9 @@ export function parseHash(hash: string): Route {
     const show = params.get("show");
     return show === "out" || show === "in" || show === "empty" ? { name: "overview", show } : { name: "overview" };
   }
-  if (parts[0] === "soon" && parts[1] === "devices" && parts.length === 2) return { name: "soon", section: "devices" };
+  // Devices was a "coming soon" page at #/soon/devices; old links still open it.
+  if (parts[0] === "report" && parts.length === 1) return { name: "report" };
+  if ((parts[0] === "devices" && parts.length === 1) || (parts[0] === "soon" && parts[1] === "devices" && parts.length === 2)) return { name: "devices" };
   if (parts[0] === "blood" && parts.length === 1) return { name: "blood" };
   if (parts[0] === "blood" && parts[1] === "together" && parts.length === 2) return { name: "groups" };
   if (parts[0] === "blood" && parts[1] === "together" && parts[2] && /^[a-z0-9_]+$/.test(parts[2]) && parts.length === 3)
@@ -152,8 +153,10 @@ export function href(route: Route): string {
       return "#/";
     case "overview":
       return route.show ? `#/results?show=${route.show}` : "#/results";
-    case "soon":
-      return `#/soon/${route.section}`;
+    case "devices":
+      return "#/devices";
+    case "report":
+      return "#/report";
     case "blood":
       return "#/blood";
     case "groups":

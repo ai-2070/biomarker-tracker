@@ -9,8 +9,9 @@ import { Button, FlagBadge } from "../../components/ui";
 import { formatDate, showMeasurement, valueUnit } from "../../format";
 import { useProfile } from "../../hooks";
 import { BIOMARKER_MAP, fullName } from "../../knowledge";
-import { uploadFile, useProfiles } from "../../profiles";
+import { keepsFiles, uploadFile, useProfiles } from "../../profiles";
 import { href } from "../../router";
+import { deviceNow } from "../../wording";
 import { closeBrain, keepReportFiles, send, type Turn, updateTurn } from "../store";
 
 /** A lab report dropped into Brain, or results Brain read from pictures: check the values, then save them. */
@@ -19,7 +20,8 @@ export function ReviewTurn({ turn, model }: { turn: Extract<Turn, { role: "revie
 
   async function saved(list: Measurement[], skipped: number, date: string) {
     const note = `${turn.kind === "body" ? "Body measurements" : "Lab report"} from ${date}, ${list.length} ${list.length === 1 ? "value" : "values"} saved (via Brain)`;
-    const { kept, errors } = mode === "folders" && active ? await keepReportFiles(active.id, turn.files, note, uploadFile) : { kept: [], errors: [] };
+    const { kept, errors } =
+      mode === "folders" && keepsFiles() && active ? await keepReportFiles(active.id, turn.files, note, uploadFile) : { kept: [], errors: [] };
     updateTurn(turn.id, {
       state: "saved",
       saved: list,
@@ -61,7 +63,7 @@ export function ReviewTurn({ turn, model }: { turn: Extract<Turn, { role: "revie
       <p className="flex items-center gap-2 px-1 text-sm">
         <FileIcon className="size-4 shrink-0 text-ink-2" />
         <span className="min-w-0 truncate font-medium">{turn.fileName}</span>
-        <span className="shrink-0 text-ink-2">· {turn.fromPicture ? "read by Brain" : "read on this computer"}</span>
+        <span className="shrink-0 text-ink-2">· {turn.fromPicture ? "read by Brain" : `read on ${deviceNow()}`}</span>
       </p>
       <Review
         fileName={turn.fileName}

@@ -29,6 +29,7 @@ describe("router", () => {
   });
   it("opens Body from its old Soon address", () => {
     expect(parseHash("#/soon/body")).toEqual({ name: "body" });
+    expect(parseHash("#/soon/devices")).toEqual({ name: "devices" });
     expect(parseHash("#/body?add=1")).toEqual({ name: "add", kind: "body" });
     expect(parseHash("#/add?type=body")).toEqual({ name: "add", kind: "body" });
   });
@@ -91,7 +92,8 @@ describe("router", () => {
       { name: "experiment", id: "abc-123" },
       { name: "data", tab: "models" },
       { name: "dashboard" },
-      { name: "soon", section: "devices" },
+      { name: "devices" },
+      { name: "report" },
       { name: "blood" },
       { name: "body" },
       { name: "add", kind: "body" },

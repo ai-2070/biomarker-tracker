@@ -18,7 +18,7 @@ import type { BiomarkerDef, Experiment, Measurement } from "@bt/shared/core/type
 import { deleteExperiment, endExperiment } from "../../db/db";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { More } from "../components/disclosure";
-import { Button, Card, CheckIcon, cx, LinkButton, Notice } from "../components/ui";
+import { Button, backLinkStyles, Card, CheckIcon, cx, LinkButton, Notice } from "../components/ui";
 import { CATEGORY_LABEL, formatChange, formatDate, showMeasurement, showWatchValue, valueUnit } from "../format";
 import { useAllMeasurements, useCheckIns, useExperiments, useProtocols, useWatchMeasurements } from "../hooks";
 import { BIOMARKER_MAP, fullName, nameInSentence, watchDef } from "../knowledge";
@@ -108,8 +108,11 @@ export function ExperimentPage({ id }: { id: string }) {
 
   return (
     <>
-      <a href={href({ name: "habits" })} className="mb-3 inline-flex min-h-11 items-center gap-1 text-ink-2 no-underline hover:text-ink">
-        <span aria-hidden="true">←</span> Habits
+      <a href={href({ name: "habits" })} className={backLinkStyles}>
+        <span aria-hidden="true" className="text-xl leading-none">
+          ←
+        </span>{" "}
+        Habits
       </a>
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>

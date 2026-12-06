@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { Button } from "../components/ui";
+import { deviceNow } from "../wording";
 import { clearChats, deleteChat, loadChats, onChatsChange, type SavedChat } from "./chatHistory";
 
 /** Past conversations kept on this computer; picking one brings it back into the window. */
@@ -16,7 +17,7 @@ export function HistoryList({ onOpen }: { onOpen: (id: string) => void }) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-1 px-6 text-center">
         <p className="font-serif text-xl">No past conversations yet</p>
-        <p className="max-w-sm text-sm text-ink-2">Your conversations with Brain are kept here, on this computer, once you have asked something.</p>
+        <p className="max-w-sm text-sm text-ink-2">Your conversations with Brain are kept here, on {deviceNow()}, once you have asked something.</p>
       </div>
     );
 
@@ -28,7 +29,7 @@ export function HistoryList({ onOpen }: { onOpen: (id: string) => void }) {
           trigger="Delete all"
           triggerVariant="link"
           title="Delete all past conversations?"
-          description="They are removed from this computer. The conversation on screen is not affected."
+          description={`They are removed from ${deviceNow()}. The conversation on screen is not affected.`}
           confirmLabel="Delete all"
           onConfirm={clearChats}
         />

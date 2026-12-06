@@ -24,7 +24,7 @@ import { LifestyleFigure } from "../components/LifestyleVisuals";
 import { PaperLink } from "../components/PaperLink";
 import { ResearchPanel } from "../components/ResearchPanel";
 import { SafetyNotices } from "../components/SafetyNotices";
-import { Button, Card, cx, eyebrowStyles, inputStyles, LinkButton, linkCardStyles, PageTitle } from "../components/ui";
+import { Button, backLinkStyles, Card, cx, eyebrowStyles, inputStyles, LinkButton, linkCardStyles, PageTitle } from "../components/ui";
 import { YourData } from "../components/YourData";
 import { useFoodDb } from "../foodDb";
 import { displayUnitFor, formatDate, showMeasurement, valueUnit } from "../format";
@@ -156,8 +156,11 @@ export function WholeFoodPage({ id }: { id: string }) {
   return (
     <>
       <div>
-        <a href={href({ name: "wholefoods" })} className="mb-3 inline-flex min-h-11 items-center gap-1 text-ink-2 no-underline hover:text-ink">
-          <span aria-hidden="true">←</span> Foods
+        <a href={href({ name: "wholefoods" })} className={backLinkStyles}>
+          <span aria-hidden="true" className="text-xl leading-none">
+            ←
+          </span>{" "}
+          Foods
         </a>
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           {/* The drawing sits at the end of the title block, so it never covers the buttons beside it. */}

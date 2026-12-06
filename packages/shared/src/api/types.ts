@@ -37,6 +37,14 @@ export interface SettingsInfo extends ServerStatus {
   hermesConnected: boolean;
   /** eve as the engine for API-key and local models (preview). */
   eve: EveState;
+  /** The OpenRouter fallback (through eve where it runs), and whether it can be used now. */
+  fallback: FallbackState;
+}
+
+export interface FallbackState {
+  on: boolean;
+  model: string;
+  ready: UseCheck;
 }
 
 export interface Listed {
@@ -103,6 +111,12 @@ export interface McpServerListing {
   env: Record<string, string>;
 }
 
+export interface McpList {
+  presets: readonly McpPreset[];
+  servers: McpServerListing[];
+  npx: boolean;
+}
+
 export interface McpTest {
   ok: boolean;
   tools?: { name: string; description: string }[];
@@ -163,10 +177,12 @@ export interface ApiServices {
   settings: {
     get(): Promise<SettingsInfo>;
     setEve(on: boolean): Promise<{ ok: true; eve: EveState }>;
+    setFallback(f: { on: boolean; model: string }): { ok: true; fallback: FallbackState } | Promise<{ ok: true; fallback: FallbackState }>;
     loadedModels(source: LoadedModelSource): Promise<ModelList>;
     openRouterModels(): Promise<ModelList>;
     connectHermes(connect: boolean): Promise<Outcome>;
-    setProvider(id: string, change: ProviderChange): { ok: true; ready: UseCheck };
+    /** The Android app saves keys in its keystore, so it answers asynchronously. */
+    setProvider(id: string, change: ProviderChange): { ok: true; ready: UseCheck } | Promise<{ ok: true; ready: UseCheck }>;
     setAssistant(choice: { provider: string; model: string; effort?: Effort }): { ok: true; ready: UseCheck };
     test(): Promise<ModelTest>;
   };
@@ -180,8 +196,8 @@ export interface ApiServices {
     remove(id: string): void;
   };
   mcp: {
-    list(): { presets: readonly McpPreset[]; servers: McpServerListing[]; npx: boolean };
-    addPreset(presetId: string): McpServerConfig;
+    list(): McpList | Promise<McpList>;
+    addPreset(presetId: string): McpServerConfig | Promise<McpServerConfig>;
     addCustom(server: { name: string; command: string; args: string[] }): McpServerConfig;
     update(id: string, patch: { enabled?: boolean; env?: Record<string, string | null> }): Promise<void>;
     test(id: string): Promise<McpTest>;

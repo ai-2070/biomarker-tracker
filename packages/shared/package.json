@@ -12,7 +12,14 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.106",
+    "@ai-sdk/mistral": "^4.0.88",
+    "@ai-sdk/openai": "^4.0.121",
+    "@ai-sdk/openai-compatible": "^3.0.93",
+    "@ai-sdk/provider": "4.0.39",
     "@trpc/server": "^11.24.0",
+    "ai": "^7.0.172",
+    "eve": "1.6.0",
     "zod": "^4.6.7"
   }
 }

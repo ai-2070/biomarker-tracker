@@ -1,0 +1,498 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PermissionFile",
+  "description": "Permission file that can define a default permission, a set of permissions or a list of inlined permissions.",
+  "type": "object",
+  "properties": {
+    "default": {
+      "description": "The default permission set for the plugin",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/DefaultPermission"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "set": {
+      "description": "A list of permissions sets defined",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/PermissionSet"
+      }
+    },
+    "permission": {
+      "description": "A list of inlined permissions",
+      "default": [],
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Permission"
+      }
+    }
+  },
+  "definitions": {
+    "DefaultPermission": {
+      "description": "The default permission set of the plugin.\n\nWorks similarly to a permission with the \"default\" identifier.",
+      "type": "object",
+      "required": [
+        "permissions"
+      ],
+      "properties": {
+        "version": {
+          "description": "The version of the permission.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "minimum": 1.0
+        },
+        "description": {
+          "description": "Human-readable description of what the permission does. Tauri convention is to use `<h4>` headings in markdown content for Tauri documentation generation purposes.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "permissions": {
+          "description": "All permissions this set contains.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "PermissionSet": {
+      "description": "A set of direct permissions grouped together under a new name.",
+      "type": "object",
+      "required": [
+        "description",
+        "identifier",
+        "permissions"
+      ],
+      "properties": {
+        "identifier": {
+          "description": "A unique identifier for the permission.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Human-readable description of what the permission does.",
+          "type": "string"
+        },
+        "permissions": {
+          "description": "All permissions this set contains.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PermissionKind"
+          }
+        }
+      }
+    },
+    "Permission": {
+      "description": "Descriptions of explicit privileges of commands.\n\nIt can enable commands to be accessible in the frontend of the application.\n\nIf the scope is defined it can be used to fine grain control the access of individual or multiple commands.",
+      "type": "object",
+      "required": [
+        "identifier"
+      ],
+      "properties": {
+        "version": {
+          "description": "The version of the permission.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "minimum": 1.0
+        },
+        "identifier": {
+          "description": "A unique identifier for the permission.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Human-readable description of what the permission does. Tauri internal convention is to use `<h4>` headings in markdown content for Tauri documentation generation purposes.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commands": {
+          "description": "Allowed or denied commands when using this permission.",
+          "default": {
+            "allow": [],
+            "deny": []
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/Commands"
+            }
+          ]
+        },
+        "scope": {
+          "description": "Allowed or denied scoped when using this permission.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Scopes"
+            }
+          ]
+        },
+        "platforms": {
+          "description": "Target platforms this permission applies. By default all platforms are affected by this permission.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/Target"
+          }
+        }
+      }
+    },
+    "Commands": {
+      "description": "Allowed and denied commands inside a permission.\n\nIf two commands clash inside of `allow` and `deny`, it should be denied by default.",
+      "type": "object",
+      "properties": {
+        "allow": {
+          "description": "Allowed command.",
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "deny": {
+          "description": "Denied command, which takes priority.",
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Scopes": {
+      "description": "An argument for fine grained behavior control of Tauri commands.\n\nIt can be of any serde serializable type and is used to allow or prevent certain actions inside a Tauri command. The configured scope is passed to the command and will be enforced by the command implementation.\n\n## Example\n\n```json { \"allow\": [{ \"path\": \"$HOME/**\" }], \"deny\": [{ \"path\": \"$HOME/secret.txt\" }] } ```",
+      "type": "object",
+      "properties": {
+        "allow": {
+          "description": "Data that defines what is allowed by the scope.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/Value"
+          }
+        },
+        "deny": {
+          "description": "Data that defines what is denied by the scope. This should be prioritized by validation logic.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/Value"
+          }
+        }
+      }
+    },
+    "Value": {
+      "description": "All supported ACL values.",
+      "anyOf": [
+        {
+          "description": "Represents a null JSON value.",
+          "type": "null"
+        },
+        {
+          "description": "Represents a [`bool`].",
+          "type": "boolean"
+        },
+        {
+          "description": "Represents a valid ACL [`Number`].",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Number"
+            }
+          ]
+        },
+        {
+          "description": "Represents a [`String`].",
+          "type": "string"
+        },
+        {
+          "description": "Represents a list of other [`Value`]s.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Value"
+          }
+        },
+        {
+          "description": "Represents a map of [`String`] keys to [`Value`]s.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/Value"
+          }
+        }
+      ]
+    },
+    "Number": {
+      "description": "A valid ACL number.",
+      "anyOf": [
+        {
+          "description": "Represents an [`i64`].",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "description": "Represents a [`f64`].",
+          "type": "number",
+          "format": "double"
+        }
+      ]
+    },
+    "Target": {
+      "description": "Platform target.",
+      "oneOf": [
+        {
+          "description": "MacOS.",
+          "type": "string",
+          "enum": [
+            "macOS"
+          ]
+        },
+        {
+          "description": "Windows.",
+          "type": "string",
+          "enum": [
+            "windows"
+          ]
+        },
+        {
+          "description": "Linux.",
+          "type": "string",
+          "enum": [
+            "linux"
+          ]
+        },
+        {
+          "description": "Android.",
+          "type": "string",
+          "enum": [
+            "android"
+          ]
+        },
+        {
+          "description": "iOS.",
+          "type": "string",
+          "enum": [
+            "iOS"
+          ]
+        }
+      ]
+    },
+    "PermissionKind": {
+      "type": "string",
+      "oneOf": [
+        {
+          "description": "Enables the bridge_listen command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-bridge-listen",
+          "markdownDescription": "Enables the bridge_listen command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the bridge_listen command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-bridge-listen",
+          "markdownDescription": "Denies the bridge_listen command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the bridge_reply command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-bridge-reply",
+          "markdownDescription": "Enables the bridge_reply command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the bridge_reply command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-bridge-reply",
+          "markdownDescription": "Denies the bridge_reply command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the cancel command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-cancel",
+          "markdownDescription": "Enables the cancel command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the cancel command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-cancel",
+          "markdownDescription": "Denies the cancel command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the cancel_sign_in command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-cancel-sign-in",
+          "markdownDescription": "Enables the cancel_sign_in command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the cancel_sign_in command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-cancel-sign-in",
+          "markdownDescription": "Denies the cancel_sign_in command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the keys command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-keys",
+          "markdownDescription": "Enables the keys command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the keys command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-keys",
+          "markdownDescription": "Denies the keys command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the mcp_remove command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-mcp-remove",
+          "markdownDescription": "Enables the mcp_remove command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the mcp_remove command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-mcp-remove",
+          "markdownDescription": "Denies the mcp_remove command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the mcp_secret_names command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-mcp-secret-names",
+          "markdownDescription": "Enables the mcp_secret_names command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the mcp_secret_names command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-mcp-secret-names",
+          "markdownDescription": "Denies the mcp_secret_names command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the mcp_send command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-mcp-send",
+          "markdownDescription": "Enables the mcp_send command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the mcp_send command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-mcp-send",
+          "markdownDescription": "Denies the mcp_send command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the mcp_set_secret command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-mcp-set-secret",
+          "markdownDescription": "Enables the mcp_set_secret command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the mcp_set_secret command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-mcp-set-secret",
+          "markdownDescription": "Denies the mcp_set_secret command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the mcp_start command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-mcp-start",
+          "markdownDescription": "Enables the mcp_start command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the mcp_start command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-mcp-start",
+          "markdownDescription": "Denies the mcp_start command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the mcp_stop command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-mcp-stop",
+          "markdownDescription": "Enables the mcp_stop command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the mcp_stop command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-mcp-stop",
+          "markdownDescription": "Denies the mcp_stop command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the request command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-request",
+          "markdownDescription": "Enables the request command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the request command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-request",
+          "markdownDescription": "Denies the request command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the set_key command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-set-key",
+          "markdownDescription": "Enables the set_key command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the set_key command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-set-key",
+          "markdownDescription": "Denies the set_key command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the sign_in_openrouter command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-sign-in-openrouter",
+          "markdownDescription": "Enables the sign_in_openrouter command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the sign_in_openrouter command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-sign-in-openrouter",
+          "markdownDescription": "Denies the sign_in_openrouter command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the start_eve command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-start-eve",
+          "markdownDescription": "Enables the start_eve command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the start_eve command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-start-eve",
+          "markdownDescription": "Denies the start_eve command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the stop_eve command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-stop-eve",
+          "markdownDescription": "Enables the stop_eve command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the stop_eve command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-stop-eve",
+          "markdownDescription": "Denies the stop_eve command without any pre-configured scope."
+        },
+        {
+          "description": "Lets the app's page store AI keys (never read back), send requests to the AI providers and research sources the app allows, sign in to OpenRouter, run Brain's eve fallback and the research servers on this phone.\n#### This default permission set includes:\n\n- `allow-keys`\n- `allow-set-key`\n- `allow-request`\n- `allow-cancel`\n- `allow-sign-in-openrouter`\n- `allow-cancel-sign-in`\n- `allow-start-eve`\n- `allow-stop-eve`\n- `allow-bridge-listen`\n- `allow-bridge-reply`\n- `allow-mcp-start`\n- `allow-mcp-send`\n- `allow-mcp-stop`\n- `allow-mcp-remove`\n- `allow-mcp-set-secret`\n- `allow-mcp-secret-names`",
+          "type": "string",
+          "const": "default",
+          "markdownDescription": "Lets the app's page store AI keys (never read back), send requests to the AI providers and research sources the app allows, sign in to OpenRouter, run Brain's eve fallback and the research servers on this phone.\n#### This default permission set includes:\n\n- `allow-keys`\n- `allow-set-key`\n- `allow-request`\n- `allow-cancel`\n- `allow-sign-in-openrouter`\n- `allow-cancel-sign-in`\n- `allow-start-eve`\n- `allow-stop-eve`\n- `allow-bridge-listen`\n- `allow-bridge-reply`\n- `allow-mcp-start`\n- `allow-mcp-send`\n- `allow-mcp-stop`\n- `allow-mcp-remove`\n- `allow-mcp-set-secret`\n- `allow-mcp-secret-names`"
+        }
+      ]
+    }
+  }
+}

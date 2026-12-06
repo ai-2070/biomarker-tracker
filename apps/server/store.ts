@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import type { McpServerConfig } from "@bt/shared/api/types";
+import type { FallbackSetting } from "@bt/shared/brain/fallback";
 import type { ModelChoice, ProviderConfig, ProviderId } from "@bt/shared/core/aiProviders";
 
 export type { McpServerConfig };
@@ -65,6 +66,8 @@ export interface Settings {
   activeProfile?: string;
   /** API and local models answer in eve (preview, opt-in); off by default. */
   eve?: boolean;
+  /** Brain's fallback: an OpenRouter model asked through eve when the chosen one can't answer; off by default. */
+  fallback?: FallbackSetting;
 }
 
 export interface Secrets {
@@ -86,6 +89,10 @@ export function getSettings(): Settings {
     ...(s.assistant ? { assistant: s.assistant } : {}),
     ...(s.mcpSeeded ? { mcpSeeded: true } : {}),
     ...(typeof s.activeProfile === "string" ? { activeProfile: s.activeProfile } : {}),
+    ...(s.eve === true ? { eve: true } : {}),
+    ...(s.fallback && typeof s.fallback.on === "boolean" && typeof s.fallback.model === "string"
+      ? { fallback: { on: s.fallback.on, model: s.fallback.model.slice(0, 120) } }
+      : {}),
   };
 }
 

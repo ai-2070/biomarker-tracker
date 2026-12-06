@@ -10,6 +10,7 @@ import { MAX_ECG_PAGES, type ReportPages, reportPages } from "../ecgFile";
 import { formatDate } from "../format";
 import { useDisplayUnits, useEcgs, useProtocols } from "../hooks";
 import { BIOMARKER_MAP, CATEGORY_ORDER, fullName, NUTRIENTS } from "../knowledge";
+import { native } from "../platform";
 import { useProfiles } from "../profiles";
 import { DOCTOR_REPORT_PRINT_CSS, DoctorReportDocument } from "./DoctorReportDocument";
 import { More } from "./disclosure";
@@ -137,6 +138,13 @@ export function DoctorReportExport({ measurements, profile }: { measurements: Me
   function print() {
     if (!report) return;
     setError("");
+    // The Android app has no browser print command; Android's own print screen prints it or saves a PDF.
+    const bridge = native();
+    if (bridge?.print) {
+      // Called on the bridge itself: Android refuses a bridge method taken off its object.
+      bridge.print(`Doctor report ${report.generatedOn}`);
+      return;
+    }
     if (typeof window.print !== "function") {
       setError("This browser cannot print. Open the app in a browser with Print / Save as PDF support.");
       return;
@@ -156,7 +164,7 @@ export function DoctorReportExport({ measurements, profile }: { measurements: Me
     <>
       <Card className="flex flex-col gap-4">
         <div>
-          <h2 className="font-serif text-2xl font-normal">Doctor-ready report</h2>
+          <h2 className="font-serif text-2xl font-normal">Create the report</h2>
           <p className="mt-2 max-w-3xl text-ink-2">
             Prepare a readable summary for an appointment. Choose what to include, review it, then print or save it as a PDF. No AI or external service is used.
           </p>

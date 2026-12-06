@@ -14,6 +14,9 @@ import {
 } from "@bt/shared/core/aiProviders";
 import { useEffect, useState } from "react";
 import { localServer } from "../../api";
+import { signInOpenRouter } from "../../phoneBrain/native";
+import { notOnPhone, onPhone } from "../../phoneBrain/settings";
+import { inAndroidApp } from "../../platform";
 import { ChoiceGroup } from "../ChoiceGroup";
 import { SimpleSelect } from "../UnitSelect";
 import { Button, Card, CheckIcon, cx, errorStyles, helpStyles, inputStyles, labelStyles, Notice } from "../ui";
@@ -72,6 +75,9 @@ export function ModelsSettings() {
   const [testing, setTesting] = useState(false);
   const [connecting, setConnecting] = useState(false);
   const [discoveryRevision, setDiscoveryRevision] = useState(0);
+  const [signingIn, setSigningIn] = useState(false);
+  // In the Android app only providers reached with a key work; the rest need the computer (coming soon).
+  const phone = inAndroidApp();
 
   async function load(keepSelection = false) {
     try {
@@ -103,6 +109,7 @@ export function ModelsSettings() {
   const hasKey = data.hasKey[provider] || key.trim() !== "";
   const check = canUse({ provider, model, ...(effort ? { effort } : {}) }, cfg, hasKey);
   const efforts = modelEfforts(provider, model);
+  const blocked = phone && !onPhone(provider);
 
   function pickProvider(id: ProviderId) {
     const next = data!.providers.find((x) => x.id === id)!;
@@ -143,6 +150,22 @@ export function ModelsSettings() {
     setMessage({ tone: "info", text: "Key removed." });
   }
 
+  /** OpenRouter's sign-in in the browser; the key goes straight into this phone's keystore. */
+  async function signIn() {
+    setSigningIn(true);
+    setMessage(null);
+    try {
+      await signInOpenRouter();
+      setDiscoveryRevision((r) => r + 1);
+      await load(true);
+      setMessage({ tone: "info", text: "Signed in. OpenRouter's key is saved on this phone. Choose a model and press Save." });
+    } catch (e) {
+      setMessage({ tone: "danger", text: e instanceof Error ? e.message : String(e) });
+    } finally {
+      setSigningIn(false);
+    }
+  }
+
   async function connectHermes(connect: boolean) {
     setConnecting(true);
     setMessage(null);
@@ -179,11 +202,20 @@ export function ModelsSettings() {
 
   return (
     <div className="flex flex-col gap-5">
-      <Notice title="Where your questions and data go">
-        Your questions, results and log go to the model you choose here. Programs on this computer (Claude Code, Codex, Hermes, OpenClaw) use your own login, so
-        what they keep depends on that login. Cloud providers with an API key must keep nothing and be in the EU or US. Local models (Ollama, LM Studio) never
-        send anything anywhere.
-      </Notice>
+      {phone ? (
+        <Notice title="Where your questions and data go">
+          Your questions, results and log go to the model you choose here, straight from this phone. Anthropic, OpenAI and Mistral must keep nothing (you
+          confirm zero data retention for your account) and be in the EU or US; OpenRouter is asked on every request to use only endpoints that keep nothing.
+          Your key is kept encrypted on this phone. Claude Code, Codex, Hermes, OpenClaw, Ollama and LM Studio run on your computer: using them from the phone
+          needs the phone connected to your computer, which is coming soon.
+        </Notice>
+      ) : (
+        <Notice title="Where your questions and data go">
+          Your questions, results and log go to the model you choose here. Programs on this computer (Claude Code, Codex, Hermes, OpenClaw) use your own login,
+          so what they keep depends on that login. Cloud providers with an API key must keep nothing and be in the EU or US. Local models (Ollama, LM Studio)
+          never send anything anywhere.
+        </Notice>
+      )}
 
       <Card className="flex flex-col gap-5">
         <h2 className="font-serif text-2xl font-normal">The assistant's model</h2>
@@ -191,180 +223,216 @@ export function ModelsSettings() {
           label="Provider"
           options={data.providers.map((p) => ({
             value: p.id,
-            label: p.kind === "agent" && !data.installed[p.id] ? `${p.label} (not installed)` : p.label,
+            label:
+              phone && !onPhone(p.id)
+                ? `${p.label} (needs your computer)`
+                : p.kind === "agent" && !data.installed[p.id]
+                  ? `${p.label} (not installed)`
+                  : p.label,
             group: GROUP_LABEL[p.group],
           }))}
           value={provider}
           onChange={(v) => pickProvider(v as ProviderId)}
         />
 
-        {isAgent && (
-          <AgentSetup
-            info={info}
-            installed={installed}
-            onCheck={async () => {
-              await load(true);
-            }}
-          />
-        )}
-
-        <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-lg bg-sunken p-3 text-sm">
-          <dt className="font-medium">Where it runs</dt>
-          <dd className="text-ink-2">{REGION_TEXT[info.region]}</dd>
-          <dt className="font-medium">Data kept</dt>
-          <dd className={info.retention === "depends" ? "font-medium text-warn" : "text-ink-2"}>
-            {info.retention === "depends" ? "Depends on your login (not checked)" : info.zdrNote}
-          </dd>
-        </dl>
-
-        {info.retention === "depends" && (
-          <Notice tone="warn" title="The app can't check what this keeps">
-            {info.zdrNote}
+        {blocked ? (
+          <Notice tone="warn" title="Needs your computer">
+            {notOnPhone(provider)}
           </Notice>
-        )}
+        ) : (
+          <>
+            {isAgent && (
+              <AgentSetup
+                info={info}
+                installed={installed}
+                onCheck={async () => {
+                  await load(true);
+                }}
+              />
+            )}
 
-        <ModelPicker info={info} value={model} onChange={setModel} loaded={loaded} />
-        <p className="text-sm text-ink-2">
-          Deep checks use the same model with a larger search budget. Weaker models may miss more, so pick a stronger one for important claims.
-        </p>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-lg bg-sunken p-3 text-sm">
+              <dt className="font-medium">Where it runs</dt>
+              <dd className="text-ink-2">{REGION_TEXT[info.region]}</dd>
+              <dt className="font-medium">Data kept</dt>
+              <dd className={info.retention === "depends" ? "font-medium text-warn" : "text-ink-2"}>
+                {info.retention === "depends" ? "Depends on your login (not checked)" : info.zdrNote}
+              </dd>
+            </dl>
 
-        {info.profileLabel && (
-          <ProfilePicker
-            label={info.profileLabel}
-            value={cfg.profile ?? ""}
-            onChange={(profile) => setCfg({ ...cfg, profile })}
-            loaded={loaded}
-            installed={installed}
-          />
-        )}
+            {info.retention === "depends" && (
+              <Notice tone="warn" title="The app can't check what this keeps">
+                {info.zdrNote}
+              </Notice>
+            )}
 
-        {efforts.length > 0 && (
-          <ChoiceGroup<Effort | "default">
-            label="Effort"
-            help="How hard the model thinks before answering. More effort: slower, more thorough answers, and more cost or usage."
-            value={effort ?? "default"}
-            onChange={(v) => setEffort(v === "default" ? undefined : v)}
-            options={[{ value: "default" as const, label: "Default" }, ...efforts.map((e) => ({ value: e, label: EFFORT_LABEL[e] }))]}
-          />
-        )}
-
-        {info.id === "hermes" && installed && (
-          <div className="flex flex-col gap-2 rounded-lg border border-line p-3">
-            <p className="font-medium">{data.hermesConnected ? "Hermes has the app's tools" : "Give Hermes the app's tools"}</p>
+            <ModelPicker info={info} value={model} onChange={setModel} loaded={loaded} />
             <p className="text-sm text-ink-2">
-              {data.hermesConnected
-                ? "Hermes can read your results and search research through the app while it answers, so its citations are checked."
-                : "Adds Biomarker Tracker to Hermes' MCP settings, so Hermes can read your results and search research while it answers. Without it, Hermes gets a summary of your data and its citations can't be checked."}
+              Deep checks use the same model with a larger search budget. Weaker models may miss more, so pick a stronger one for important claims.
             </p>
-            <div>
-              <Button variant="secondary" disabled={connecting} onClick={() => void connectHermes(!data.hermesConnected)}>
-                {connecting ? "Working…" : data.hermesConnected ? "Disconnect" : "Connect"}
+
+            {info.profileLabel && (
+              <ProfilePicker
+                label={info.profileLabel}
+                value={cfg.profile ?? ""}
+                onChange={(profile) => setCfg({ ...cfg, profile })}
+                loaded={loaded}
+                installed={installed}
+              />
+            )}
+
+            {efforts.length > 0 && (
+              <ChoiceGroup<Effort | "default">
+                label="Effort"
+                help="How hard the model thinks before answering. More effort: slower, more thorough answers, and more cost or usage."
+                value={effort ?? "default"}
+                onChange={(v) => setEffort(v === "default" ? undefined : v)}
+                options={[{ value: "default" as const, label: "Default" }, ...efforts.map((e) => ({ value: e, label: EFFORT_LABEL[e] }))]}
+              />
+            )}
+
+            {info.id === "hermes" && installed && (
+              <div className="flex flex-col gap-2 rounded-lg border border-line p-3">
+                <p className="font-medium">{data.hermesConnected ? "Hermes has the app's tools" : "Give Hermes the app's tools"}</p>
+                <p className="text-sm text-ink-2">
+                  {data.hermesConnected
+                    ? "Hermes can read your results and search research through the app while it answers, so its citations are checked."
+                    : "Adds Biomarker Tracker to Hermes' MCP settings, so Hermes can read your results and search research while it answers. Without it, Hermes gets a summary of your data and its citations can't be checked."}
+                </p>
+                <div>
+                  <Button variant="secondary" disabled={connecting} onClick={() => void connectHermes(!data.hermesConnected)}>
+                    {connecting ? "Working…" : data.hermesConnected ? "Disconnect" : "Connect"}
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {!isAgent && !phone && <EveSetting eve={data.eve ?? { on: false, built: false }} onChange={(eve) => setData({ ...data, eve })} />}
+
+            {info.id === "custom" && (
+              <ChoiceGroup<Region>
+                label="Where does this endpoint process requests?"
+                value={cfg.region ?? ("" as Region)}
+                onChange={(region) => setCfg({ ...cfg, region })}
+                options={[
+                  { value: "EU", label: "EU" },
+                  { value: "US", label: "US" },
+                ]}
+              />
+            )}
+
+            {(info.id === "custom" || info.retention === "local") && (
+              <Field.Root className="flex flex-col gap-1.5">
+                <Field.Label className={labelStyles}>Address</Field.Label>
+                <Field.Control
+                  value={cfg.baseURL ?? ""}
+                  onValueChange={(baseURL) => setCfg({ ...cfg, baseURL })}
+                  placeholder={info.defaultBaseURL ?? "https://…/v1"}
+                  autoComplete="off"
+                  className={`${inputStyles} sm:max-w-md`}
+                />
+                <Field.Description className={helpStyles}>
+                  {info.retention === "local"
+                    ? `Leave empty for the usual ${info.defaultBaseURL}.`
+                    : "An OpenAI-compatible endpoint, e.g. https://llm.example.eu/v1."}
+                </Field.Description>
+              </Field.Root>
+            )}
+
+            {phone && info.id === "openrouter" && (
+              <div className="flex flex-col gap-2 rounded-lg border border-line p-3">
+                <p className="font-medium">{data.hasKey.openrouter ? "Signed in to OpenRouter" : "Sign in with OpenRouter"}</p>
+                <p className="text-sm text-ink-2">
+                  Opens OpenRouter in your browser. After you sign in and allow it, OpenRouter gives this phone its own key, so there's nothing to copy. You pay
+                  OpenRouter for what you use, and can remove the key on OpenRouter's Keys page.
+                </p>
+                <div>
+                  <Button variant="secondary" disabled={signingIn} onClick={() => void signIn()}>
+                    {signingIn
+                      ? "Waiting for OpenRouter… (come back here after signing in)"
+                      : data.hasKey.openrouter
+                        ? "Sign in again"
+                        : "Sign in with OpenRouter"}
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {info.needsKey && (
+              <Field.Root className="flex flex-col gap-1.5">
+                <Field.Label className={labelStyles}>API key</Field.Label>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Field.Control
+                    type="password"
+                    value={key}
+                    onValueChange={setKey}
+                    placeholder={data.hasKey[provider] ? "A key is saved. Type to replace it." : "Paste your key"}
+                    autoComplete="off"
+                    spellCheck={false}
+                    className={`${inputStyles} sm:max-w-md`}
+                  />
+                  {data.hasKey[provider] && (
+                    <Button variant="quiet" className="text-sm" onClick={() => void removeKey()}>
+                      Remove key
+                    </Button>
+                  )}
+                </div>
+                <Field.Description className={helpStyles}>
+                  {phone
+                    ? "Kept encrypted on this phone, with a key that stays in Android's keystore. It's never shown again or put in backups."
+                    : "Kept by the app's local server on this computer. It's never shown again or put in backups."}
+                </Field.Description>
+              </Field.Root>
+            )}
+
+            {info.retention === "agreement" && (
+              <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-line p-3">
+                <Checkbox.Root
+                  checked={!!cfg.zdrConfirmed}
+                  onCheckedChange={(zdrConfirmed) => setCfg({ ...cfg, zdrConfirmed })}
+                  className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border-2 border-line-strong bg-surface text-accent-ink data-checked:border-accent data-checked:bg-accent"
+                >
+                  <Checkbox.Indicator className="flex data-unchecked:hidden">
+                    <CheckIcon />
+                  </Checkbox.Indicator>
+                </Checkbox.Root>
+                <span>
+                  <span className="font-medium">Zero data retention is switched on for my {info.label} account.</span>
+                  <span className="block text-sm text-ink-2">{info.zdrNote}</span>
+                </span>
+              </label>
+            )}
+
+            <p role="status" className={cx("rounded-lg p-3 text-sm", check.ok && installed ? "bg-ok-soft text-ok" : "bg-warn-soft text-warn")}>
+              {!installed
+                ? `Install ${info.label} first (above).`
+                : check.ok
+                  ? saved
+                    ? data.chosen
+                      ? "Ready: the assistant uses this model."
+                      : "Ready: the assistant uses this model (the default)."
+                    : "Ready to save."
+                  : check.reason}
+            </p>
+            {message && (
+              <Notice tone={message.tone} role="status">
+                {message.text}
+              </Notice>
+            )}
+            <div className="flex flex-wrap gap-2">
+              <Button onClick={() => void save()} disabled={saving || (!model.trim() && !info.modelOptional)}>
+                Save
+              </Button>
+              <Button variant="secondary" onClick={() => void test()} disabled={testing || !data.ready.ok || !saved}>
+                {testing ? "Testing…" : "Test"}
               </Button>
             </div>
-          </div>
+            {!data.ready.ok && saved && installed && <p className={errorStyles}>This model can't be used yet: {data.ready.reason}</p>}
+          </>
         )}
-
-        {!isAgent && <EveSetting eve={data.eve ?? { on: false, built: false }} onChange={(eve) => setData({ ...data, eve })} />}
-
-        {info.id === "custom" && (
-          <ChoiceGroup<Region>
-            label="Where does this endpoint process requests?"
-            value={cfg.region ?? ("" as Region)}
-            onChange={(region) => setCfg({ ...cfg, region })}
-            options={[
-              { value: "EU", label: "EU" },
-              { value: "US", label: "US" },
-            ]}
-          />
-        )}
-
-        {(info.id === "custom" || info.retention === "local") && (
-          <Field.Root className="flex flex-col gap-1.5">
-            <Field.Label className={labelStyles}>Address</Field.Label>
-            <Field.Control
-              value={cfg.baseURL ?? ""}
-              onValueChange={(baseURL) => setCfg({ ...cfg, baseURL })}
-              placeholder={info.defaultBaseURL ?? "https://…/v1"}
-              autoComplete="off"
-              className={`${inputStyles} sm:max-w-md`}
-            />
-            <Field.Description className={helpStyles}>
-              {info.retention === "local"
-                ? `Leave empty for the usual ${info.defaultBaseURL}.`
-                : "An OpenAI-compatible endpoint, e.g. https://llm.example.eu/v1."}
-            </Field.Description>
-          </Field.Root>
-        )}
-
-        {info.needsKey && (
-          <Field.Root className="flex flex-col gap-1.5">
-            <Field.Label className={labelStyles}>API key</Field.Label>
-            <div className="flex flex-wrap items-center gap-2">
-              <Field.Control
-                type="password"
-                value={key}
-                onValueChange={setKey}
-                placeholder={data.hasKey[provider] ? "A key is saved. Type to replace it." : "Paste your key"}
-                autoComplete="off"
-                spellCheck={false}
-                className={`${inputStyles} sm:max-w-md`}
-              />
-              {data.hasKey[provider] && (
-                <Button variant="quiet" className="text-sm" onClick={() => void removeKey()}>
-                  Remove key
-                </Button>
-              )}
-            </div>
-            <Field.Description className={helpStyles}>
-              Kept by the app's local server on this computer. It's never shown again or put in backups.
-            </Field.Description>
-          </Field.Root>
-        )}
-
-        {info.retention === "agreement" && (
-          <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-line p-3">
-            <Checkbox.Root
-              checked={!!cfg.zdrConfirmed}
-              onCheckedChange={(zdrConfirmed) => setCfg({ ...cfg, zdrConfirmed })}
-              className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border-2 border-line-strong bg-surface text-accent-ink data-checked:border-accent data-checked:bg-accent"
-            >
-              <Checkbox.Indicator className="flex data-unchecked:hidden">
-                <CheckIcon />
-              </Checkbox.Indicator>
-            </Checkbox.Root>
-            <span>
-              <span className="font-medium">Zero data retention is switched on for my {info.label} account.</span>
-              <span className="block text-sm text-ink-2">{info.zdrNote}</span>
-            </span>
-          </label>
-        )}
-
-        <p role="status" className={cx("rounded-lg p-3 text-sm", check.ok && installed ? "bg-ok-soft text-ok" : "bg-warn-soft text-warn")}>
-          {!installed
-            ? `Install ${info.label} first (above).`
-            : check.ok
-              ? saved
-                ? data.chosen
-                  ? "Ready: the assistant uses this model."
-                  : "Ready: the assistant uses this model (the default)."
-                : "Ready to save."
-              : check.reason}
-        </p>
-        {message && (
-          <Notice tone={message.tone} role="status">
-            {message.text}
-          </Notice>
-        )}
-        <div className="flex flex-wrap gap-2">
-          <Button onClick={() => void save()} disabled={saving || (!model.trim() && !info.modelOptional)}>
-            Save
-          </Button>
-          <Button variant="secondary" onClick={() => void test()} disabled={testing || !data.ready.ok || !saved}>
-            {testing ? "Testing…" : "Test"}
-          </Button>
-        </div>
-        {!data.ready.ok && saved && installed && <p className={errorStyles}>This model can't be used yet: {data.ready.reason}</p>}
       </Card>
+
+      <FallbackSetting key={String(data.fallback.on) + data.fallback.model} data={data} onSaved={() => load(true)} />
     </div>
   );
 }
@@ -660,5 +728,100 @@ function EveSetting({ eve, onChange }: { eve: SettingsResponse["eve"]; onChange:
         </p>
       )}
     </div>
+  );
+}
+
+/**
+ * Brain's fallback (the user's request, 2026-12-05): an OpenRouter model asked through eve when the chosen
+ * model or program can't answer. On the phone eve runs inside the app, so this is how Brain answers there
+ * while no computer is connected. Off by default: it sends the question and data to a second provider.
+ */
+function FallbackSetting({ data, onSaved }: { data: SettingsResponse; onSaved: () => Promise<unknown> }) {
+  const openrouter = data.providers.find((p) => p.id === "openrouter");
+  const loaded = useLoadedList(openrouter ?? ({ id: "custom", models: [], efforts: [] } as unknown as ProviderInfo), true, 0);
+  const [on, setOn] = useState(data.fallback.on);
+  const [model, setModel] = useState(data.fallback.model);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState<{ tone: "info" | "danger"; text: string } | null>(null);
+  const phone = inAndroidApp();
+  const changed = on !== data.fallback.on || model.trim() !== data.fallback.model;
+
+  async function save() {
+    setSaving(true);
+    setMessage(null);
+    try {
+      const r = await localServer.settings.setFallback.mutate({ on, model: model.trim() });
+      await onSaved();
+      setMessage(
+        r.fallback.on
+          ? r.fallback.ready.ok
+            ? { tone: "info", text: "Saved. The fallback is ready." }
+            : { tone: "danger", text: r.fallback.ready.reason }
+          : { tone: "info", text: "Saved. The fallback is off." },
+      );
+    } catch (e) {
+      setMessage({ tone: "danger", text: e instanceof Error ? e.message : "Couldn't save." });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <Card className="flex flex-col gap-4">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h2 className="font-serif text-2xl font-normal">Fallback</h2>
+          <p className="mt-1 text-ink-2">
+            When the chosen model can't answer{phone ? " (an error, or it needs your computer)" : " (an error, or it isn't set up)"}, Brain asks once more with
+            an OpenRouter model, through eve{phone ? ", which runs inside this app" : ""}. The answer says it came from the fallback. Pressing Stop never starts
+            it.
+          </p>
+        </div>
+        <OnOff checked={on} onChange={setOn} label="Use the fallback" />
+      </div>
+      <Notice tone="warn" title="It sends your question to a second provider">
+        With the fallback on, a question the chosen model couldn't answer, and the data that comes with it, goes to OpenRouter, using only endpoints that keep
+        nothing. It uses OpenRouter's key{phone ? " or sign-in" : ""} from the OpenRouter settings above.
+      </Notice>
+      {on && (
+        <Field.Root className="flex flex-col gap-1.5">
+          <Field.Label className={labelStyles}>OpenRouter model for the fallback</Field.Label>
+          <Field.Control
+            value={model}
+            onValueChange={setModel}
+            list="models-openrouter-fallback"
+            placeholder="e.g. anthropic/claude-sonnet-5.5"
+            autoComplete="off"
+            spellCheck={false}
+            className={`${inputStyles} sm:max-w-md`}
+          />
+          <datalist id="models-openrouter-fallback">
+            {(loaded?.models ?? []).map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.label}
+              </option>
+            ))}
+          </datalist>
+          <Field.Description className={helpStyles}>
+            {loaded === null ? "Loading OpenRouter's models…" : loaded.error ? loaded.error : "Models with zero-retention endpoints that can use tools."}
+          </Field.Description>
+        </Field.Root>
+      )}
+      {!changed && data.fallback.on && (
+        <p role="status" className={cx("rounded-lg p-3 text-sm", data.fallback.ready.ok ? "bg-ok-soft text-ok" : "bg-warn-soft text-warn")}>
+          {data.fallback.ready.ok ? "Ready: the fallback answers when the chosen model can't." : data.fallback.ready.reason}
+        </p>
+      )}
+      {message && (
+        <Notice tone={message.tone} role="status">
+          {message.text}
+        </Notice>
+      )}
+      <div>
+        <Button onClick={() => void save()} disabled={saving || !changed || (on && !model.trim())}>
+          Save
+        </Button>
+      </div>
+    </Card>
   );
 }

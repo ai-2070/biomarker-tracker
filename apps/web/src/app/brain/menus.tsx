@@ -16,6 +16,8 @@ import { localServer } from "../api";
 import { ToolsIcon } from "../components/icons";
 import { OnOff } from "../components/settings/SkillsSettings";
 import { CheckIcon, ChevronDownIcon, cx, eyebrowSmallStyles } from "../components/ui";
+import { onPhone } from "../phoneBrain/settings";
+import { inAndroidApp } from "../platform";
 import { href, type SettingsTab } from "../router";
 import { closeBrain } from "./store";
 
@@ -75,6 +77,8 @@ export function modelLabel(choice: ModelChoice | undefined): string {
 /** Providers that can answer right now: installed programs, keys with zero retention confirmed. */
 function usableProviders(s: BrainSettings): ProviderInfo[] {
   return PROVIDERS.filter((p) => {
+    // In the Android app only providers reached with a key work (the rest need the computer).
+    if (inAndroidApp() && !onPhone(p.id)) return false;
     if (p.models.length === 0 && !(p.id === s.assistant.provider)) return false; // loaded lists are chosen in Settings
     if (p.kind === "agent" && !s.installed[p.id]) return false;
     const probe = { provider: p.id, model: p.models[0]?.id ?? s.assistant.model };
