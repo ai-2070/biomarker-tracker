@@ -228,6 +228,8 @@ Each person is a folder on your computer. Switch profiles from the menu at the t
 
 ### Works on your phone
 
+As an [Android app](#android-app) with Health Connect, or in the browser of any phone.
+
 <img src="docs/screenshots/phones.png" alt="Three phone screens: the dashboard, a vitamin D chart, and the body page" width="100%">
 
 ## Desktop app
@@ -364,7 +366,7 @@ The rules every change follows are in [`CLAUDE.md`](CLAUDE.md). Product and desi
 
 ## Status and roadmap
 
-In active development, private for now. Next on the roadmap:
+In active development. Next on the roadmap:
 
 - Pairing and sync between the Android app and the desktop app on your home network, and using the computer's agent programs and local models from the phone.
 - Evidence maps for the remaining supplements, and a second search pass over the foods whose Then and now is thin.
