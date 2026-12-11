@@ -8,7 +8,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "eve": "1.9.0"
+    "eve": "1.10.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
