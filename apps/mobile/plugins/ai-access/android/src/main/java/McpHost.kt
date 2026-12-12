@@ -110,7 +110,7 @@ class McpHost(private val activity: Activity) {
             val dir = dir(id)
             writeResolv(dir)
             val stderr = File(dir, "stderr.log")
-            val builder = ProcessBuilder(bun(entry(id, pkg).path)).directory(dir).redirectError(stderr)
+            val builder = ProcessBuilder(bun("--no-install", entry(id, pkg).path)).directory(dir).redirectError(stderr)
             environment(builder, env)
             val p = builder.start()
             running[id] = p

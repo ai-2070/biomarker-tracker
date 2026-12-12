@@ -59,7 +59,9 @@ async function launch(slot: Slot, signal?: AbortSignal): Promise<EveHost> {
   const port = await freePort();
   const url = `http://127.0.0.1:${port}`;
   const token = crypto.randomBytes(32).toString("hex");
-  const child = spawnTree(bunExecutable(), [EVE_ENTRY()], {
+  // --no-install: with no node_modules beside the runtime (an installed app), Bun would fetch a missing
+  // optional package from npm when eve starts (eve 1.10 tries `long` for protobufjs). Never at runtime (CLAUDE.md).
+  const child = spawnTree(bunExecutable(), ["--no-install", EVE_ENTRY()], {
     cwd: directory,
     windowsHide: true,
     stdio: ["pipe", "ignore", "ignore"],

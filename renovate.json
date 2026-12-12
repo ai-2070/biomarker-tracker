@@ -8,5 +8,12 @@
     "enabled": true,
     "automerge": false,
     "schedule": ["before 5am on monday"]
-  }
+  },
+  "packageRules": [
+    {
+      "description": "eve 1.11 refuses to run under Bun, which runs eve in the Android app (#66). Stay on 1.10.x until it allows Bun again.",
+      "matchPackageNames": ["eve"],
+      "allowedVersions": "<1.11.0"
+    }
+  ]
 }

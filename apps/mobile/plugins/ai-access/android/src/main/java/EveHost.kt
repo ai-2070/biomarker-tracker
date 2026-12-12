@@ -95,7 +95,9 @@ class EveHost(private val activity: Activity) {
         val bridgePort = startBridge()
         port = freePort()
         token = token()
-        val builder = ProcessBuilder(loader.path, "--library-path", libs.path, File(libs, "libbtbun.so").path, File(dir, ".output/launch.mjs").path)
+        // --no-install: otherwise Bun tries npm for a missing optional package (eve 1.10: `long`) and, with no
+        // DNS settings for it, waits 30 s for the lookup to time out before eve starts.
+        val builder = ProcessBuilder(loader.path, "--library-path", libs.path, File(libs, "libbtbun.so").path, "--no-install", File(dir, ".output/launch.mjs").path)
             .directory(data)
             .redirectErrorStream(true)
             .redirectOutput(log)
