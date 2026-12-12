@@ -163,7 +163,23 @@ fn start(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
+/// With NVIDIA's own driver, WebKitGTK's DMA-BUF renderer leaves the window blank
+/// ("Failed to create GBM buffer: Permission denied", issue #61). Turn it off there,
+/// unless the person already set the variable themselves.
+#[cfg(target_os = "linux")]
+fn avoid_blank_window_on_nvidia() {
+    const VAR: &str = "WEBKIT_DISABLE_DMABUF_RENDERER";
+    let nvidia = std::path::Path::new("/proc/driver/nvidia").exists();
+    if nvidia && std::env::var_os(VAR).is_none() {
+        // Before any thread or the webview starts.
+        std::env::set_var(VAR, "1");
+    }
+}
+
 fn main() {
+    #[cfg(target_os = "linux")]
+    avoid_blank_window_on_nvidia();
+
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {
             if let Some(window) = app.get_webview_window(MAIN) {

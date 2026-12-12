@@ -238,6 +238,8 @@ Download the installer for your computer from [Releases](https://github.com/ai-2
 
 Profiles, settings and API keys live in the operating system's local application-data folder, under `io.github.ai-2070.biomarker-tracker` (Windows: `%LOCALAPPDATA%`; macOS: `~/Library/Application Support`; Linux: `${XDG_DATA_HOME:-~/.local/share}`). Set `BT_DATA` to choose another folder. The desktop app uses a separate data folder from `bun run start`. Move existing profiles with the app's backup/import controls. Upgrading the app preserves this folder.
 
+Linux: if the window stays blank, start the app with `WEBKIT_DISABLE_DMABUF_RENDERER=1 biomarker-tracker` (or the AppImage with the same variable in front). This turns off WebKitGTK's DMA-BUF renderer, which fails with some graphics drivers; from the next release the app does this by itself when NVIDIA's driver is loaded. Start it as your normal user, not with `sudo`.
+
 The bundled server listens only on `127.0.0.1:4821` and closes with the app. Opening the app again focuses its existing window. If another program occupies that port, startup reports an error. External research links open in your browser.
 
 The app checks this repository's GitHub Releases for an update 30 seconds after start and every 6 hours. It downloads only the public `latest.json`, checks the update's signature against the key built into the app, and installs only after you confirm. Nothing about you is sent. Details are in [docs/desktop.md](docs/desktop.md).
