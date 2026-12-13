@@ -3,5 +3,5 @@ numpy==2.5.5
 scipy==1.18.1
 # lifelines 0.30.3 requires pandas<3.0; defer pandas 3 until the fitter supports it.
 pandas==2.3.3
-scikit-learn==1.9.1
+scikit-learn==1.10.0
 lifelines==0.30.3
