@@ -73,9 +73,9 @@
         "@ai-sdk/mcp": "^2.0.101",
         "@base-ui/react": "^1.9.0",
         "@bt/shared": "workspace:*",
-        "@fontsource-variable/inter": "^5.3.0",
-        "@fontsource-variable/kode-mono": "^5.3.0",
-        "@fontsource/instrument-serif": "^5.3.0",
+        "@fontsource-variable/inter": "^6.0.0",
+        "@fontsource-variable/kode-mono": "^6.0.0",
+        "@fontsource/instrument-serif": "^6.0.0",
         "@trpc/client": "^11.24.0",
         "@trpc/server": "^11.24.0",
         "ai": "^7.0.172",
@@ -186,11 +186,11 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.13", "", {}, "sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg=="],
 
-    "@fontsource-variable/inter": ["@fontsource-variable/inter@5.3.2", "", {}, "sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A=="],
+    "@fontsource-variable/inter": ["@fontsource-variable/inter@6.0.3", "", {}, "sha512-QzlUocp2GxMmIfps17LnUZytDXffgL7UM+1t2h36j0am6bKF1WMsyaBspS5/J3vTF6me+IIyvO0xzKwE82dkDw=="],
 
-    "@fontsource-variable/kode-mono": ["@fontsource-variable/kode-mono@5.3.2", "", {}, "sha512-bgn7LP5AqFyYjWqjlQLK+j2bremJP0iWI2Ij47gajADJrvIfIzkcwweRt3hQCoj269rkWJOL9/xY01z3+gYVuQ=="],
+    "@fontsource-variable/kode-mono": ["@fontsource-variable/kode-mono@6.0.1", "", {}, "sha512-STfEDUnxiwusJv5WvkCJKonJLPkdkF86unzn1N0DfVF4n45k0cj9P8Izjwbz6Sle/pGRqvmlcF6oXiw9317i7g=="],
 
-    "@fontsource/instrument-serif": ["@fontsource/instrument-serif@5.3.1", "", {}, "sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ=="],
+    "@fontsource/instrument-serif": ["@fontsource/instrument-serif@6.0.1", "", {}, "sha512-cOXtS8K2nRXzTGoC5HCwDumAmkHs5jNpnuTx438hl/kAT02CV9JEc4TOq2iw20uMM/Td6SY8QbCjSbzbvSB0Rw=="],
 
     "@hono/node-server": ["@hono/node-server@2.1.13", "", { "peerDependencies": { "hono": "^4 || ^5.0.0-0" } }, "sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw=="],
 
